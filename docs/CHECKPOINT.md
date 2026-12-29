@@ -1,7 +1,7 @@
 # 《卫戍协议》助手开发进度与断点续传记录（CHECKPOINT）
 
-> **用途**：用于在额度受限、会话切换或中断后无缝续接工作。每次续接时，请先阅读本文件与 [WORK_PLAN.md](./WORK_PLAN.md)，按「当前断点与下一步指令」直接继续，无需重复调研。
-> **最后更新**：2026-12-28 18:28（M0 + M1 全链路验收通过）
+> **用途**：用于在额度受限、会话切换或中断后无缝续接工作。每次续接时，请先阅读本文件、[WORK_PLAN.md](./WORK_PLAN.md) 与 [DEV_ENVIRONMENT.md](./DEV_ENVIRONMENT.md)，按「当前断点与下一步指令」直接继续，无需重复调研。
+> **最后更新**：2026-12-29 11:18（M0 + M1 全链路复验通过 + 私有 GitHub 仓库与三通道环境部署验收完成）
 
 ---
 
@@ -23,9 +23,14 @@
 
 ## 二、已验收实测数据与环境备忘
 
-### 1. 本地开发环境（Windows PowerShell 5.1）
-- **工具链**：`git 2.53.0`、`Python 3.11.8`（虚拟环境位于 `pipeline/.venv/`）、`Node v24.14.1`
-- **PowerShell 注意**：请统一用 **`pnpm.cmd` / `npm.cmd`** 避开 `.ps1` 执行策略拦截。
+### 1. 本地开发环境与多通道配置（详见 [DEV_ENVIRONMENT.md](./DEV_ENVIRONMENT.md)）
+- **工具链**：`git 2.53.0`、`Python 3.11.8`（虚拟环境位于 `pipeline/.venv/`）、`Node v24.14.1`、`gemini.cmd 0.74.1`
+- **PowerShell 注意**：请统一用 **`pnpm.cmd` / `npm.cmd` / `gemini.cmd`** 避开 `.ps1` 执行策略拦截。
+- **Git 私有仓库**：`main` 已推送至私有远端 `https://github.com/Fengyan-233/weishuxieyi.git`（已装官方 GitHub 插件；推送代码请单独运行原生 `git push`）。
+- **已验证的三条独立模型通道**：
+  1. **Antigravity 主控**：负责 M2 工程骨架、AntV G6 v5 纯 Canvas 核心画布、联调与验收；
+  2. **Gemini Web + GemLatch 模式 1**（`0.8.2` + `ngrok` 固定域名 `flagship-zap-think.ngrok-free.dev`，严格单会话 `/devmode`、零 CDP、9 安全工具）：负责独立 UI 面板组件与代码 Review；
+  3. **官方 `gemini.cmd` + AI Studio `GEMINI_API_KEY`**（推荐 `-m gemini-3.5-flash-lite` / `gemini-3.8-flash`）：负责终端轻量脚本、单测补全及 M3 提炼调试。
 
 ### 2. 一键回归命令（均已实测 0 退出码）
 ```powershell
@@ -69,5 +74,5 @@ pnpm.cmd test
      - DPS 乘区计算器
      - 双向+链式定向检索面板（点击一键高亮检索路径）
      - 玩法思路推荐列表（含 `verified` / `theorycrafted` 徽章）+ 可选 DeepSeek 深聊设置入口。
-- **下次恢复额度后，直接发送以下指令即可无缝续接**：
-  > 「请阅读 `docs/CHECKPOINT.md` 和 `docs/WORK_PLAN.md`（第 5 章与 M2 里程碑），从当前断点开始执行 M2：基于已验证的 `data/dist/bundle.json` 与 `@weishu/core-engine` 搭建 `apps/web` 图谱与计算器前端。」
+- **新开对话窗口直接发送以下指令即可无缝开工 M2**：
+  > 「请先阅读 `docs/CHECKPOINT.md`、`docs/DEV_ENVIRONMENT.md` 和 `docs/WORK_PLAN.md`（第 5 章与 M2 里程碑），从当前断点开始执行 M2：先由你搭建 `apps/web`（React + Vite + Tailwind + Zustand + AntV G6 v5 纯 Canvas 关系网/思维导图核心与状态层），并按文件边界拆出可交给 Gemini Web（GemLatch 模式 1）或 `gemini.cmd` 并行编写的独立计算器面板任务清单。」
