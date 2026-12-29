@@ -1,7 +1,7 @@
 # 《卫戍协议》助手开发进度与断点续传记录（CHECKPOINT）
 
 > **用途**：用于在额度受限、会话切换或中断后无缝续接工作。每次续接时，请先阅读本文件、[WORK_PLAN.md](./WORK_PLAN.md) 与 [DEV_ENVIRONMENT.md](./DEV_ENVIRONMENT.md)，按「当前断点与下一步指令」直接继续，无需重复调研。
-> **最后更新**：2026-12-29 11:18（M0 + M1 全链路复验通过 + 私有 GitHub 仓库与三通道环境部署验收完成）
+> **最后更新**：2026-12-29 11:46（M2 Phase 1 `apps/web` 底座、AntV G6 v5 纯 Canvas 关系网/思维导图、响应式外壳与并行分流手册全链路验收通过）
 
 ---
 
@@ -14,7 +14,7 @@
 | **M1.1：官方解包同步与归档** | Python `pipeline/`、`torappu.prts.wiki` 动态拉取、`act3autochess V3_1_1` 快照归档、生成 `data/dist/bundle.json` | ✅ 已完成 | `pipeline/`, `data/snapshots/act3autochess_V3_1_1/`, `data/overrides/`, `data/dist/bundle.json` (382 KB), `manifest.json` |
 | **M1.2：纯 TS 确定性核心引擎** | Ban 推演、公式化叠层、DPS 乘区、双向+链式定向检索、玩法推荐打分（零运行时依赖） | ✅ 已完成 | `packages/core-engine/`（5 大引擎 + 26 个 Vitest 用例全绿） |
 | **M1.3：端到端契约验收** | TS 引擎直连真实 `data/dist/bundle.json` 非 skip 联调 + `grant_garrison` 边界审计修复 | ✅ 已完成 | `pytest 10/10` + `pnpm.cmd typecheck/build/test 26/26` 全通过 |
-| **M2：图谱前端与计算器 UI** | `apps/web/`：React + Vite + AntV G6 v5 纯 Canvas 关系网/思维导图 + PC 抽屉 / Android BottomSheet + 叠层/DPS/检索计算器 | ⬜ **下一阶段** | 依赖 M1（已就绪，可直接开工） |
+| **M2：图谱前端与计算器 UI** | `apps/web/`：React + Vite + AntV G6 v5 纯 Canvas 关系网/思维导图 + PC 抽屉 / Android BottomSheet + 叠层/DPS/检索计算器 | 🟡 进行中（Phase 1 底座与纯 Canvas 图谱已完成；Phase 2 独立计算器面板已按文件边界拆出待并行） | `apps/web/`（React 19 + Vite 6 + Tailwind v4 + Zustand 5 + `@antv/g6@5.1.1` 纯 Canvas 双模态图谱、顶部 Ban 芯片条、PC 抽屉 / Mobile 3 段 BottomSheet、节点详情与总览面板、4 个冻结契约面板槽位、`store/graph` 14 单测全绿）+ `docs/M2_PARALLEL_TASKS.md` |
 | **M3：社区攻略离线采集管道** | B站/NGA/小黑盒混合采集 + `patch_watermark.yaml` + DeepSeek 结构化提炼 + 防幻觉校验 | ⬜ 未开始 | 依赖 M1（已就绪） |
 | **M4：双端独立安装包与热更新** | Tauri 2.0 (`.exe`) + Capacitor (`.apk`) + `PlatformAdapter` + 数据包一键热更/本地导入 | ⬜ 未开始 | 依赖 M2 |
 | **M5（P2 低优先级扩展）** | `skills/stronghold-strategist/SKILL.md` + `packages/agent-bridge/` 启发式联想攻略研发 | ⬜ 未开始 | 依赖 M1 + M3 |
@@ -41,10 +41,13 @@ pipeline\.venv\Scripts\python.exe -m weishu_pipeline build
 # 2) 运行 Python 数据完整性测试（10 passed）
 pipeline\.venv\Scripts\pytest.exe -v pipeline\tests
 
-# 3) 运行 TS 类型检查、构建与单测/真实 bundle 集成测试（26 passed）
+# 3) 运行全仓 TS 类型检查、构建与单测（40 passed：core-engine 26 + apps/web 14）
 pnpm.cmd typecheck
 pnpm.cmd build
 pnpm.cmd test
+
+# 4) 本地启动 Web 开发预览（完全离线加载本地 data/dist/bundle.json，零外网请求）
+pnpm.cmd --filter @weishu/web dev --port 5173
 ```
 
 ### 3. 已落盘官方数据基线
@@ -59,20 +62,23 @@ pnpm.cmd test
 ## 三、已解决的关键边界缺陷记录
 
 1. **荒芜拉普兰德群体赋予特质（`garrison_79_b -> garrison_145_a`）**：初验时发现其 `directionMasks` 误判为 `global_same_bond` 且 TS 引擎回退分支丢失 `filterBondIds` 与 `bond_by_id`；已在 `build_bundle.py` 修复为 `ally_all` + `filterBondIds: ["siracusaShip"]`，在 `stackingEngine.ts` 补齐过滤与目标盟约保护，并在双端测试中新增回归断言。
+2. **React 19 StrictMode 下 AntV G6 v5.1.1 生命周期竞态**：`StrongholdCanvas.tsx` 初验时在 StrictMode 双挂载卸载瞬间触发未完成首帧渲染的 `stopLayout()` 空指针与销毁后 `render()` 控制台报错；已通过 `safeStopLayout` / `safeDestroyGraph`（`graph.rendered && !graph.destroyed` 保护）及 `requestAnimationFrame` + `cancelled` 延迟首帧调度彻底清零（浏览器实测 0 console errors / 0 exceptions / 0 failed requests）。
 
 ---
 
 ## 四、当前断点与下一步续接指令
 
-- **当前断点**：**M0 + M1 已 100% 验收闭环**，所有官方卫戍数据与纯 TS 核心计算引擎均已落盘并经端到端联调通过。
-- **下一步目标（M2：前端关系网络/思维导图与计算器 UI）**：
-  1. 在 `apps/web/` 初始化 React + TypeScript + Vite + Tailwind + Zustand 工程，引入 `@weishu/shared-types`、`@weishu/core-engine` 与 `AntV G6 v5`（仅启用纯 Canvas 渲染器）。
-  2. 实现顶部 Ban 盟约快速点选栏 + 难度模式切换器，实时驱动纯 Canvas 关系网络/思维导图剪枝高亮（节点状态：`alive`/`banned`/`focused`/`dimmed`）。
-  3. 实现响应式详情面板（PC 右侧抽屉 / Android 底部 BottomSheet）：
-     - 盟约与剩余干员/叠层主力总览
-     - 公式化叠层计算器（含佩佩/凛御银灰/华法琳/阿米娅预设与白/金降次预警）
-     - DPS 乘区计算器
-     - 双向+链式定向检索面板（点击一键高亮检索路径）
-     - 玩法思路推荐列表（含 `verified` / `theorycrafted` 徽章）+ 可选 DeepSeek 深聊设置入口。
-- **新开对话窗口直接发送以下指令即可无缝开工 M2**：
-  > 「请先阅读 `docs/CHECKPOINT.md`、`docs/DEV_ENVIRONMENT.md` 和 `docs/WORK_PLAN.md`（第 5 章与 M2 里程碑），从当前断点开始执行 M2：先由你搭建 `apps/web`（React + Vite + Tailwind + Zustand + AntV G6 v5 纯 Canvas 关系网/思维导图核心与状态层），并按文件边界拆出可交给 Gemini Web（GemLatch 模式 1）或 `gemini.cmd` 并行编写的独立计算器面板任务清单。」
+- **当前断点**：**M0 + M1 已 100% 验收闭环，M2 Phase 1（`apps/web` 完整底座与 AntV G6 v5 纯 Canvas 关系网/思维导图）已验收通过**（40 个 TS 单测 + 10 个 Python 单测全绿，Chrome 实测 PC 桌面端 + Mobile 390×844 均 0 报错、空 API Key 全程零外网请求）。
+  - 核心产物：`apps/web/src/platform/`（`PlatformAdapter` + 离线包加载/本地手动导入）、`apps/web/src/store/`（Zustand 状态机与实时 Ban/雷达/推荐计算）、`apps/web/src/graph/`（纯 Canvas G6 v5 关系网 + 5 分支思维导图 + HUD 工具栏）、`apps/web/src/components/`（`BanTopBar` / `ResponsivePanelShell` / `NodeInspectorCard` / `AiSettingsModal`）、`apps/web/src/panels/contracts.ts`（冻结契约）及 4 个严格类型化面板槽位，以及分流任务手册 [M2_PARALLEL_TASKS.md](./M2_PARALLEL_TASKS.md)。
+- **下一步目标（M2 Phase 2：按零重叠文件边界并行填充 4 个计算器/推荐面板 + 补齐单测）**：
+  - 详细冻结文件边界、GemLatch 模式 1 `allowlist.toml` 追加片段（`tsc_web_check` / `vitest_web`）、真实 `@weishu/core-engine` 导出速查表与 5 个即贴即用 Prompt 均已写入 **[docs/M2_PARALLEL_TASKS.md](./M2_PARALLEL_TASKS.md)**：
+    - **Task A（Gemini Web + GemLatch 模式 1）**：`apps/web/src/panels/StackingCalculatorPanel.tsx`（四合院预设、拓扑编辑器、`MechanicsConfig` 边界开关、白/金华法琳 105→84 降次预警）
+    - **Task B（Gemini Web + GemLatch 模式 1）**：`apps/web/src/panels/DpsCalculatorPanel.tsx`（四段面板、破甲/法穿四步顺序、30fps 攻速帧 `aspdToNextFrame` 指示、盟约层数注入与防/抗对比）
+    - **Task C（Gemini Web + GemLatch 模式 1）**：`apps/web/src/panels/RetrievalPanel.tsx`（正向 100%/≥50% 雷达 + 反向多步链式检索 `findReverseRetrievalPaths` + 候选池抽屉 + 点击高亮 G6 画布链路）
+    - **Task D（Gemini Web + GemLatch 模式 1 或 `gemini.cmd`）**：`apps/web/src/panels/RecommendPanel.tsx`（5 维透明打分条、`verified`/`needs_review`/`theorycrafted` 徽章过滤、平滑转阵与可选 DeepSeek 深聊）
+    - **Task E（`gemini.cmd -m gemini-3.8-flash` / `gemini-3.5-flash-lite`）**：`apps/web/src/panels/__tests__/**` 面板单测与离线红线巡检
+- **分流执行与回收验收指令**：
+  1. **Gemini Web + GemLatch 模式 1**：确认 `git status` 干净后运行 `powershell -ExecutionPolicy Bypass -File .\.tools\gemlatch\start-weishu-safe.ps1`，打开 `https://gemini.google.com/devmode`，直接复制粘贴 `docs/M2_PARALLEL_TASKS.md` 中的 **Task A / B / C / D** Prompt 逐项完成并人工点选 Allow；用完务必运行 `stop-weishu.ps1`。
+  2. **官方 `gemini.cmd`**：在 `F:\weishuxieyi` 执行 `gemini.cmd --skip-trust -m gemini-3.8-flash -p "请阅读 docs/M2_PARALLEL_TASKS.md 的 Task E 并执行。"`。
+  3. **回到 Antigravity 统一验收**：发送以下指令做收口验证并提交推送：
+     > 「请先阅读 `docs/CHECKPOINT.md` 和 `docs/M2_PARALLEL_TASKS.md`，检查当前 `git diff` 是否严守文件写边界，运行全仓 `pnpm.cmd typecheck; pnpm.cmd build; pnpm.cmd test; pipeline\.venv\Scripts\pytest.exe -q pipeline\tests` 及浏览器联调验收（PC + Mobile），通过后更新 `CHECKPOINT.md` 并提交推送，随后准备进入 M3。」
