@@ -164,10 +164,10 @@ describe('SHA-256 & Manifest Validation (hotUpdater.ts)', () => {
     const rawBundle = fs.readFileSync(bundlePath, 'utf8');
     const manifest = JSON.parse(fs.readFileSync(manifestPath, 'utf8')) as DataBundleManifest;
 
-    const expectedHash = 'bb2be24a5951799745b62e2593d31c3bd524ea42fef9901691edc9aa31c5ed87';
-    expect(manifest.sha256).toBe(expectedHash);
-    expect(await computeSha256Hex(rawBundle)).toBe(expectedHash);
-    expect(computeSha256HexPure(rawBundle)).toBe(expectedHash);
+    // Dynamically verify against the freshly built manifest.json SHA-256 (timestamped per build)
+    expect(manifest.sha256).toMatch(/^[0-9a-f]{64}$/);
+    expect(await computeSha256Hex(rawBundle)).toBe(manifest.sha256);
+    expect(computeSha256HexPure(rawBundle)).toBe(manifest.sha256);
   });
 
   it('falls back cleanly to pure-TS SHA-256 when crypto.subtle is unavailable', async () => {
