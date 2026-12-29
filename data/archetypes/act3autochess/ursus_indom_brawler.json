@@ -1,0 +1,228 @@
+{
+  "archetypeId": "ursus_indom_brawler",
+  "title": "乌萨斯不屈前排搏命稳血流",
+  "origin": "community_extracted",
+  "verificationStatus": "verified",
+  "relatedArchetypeIds": [
+    "ursus_swift_arcane",
+    "egir_indom_devour",
+    "sub_immune_mira_doc_indom"
+  ],
+  "meta": {
+    "seasonId": "act3autochess",
+    "patchVersion": "V3_1_1",
+    "patchEffectiveDate": "2026-12-02T16:00:00+08:00",
+    "applicableModes": [
+      "mode_multi_funny",
+      "mode_multi_normal",
+      "mode_multi_hard",
+      "mode_multi_abyss"
+    ],
+    "status": "active",
+    "confidence": 0.9,
+    "freshnessWeight": 1.0
+  },
+  "banConstraints": {
+    "mustAliveBonds": [
+      "ursusShip",
+      "indomShip"
+    ],
+    "mustAliveUnits": [
+      "char_4207_branch",
+      "char_4224_turdus",
+      "char_4247_oxi",
+      "char_4016_kazema"
+    ],
+    "favorableBans": [
+      "iberiaShip",
+      "lethaniaShip",
+      "kjeragShip"
+    ],
+    "pivotTargets": [
+      "ursus_swift_arcane",
+      "egir_indom_devour",
+      "sub_immune_mira_doc_indom"
+    ]
+  },
+  "startupAndEconomy": {
+    "recommendedStrategies": [
+      "band_ursus",
+      "band_survive",
+      "band_qalaisa",
+      "band_sarkazb"
+    ],
+    "recommendedDiyUnits": [
+      "char_4247_oxi",
+      "char_188_helage"
+    ],
+    "earlyTransition": "1~3 本围绕烈夏、折桠（乌萨斯+不屈双栖且转化固定层）与摆渡人/宴低成本开 3 乌萨斯+2 不屈稳血，3 本优先抓乌啾（按乌萨斯人数转化固定层）与奥尔佳（获得即白嫖乌萨斯呼吸器，+1 阻挡且再部署叠攻）。",
+    "levelingRhythm": "4 本重点补风丸（击倒/替身替换高频叠不屈）与赫拉格（险境以上补乌萨斯+突袭部署双叠），稳血上 5~6 本补怒潮凛冬、隐德来希/史尔特尔与塔露拉，凑齐 6 乌萨斯（受击转 10 秒缓伤+阻挡法术灼烧）+ 3 不屈（倒地全员+5 SP 与高概率瞬活）打肉搏持久战。"
+  },
+  "stackingEngine": {
+    "primaryBonds": [
+      "ursusShip",
+      "indomShip"
+    ],
+    "secondaryBonds": [
+      "raidShip",
+      "docShip"
+    ],
+    "coreUnits": [
+      {
+        "charId": "char_4207_branch",
+        "preferRank": "elite",
+        "role": "stacker",
+        "note": "1 阶唯一乌萨斯+不屈双栖核心，进入休整期转化 2/精锐 4 层乌萨斯临时层为固定层，是低本稳血与启动不屈的基石"
+      },
+      {
+        "charId": "char_4224_turdus",
+        "preferRank": "elite",
+        "role": "stacker",
+        "note": "3 阶乌萨斯+聚合核心转化器，场上每名乌萨斯干员转化 1/精锐 2 层临时层，6 乌萨斯下每回合稳定固化 12+ 层"
+      },
+      {
+        "charId": "char_4016_kazema",
+        "preferRank": "elite",
+        "role": "stacker",
+        "note": "3 阶纯不屈叠层主力，击倒或与傀儡替身替换即+2/10（精锐+4/20）不屈，单卡拉升地面全员瞬活概率"
+      },
+      {
+        "charId": "char_188_helage",
+        "preferRank": "elite",
+        "role": "stacker",
+        "note": "4 阶乌萨斯+突袭搏命前排，部署/不屈瞬活重复触发【乌萨斯】【突袭】+4/12（精锐+8/24），完美契合乌萨斯呼吸器"
+      },
+      {
+        "charId": "char_350_surtr",
+        "preferRank": "elite",
+        "role": "stacker",
+        "note": "6 阶突袭+不屈收割机，登场与突袭跳飞各吃一次叠层（精锐+8/32），自带锁血配合不屈复活强行换掉精英怪"
+      },
+      {
+        "charId": "char_4247_oxi",
+        "preferRank": "elite",
+        "role": "grant_stacker",
+        "note": "6 阶终局核心，6 乌萨斯精锐下每次击倒额外提供 8 层临时层，配合 6 乌萨斯阻挡法伤灼烧形成近战绞肉机"
+      }
+    ],
+    "positionTopology": [
+      {
+        "fromCharId": "char_4179_monstr",
+        "toCharId": "char_188_helage",
+        "relation": "around_8"
+      },
+      {
+        "fromCharId": "char_4179_monstr",
+        "toCharId": "char_4016_kazema",
+        "relation": "around_8"
+      }
+    ]
+  },
+  "transferAndRetrieval": {
+    "transfers": [
+      {
+        "carrierCharId": "char_350_surtr",
+        "equipId": "chess_item_3_12_e_a",
+        "targetBondId": "ursusShip"
+      },
+      {
+        "carrierCharId": "char_4247_oxi",
+        "equipId": "chess_item_2_01_e_a",
+        "targetBondId": "indomShip"
+      }
+    ],
+    "retrievalChains": [
+      {
+        "anchorCharId": "char_4207_branch",
+        "tool": "pager_module",
+        "targetLevelL": 4,
+        "targetCharIds": [
+          "char_4224_turdus",
+          "char_188_helage",
+          "char_4245_alga"
+        ],
+        "note": "折桠第一盟约为乌萨斯，4 本寻呼模块精准补齐乌啾、赫拉格与奥尔佳"
+      },
+      {
+        "anchorCharId": "char_194_leto",
+        "tool": "hr_record",
+        "targetLevelL": 6,
+        "targetCharIds": [
+          "char_4247_oxi",
+          "char_1051_headb2"
+        ],
+        "note": "烈夏第一盟约为乌萨斯，6 本人事部记录定向捞塔露拉与怒潮凛冬"
+      },
+      {
+        "anchorCharId": "char_337_utage",
+        "tool": "comm_device",
+        "targetLevelL": 6,
+        "targetCharIds": [
+          "char_4016_kazema",
+          "char_4010_etlchi",
+          "char_350_surtr"
+        ],
+        "note": "宴第一盟约为不屈，6 本简易通讯机精准检索风丸、隐德来希与史尔特尔"
+      }
+    ],
+    "keyFusions": [
+      "chess_item_6_06_e_a",
+      "chess_item_6_10_e_a",
+      "chess_item_6_12_e_a"
+    ]
+  },
+  "terminalCarries": {
+    "mainCarries": [
+      "char_4247_oxi",
+      "char_1051_headb2"
+    ],
+    "subCarries": [
+      "char_350_surtr",
+      "char_188_helage"
+    ],
+    "substitutes": {
+      "char_350_surtr": [
+        "char_188_helage",
+        "char_4010_etlchi"
+      ]
+    },
+    "requires9PopDoc": false
+  },
+  "pitfallsAndCounters": {
+    "pitfalls": [
+      "6 乌萨斯【受击转 10 秒缓伤】仅在击倒伤害来源时才中止流失，必须依托 3 不屈瞬活回 SP、汲取者之镰或乌啾 2 聚合抬血，忌无回复站桩硬抗远程集火。",
+      "突袭（raidShip）在标准模拟（mode_multi_funny）被轮换禁用，标准模拟下直接走 6 乌萨斯+3 不屈+2 聚合保底吃鸡；险境以上再顺手补赫拉格+史尔特尔凑 2 突袭（50 层全员+50 攻速）。",
+      "奥尔佳（char_4245_alga）获得即白送 1~2 件乌萨斯呼吸器，切勿花钱硬刷商城买呼吸器；同时不要抓取无副盟约不产层的 4 阶维伊。"
+    ],
+    "bossCounters": [
+      {
+        "tip": "面对高频高压 Boss 时，将不退者卫护系统给主坦前排吸收控制与诱导，靠 6 乌萨斯阻挡法伤灼烧+3 不屈倒地全员+5 SP 快速打出塔露拉与史尔特尔连续技能斩杀。"
+      }
+    ]
+  },
+  "sources": [
+    {
+      "platform": "bilibili",
+      "author": "柠檬味の小小猪",
+      "title": "轻松上手！迅捷灵巧乌萨斯运营思路保姆级解说一图流【卫戍协议：规程】",
+      "url": "https://www.bilibili.com/video/BV1YkULzzEA6",
+      "publishedAt": "2026-12-19T17:08:22+08:00",
+      "timestamps": [
+        "01:40",
+        "02:41",
+        "04:25"
+      ]
+    },
+    {
+      "platform": "bilibili",
+      "author": "魔法Zc目录",
+      "title": "【明日方舟】卫戍协议联赛！《舟戍杯#3乌萨斯major》比赛录像  |魔法Zc目录 龙哥哥今天又鸽了",
+      "url": "https://www.bilibili.com/video/BV1yJ25zUEME",
+      "publishedAt": "2026-12-28T12:00:00+08:00",
+      "timestamps": [
+        "00:13",
+        "01:06:53"
+      ]
+    }
+  ]
+}

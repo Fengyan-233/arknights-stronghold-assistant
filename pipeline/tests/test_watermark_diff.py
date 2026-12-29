@@ -154,9 +154,9 @@ def test_load_repo_sources_yaml_and_no_embedded_secrets() -> None:
     # LLM/VLM defaults
     assert cfg.llm.base_url == "https://api.deepseek.com/v1"
     assert cfg.llm.api_key_env == "DEEPSEEK_API_KEY"
-    assert cfg.llm.l1_model == "deepseek-chat"
-    assert cfg.llm.l2_model == "deepseek-chat"
-    assert cfg.llm.vlm_model == "deepseek-chat"
+    assert cfg.llm.l1_model == "deepseek-flash"
+    assert cfg.llm.l2_model == "deepseek-flash"
+    assert cfg.llm.vlm_model == "deepseek-flash"
     assert cfg.llm.max_tokens_per_run > 0
     assert cfg.llm.max_cny_budget_per_run > 0
 

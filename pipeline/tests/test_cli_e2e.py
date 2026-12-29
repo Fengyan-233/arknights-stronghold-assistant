@@ -381,3 +381,71 @@ def test_dist_bundle_loads_three_seed_archetypes_with_zero_l3_errors() -> None:
     }
     assert tocka_card.get("pregameRequirements")
     assert any("2 技能" in req or "2技能" in req for req in tocka_card["pregameRequirements"])
+
+
+def test_dist_bundle_full_strategy_library_coverage_matrix() -> None:
+    """Verify full M3 strategy library (>=20 cards, 10 core bonds x2+, >=3 pure sub-bond-only, 0 L3 errors)."""
+    bundle = json.loads((DIST_DIR / "bundle.json").read_text(encoding="utf-8"))
+    manifest = json.loads((DIST_DIR / "manifest.json").read_text(encoding="utf-8"))
+    watermark = load_watermark_config()
+
+    actual_sha = hashlib.sha256((DIST_DIR / "bundle.json").read_bytes()).hexdigest()
+    assert manifest["sha256"] == actual_sha
+
+    archetypes = bundle["archetypes"]
+    assert len(archetypes) >= 20, f"Expected >=20 archetypes in bundle, got {len(archetypes)}"
+
+    by_id = {card["archetypeId"]: card for card in archetypes}
+    assert len(by_id) == len(archetypes), "Duplicate archetypeId detected in bundle"
+
+    bonds_by_id = {b["bondId"]: b for b in bundle["bonds"]}
+    core_bond_ids = sorted(bid for bid, b in bonds_by_id.items() if b.get("category") == "core")
+    assert len(core_bond_ids) == 10, f"Expected 10 core bonds, got {len(core_bond_ids)}"
+    core_set = set(core_bond_ids)
+
+    # 1. Every archetype must pass L3 anti-hallucination validation with 0 errors and valid cross-links
+    for aid, card in sorted(by_id.items()):
+        res = validate_archetype_draft(card, bundle, watermark)
+        errors = [i for i in res.issues if i.severity == "error"]
+        assert res.passed is True, f"{aid} failed L3 validation: {res.issues}"
+        assert res.routed_to_review is False, f"{aid} routed to review: {res.issues}"
+        assert errors == [], f"{aid} had L3 errors: {errors}"
+
+        for pt in card.get("banConstraints", {}).get("pivotTargets", []):
+            assert pt in by_id, f"{aid} has dangling pivotTarget: {pt}"
+        for rel in card.get("relatedArchetypeIds", []):
+            assert rel in by_id, f"{aid} has dangling relatedArchetypeId: {rel}"
+        for br in card.get("banBranches", []):
+            for pt in br.get("pivotTargets", []):
+                assert pt in by_id, f"{aid} branch {br.get('branchName')!r} has dangling pivotTarget: {pt}"
+
+    # 2. Coverage matrix: all 10 core bonds >= 2 cards (including single-core + dual/multi-sub)
+    pure_sub_ids: list[str] = []
+    for cb in core_bond_ids:
+        matched: list[str] = []
+        single_core: list[str] = []
+        dual_or_multi: list[str] = []
+        for aid, card in sorted(by_id.items()):
+            must_bonds = card.get("banConstraints", {}).get("mustAliveBonds", [])
+            se = card.get("stackingEngine", {})
+            prim_bonds = se.get("primaryBonds", [])
+            sec_bonds = se.get("secondaryBonds", [])
+            core_refs = sorted(set(b for b in (must_bonds + prim_bonds) if b in core_set))
+            sub_refs = sorted(set(b for b in (must_bonds + prim_bonds + sec_bonds) if b not in core_set))
+            if cb in core_refs:
+                matched.append(aid)
+                if len(core_refs) == 1 and len(sub_refs) >= 1:
+                    single_core.append(aid)
+                if len(core_refs) >= 2 or len(sub_refs) >= 2:
+                    dual_or_multi.append(aid)
+        assert len(matched) >= 2, f"Core bond {cb} has <2 archetypes: {matched}"
+        assert len(single_core) >= 1, f"Core bond {cb} lacks a single-core + sub-bond archetype"
+        assert len(dual_or_multi) >= 1, f"Core bond {cb} lacks a dual-core or multi-sub archetype"
+
+    # 3. At least 3 pure sub-bond-only archetypes (0 core bonds in mustAliveBonds)
+    for aid, card in sorted(by_id.items()):
+        must_bonds = card.get("banConstraints", {}).get("mustAliveBonds", [])
+        if must_bonds and all(b not in core_set for b in must_bonds):
+            pure_sub_ids.append(aid)
+    assert len(pure_sub_ids) >= 3, f"Expected >=3 pure sub-bond-only archetypes, got {pure_sub_ids}"
+

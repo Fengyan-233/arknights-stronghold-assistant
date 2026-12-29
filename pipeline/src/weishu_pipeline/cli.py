@@ -3,8 +3,10 @@
 from __future__ import annotations
 
 import argparse
+from concurrent.futures import ThreadPoolExecutor, as_completed
 import json
 import sys
+import time
 from pathlib import Path
 from typing import Any
 
@@ -28,6 +30,7 @@ from .m3_models import (
     DEFAULT_SOURCES_PATH,
     DEFAULT_WATERMARK_PATH,
     RawGuideItem,
+    load_local_env,
     load_sources_config,
     load_watermark_config,
 )
@@ -326,6 +329,12 @@ def _build_parser() -> argparse.ArgumentParser:
         default=DEFAULT_SOURCES_PATH,
         help="Path to sources.yaml",
     )
+    p_extract.add_argument(
+        "--workers",
+        type=int,
+        default=4,
+        help="Number of concurrent worker threads for extraction (default: 4)",
+    )
 
     # M3 subcommand 5: validate
     p_validate = sub.add_parser(
@@ -478,45 +487,95 @@ def _cmd_crawl(args: argparse.Namespace) -> int:
 
 
 def _cmd_extract(args: argparse.Namespace) -> int:
+    t_start = time.perf_counter()
     watermark = load_watermark_config(args.watermark)
     sources = load_sources_config(args.sources)
     bundle = json.loads(args.bundle.read_text(encoding="utf-8"))
     vocab_text = build_controlled_vocab_prompt(bundle)
     items = _load_raw_guide_items(args.input)
 
+    max_workers = max(1, int(getattr(args, "workers", 4)))
+
+    def _process_item(item: RawGuideItem) -> dict[str, Any]:
+        item_tokens = 0
+        try:
+            if not args.skip_l1:
+                l1 = screen_l1_item(item, watermark, llm_config=sources.llm)
+                item_tokens += l1.tokens_used
+                if not l1.is_relevant or l1.is_outdated_repost:
+                    return {
+                        "status": "skipped_l1",
+                        "result": None,
+                        "tokens": item_tokens,
+                        "error": None,
+                    }
+
+            vlm_notes = ""
+            if args.vlm and item.image_urls:
+                candidate_urls = [u for u in item.image_urls if is_infographic_candidate(u)]
+                if candidate_urls:
+                    vlm_res = extract_infographic_vlm(
+                        candidate_urls,
+                        watermark,
+                        llm_config=sources.llm,
+                    )
+                    item_tokens += int(vlm_res.get("tokens_used") or 0)
+                    vlm_notes = format_vlm_notes(vlm_res)
+
+            l2 = extract_l2_archetype(
+                item,
+                watermark,
+                vocab_text,
+                vlm_notes=vlm_notes,
+                llm_config=sources.llm,
+            )
+            item_tokens += l2.tokens_used
+            return {
+                "status": "ok",
+                "result": l2.to_dict(),
+                "tokens": item_tokens,
+                "error": None,
+            }
+        except Exception as exc:  # noqa: BLE001
+            return {
+                "status": "error",
+                "result": None,
+                "tokens": item_tokens,
+                "error": f"{type(exc).__name__}: {exc}",
+            }
+
+    outcomes: list[dict[str, Any] | None] = [None] * len(items)
+    if items:
+        with ThreadPoolExecutor(max_workers=min(max_workers, len(items))) as executor:
+            future_to_idx = {
+                executor.submit(_process_item, item): idx
+                for idx, item in enumerate(items)
+            }
+            for future in as_completed(future_to_idx):
+                idx = future_to_idx[future]
+                outcomes[idx] = future.result()
+
     results: list[dict[str, Any]] = []
     total_tokens = 0
     skipped_l1 = 0
+    failed_items = 0
 
-    for item in items:
-        if not args.skip_l1:
-            l1 = screen_l1_item(item, watermark, llm_config=sources.llm)
-            total_tokens += l1.tokens_used
-            if not l1.is_relevant or l1.is_outdated_repost:
-                skipped_l1 += 1
-                continue
-
-        vlm_notes = ""
-        if args.vlm and item.image_urls:
-            candidate_urls = [u for u in item.image_urls if is_infographic_candidate(u)]
-            if candidate_urls:
-                vlm_res = extract_infographic_vlm(
-                    candidate_urls,
-                    watermark,
-                    llm_config=sources.llm,
-                )
-                total_tokens += int(vlm_res.get("tokens_used") or 0)
-                vlm_notes = format_vlm_notes(vlm_res)
-
-        l2 = extract_l2_archetype(
-            item,
-            watermark,
-            vocab_text,
-            vlm_notes=vlm_notes,
-            llm_config=sources.llm,
-        )
-        total_tokens += l2.tokens_used
-        results.append(l2.to_dict())
+    for idx, outcome in enumerate(outcomes):
+        if outcome is None:
+            continue
+        total_tokens += int(outcome.get("tokens") or 0)
+        status = outcome.get("status")
+        if status == "ok" and outcome.get("result") is not None:
+            results.append(outcome["result"])
+        elif status == "skipped_l1":
+            skipped_l1 += 1
+        elif status == "error":
+            failed_items += 1
+            src_id = items[idx].source_id
+            print(
+                f"[extract] WARN item {src_id} failed: {outcome.get('error')}",
+                file=sys.stderr,
+            )
 
     est_cny = estimate_cost_cny(
         prompt_tokens=int(total_tokens * 0.75),
@@ -531,9 +590,11 @@ def _cmd_extract(args: argparse.Namespace) -> int:
         json.dumps(results, ensure_ascii=False, indent=2) + "\n",
         encoding="utf-8",
     )
+    elapsed = time.perf_counter() - t_start
     print(
         f"[extract] Extracted {len(results)} draft(s) "
-        f"(skipped_l1={skipped_l1}, tokens={total_tokens}, est_cost=¥{est_cny:.4f}) -> {args.out}"
+        f"(skipped_l1={skipped_l1}, failed={failed_items}, workers={max_workers}, "
+        f"tokens={total_tokens}, est_cost=¥{est_cny:.4f}, elapsed={elapsed:.2f}s) -> {args.out}"
     )
     return 0
 
@@ -581,6 +642,7 @@ def _cmd_validate(args: argparse.Namespace) -> int:
 
 
 def main(argv: list[str] | None = None) -> int:
+    load_local_env()
     parser = _build_parser()
     args = parser.parse_args(argv)
 

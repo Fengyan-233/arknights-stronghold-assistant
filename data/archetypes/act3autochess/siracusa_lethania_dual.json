@@ -1,0 +1,289 @@
+{
+  "archetypeId": "siracusa_lethania_dual",
+  "title": "叙莱复奏双核精准奥术流",
+  "origin": "community_extracted",
+  "verificationStatus": "verified",
+  "relatedArchetypeIds": [
+    "siracusa_lappland_swarm",
+    "lethania_arcane_mira",
+    "kazimierz_lethania_dual_arcane"
+  ],
+  "banBranches": [
+    {
+      "branchName": "分支A：叙拉古+莱塔尼亚+精准+奥术完全体（四模式通用）",
+      "extraBans": [],
+      "earlyMidPlan": "1~3本以拉普兰德+复奏+奥斯塔+折光+伺夜搭起低本刷新与精准双叠骨架，车尔尼白嫖莱塔尼亚小鼓；4本抓艾雅法拉与安洁莉娜，5本上薇薇安娜与铃兰，6本荒芜拉普兰德精锐化全叙拉古群叠并由薇薇安娜跨阵营共享奥术抬高叠层上限。",
+      "stackers": [
+        "char_4031_liesel",
+        "char_427_vigil",
+        "char_499_kaitou",
+        "char_4098_vvana",
+        "char_1038_whitw2"
+      ],
+      "searchAnchors": [
+        "char_140_whitew",
+        "char_183_skgoat",
+        "char_4134_cetsyr"
+      ],
+      "pivotTargets": [
+        "siracusa_lappland_swarm",
+        "lethania_arcane_mira"
+      ]
+    },
+    {
+      "branchName": "分支B：精准被Ban·纯叙莱奥术法爆流",
+      "extraBans": [
+        "preciShip"
+      ],
+      "earlyMidPlan": "放弃折光与伺夜精准支线，聚焦复奏+奥斯塔+安洁莉娜刷新叠层与黑键/纯烬艾雅法拉补莱塔尼亚，6本给艾雅法拉转叙拉古正装、荒芜拉普兰德转莱塔尼亚小鼓，依靠3奥术削法抗与6叙/6莱双高额加成暴力融化。",
+      "stackers": [
+        "char_4031_liesel",
+        "char_291_aglina",
+        "char_4046_ebnhlz",
+        "char_4098_vvana",
+        "char_1038_whitw2"
+      ],
+      "searchAnchors": [
+        "char_140_whitew",
+        "char_183_skgoat",
+        "char_4134_cetsyr"
+      ],
+      "pivotTargets": [
+        "lethania_arcane_mira",
+        "siracusa_lappland_swarm"
+      ]
+    }
+  ],
+  "meta": {
+    "seasonId": "act3autochess",
+    "patchVersion": "V3_1_1",
+    "patchEffectiveDate": "2026-12-02T16:00:00+08:00",
+    "applicableModes": [
+      "mode_multi_funny",
+      "mode_multi_normal",
+      "mode_multi_hard",
+      "mode_multi_abyss"
+    ],
+    "status": "active",
+    "confidence": 0.94,
+    "freshnessWeight": 1.0
+  },
+  "banConstraints": {
+    "mustAliveBonds": [
+      "siracusaShip",
+      "lethaniaShip",
+      "preciShip",
+      "arcaneShip"
+    ],
+    "mustAliveUnits": [
+      "char_4031_liesel",
+      "char_1038_whitw2",
+      "char_4098_vvana",
+      "char_180_amgoat",
+      "char_427_vigil"
+    ],
+    "favorableBans": [
+      "egirShip",
+      "iberiaShip",
+      "ursusShip"
+    ],
+    "pivotTargets": [
+      "siracusa_lappland_swarm",
+      "lethania_arcane_mira",
+      "kazimierz_lethania_dual_arcane"
+    ]
+  },
+  "startupAndEconomy": {
+    "recommendedStrategies": [
+      "band_siracusa",
+      "band_lethania",
+      "band_bond"
+    ],
+    "recommendedDiyUnits": [
+      "char_1038_whitw2",
+      "char_180_amgoat"
+    ],
+    "earlyTransition": "1~2本优先抓拉普兰德、地灵、奥斯塔（白嫖免费刷新）、复奏（每回合首次主动刷新叙拉古与莱塔尼亚双+3/6，整备区也生效！）与折光（休整期莱塔尼亚+精准+3/6）；搭配量体裁衣策略每回合首次刷新返1费实现零成本滚雪球，3本抓伺夜（弱点伤害击倒双叠叙拉古/精准）、忍冬与车尔尼（白嫖莱塔尼亚小鼓）。",
+    "levelingRhythm": "2~3本靠复奏+奥斯塔+伺夜高成型率稳血过渡，第5~6回合升4本找艾雅法拉、黑键与安洁莉娜（顺手吃刷新红利叠叙拉古）；第8~9回合升5本找薇薇安娜与铃兰（放忍冬或车尔尼身后），第11回合上6本冲精锐荒芜拉普兰德与魔王（通讯机空集自检索100%必出自身）。"
+  },
+  "stackingEngine": {
+    "primaryBonds": [
+      "siracusaShip",
+      "lethaniaShip"
+    ],
+    "secondaryBonds": [
+      "preciShip",
+      "arcaneShip"
+    ],
+    "coreUnits": [
+      {
+        "charId": "char_4031_liesel",
+        "preferRank": "elite",
+        "role": "stacker",
+        "note": "2阶唯一莱塔尼亚+叙拉古双户口桥梁，每回合首次主动刷新使叙拉古与莱塔尼亚同时+3/精锐+6（整备区同样生效，不占上场人口）"
+      },
+      {
+        "charId": "char_1038_whitw2",
+        "preferRank": "elite",
+        "role": "grant_stacker",
+        "note": "6阶叙拉古+奥术核心，精锐化赋予全叙拉古干员击倒叠叙拉古特质（+4/40），因自带奥术天然享受薇薇安娜全图叠层上限+7/+14加成"
+      },
+      {
+        "charId": "char_4098_vvana",
+        "preferRank": "elite",
+        "role": "cap_add",
+        "note": "5阶莱塔尼亚+奥术上限放大器，全图同盟约干员每场战斗叠层上限+7/精锐+14，无需转职即可直接抬高荒芜拉普兰德与黑键上限"
+      },
+      {
+        "charId": "char_427_vigil",
+        "preferRank": "elite",
+        "role": "stacker",
+        "note": "3阶叙拉古+精准主力，弱点伤害击倒双叠叙拉古与精准（白+2/8，金+4/16），与2阶折光组成双核心精准引擎"
+      },
+      {
+        "charId": "char_180_amgoat",
+        "preferRank": "elite",
+        "role": "stacker",
+        "note": "4阶莱塔尼亚+奥术法爆主C，莱塔尼亚与奥术每叠加1~2层提升攻与回技力，转职叙拉古正装后兼具高攻速与精锐荒芜群叠"
+      },
+      {
+        "charId": "char_358_lisa",
+        "preferRank": "either",
+        "role": "grant_stacker",
+        "note": "5阶休整期触发器，站忍冬身后每回合白嫖+6/12叙拉古，或站车尔尼身后白嫖莱塔尼亚小鼓供荒芜转职"
+      }
+    ],
+    "positionTopology": [
+      {
+        "fromCharId": "char_358_lisa",
+        "toCharId": "char_4026_vulpis",
+        "relation": "front_of"
+      },
+      {
+        "fromCharId": "char_358_lisa",
+        "toCharId": "char_4047_pianst",
+        "relation": "front_of"
+      }
+    ]
+  },
+  "transferAndRetrieval": {
+    "transfers": [
+      {
+        "carrierCharId": "char_1038_whitw2",
+        "equipId": "chess_item_4_09_e_a",
+        "targetBondId": "lethaniaShip"
+      },
+      {
+        "carrierCharId": "char_180_amgoat",
+        "equipId": "chess_item_3_01_e_a",
+        "targetBondId": "siracusaShip"
+      }
+    ],
+    "retrievalChains": [
+      {
+        "anchorCharId": "char_140_whitew",
+        "tool": "pager_module",
+        "targetLevelL": 6,
+        "targetCharIds": [
+          "char_1038_whitw2",
+          "char_358_lisa",
+          "char_427_vigil"
+        ],
+        "note": "拉普兰德第一盟约为叙拉古，6本寻呼模块高效定向捞荒芜拉普兰德与铃兰"
+      },
+      {
+        "anchorCharId": "char_183_skgoat",
+        "tool": "pager_module",
+        "targetLevelL": 5,
+        "targetCharIds": [
+          "char_4098_vvana",
+          "char_180_amgoat",
+          "char_4046_ebnhlz"
+        ],
+        "note": "地灵第一盟约为莱塔尼亚，5本寻呼模块精准找薇薇安娜与艾雅法拉"
+      },
+      {
+        "anchorCharId": "char_4134_cetsyr",
+        "tool": "comm_device",
+        "targetLevelL": 6,
+        "targetCharIds": [
+          "char_4134_cetsyr"
+        ],
+        "note": "魔王第一盟约为调和（候选集为空），6本简易通讯机100%必出自身用于快速合精锐同时叠双核心盟约"
+      }
+    ],
+    "keyFusions": [
+      "chess_item_6_03_e_a",
+      "chess_item_6_10_e_a",
+      "chess_item_6_08_e_a"
+    ]
+  },
+  "terminalCarries": {
+    "mainCarries": [
+      "char_1038_whitw2",
+      "char_180_amgoat"
+    ],
+    "subCarries": [
+      "char_4098_vvana",
+      "char_427_vigil"
+    ],
+    "substitutes": {
+      "char_180_amgoat": [
+        "char_1016_agoat2",
+        "char_4046_ebnhlz"
+      ]
+    },
+    "requires9PopDoc": false
+  },
+  "pitfallsAndCounters": {
+    "pitfalls": [
+      "道中非隐匿关不必过早强开3奥术：3奥术高额减法抗会让小怪提前死光，反而导致荒芜拉普兰德与伺夜在战斗中叠不满击倒层数，关底再补齐3奥术爆发。",
+      "复奏第一盟约是【莱塔尼亚】而非【叙拉古】，用复奏作通讯机/寻呼模块锚点会检索莱塔尼亚牌库而非叙拉古牌库；且复奏只需放整备区即可触发首次主动刷新双叠，无需白占部署位。",
+      "荒芜拉普兰德必须优先凑齐3张晋升【精锐】，否则不会把击倒叠层特质扩散给全体叙拉古干员。",
+      "使用简易通讯机时牢记“优先不出自己”原则：6本给魔王因调和池空集100%稳出魔王，给地灵或复奏5本则可稳捞薇薇安娜与艾雅法拉。"
+    ],
+    "bossCounters": [
+      {
+        "tip": "面对大肥鱼等高爆发小体型Boss时，提前备好聚合急救箱并让铃兰技能范围覆盖主C身前一格第一时间挂减速与脆弱；关底补齐3奥术（反隐+减法抗）与3精准（全远程无视30%双抗），艾雅法拉+荒芜拉普兰德全屏清场。"
+      }
+    ]
+  },
+  "sources": [
+    {
+      "platform": "bilibili",
+      "author": "YaCkylove",
+      "title": "【卫戍协议】叙拉古焚诀 轮椅！但走地流Goat！上能和高远见争播报！一图流+ppt+实战",
+      "url": "https://www.bilibili.com/video/BV1GKkYziEzw",
+      "publishedAt": "2026-12-05T19:27:51+08:00",
+      "timestamps": [
+        "01:10",
+        "02:18",
+        "24:20"
+      ]
+    },
+    {
+      "platform": "bilibili",
+      "author": "柠檬味の小小猪",
+      "title": "超高下限！灵巧奥术莱塔尼亚运营思路保姆级解说一图流【卫戍协议：规程】",
+      "url": "https://www.bilibili.com/video/BV14DUmzWEZi",
+      "publishedAt": "2026-12-23T07:02:32+08:00",
+      "timestamps": [
+        "02:49",
+        "03:03",
+        "04:00",
+        "04:03"
+      ]
+    },
+    {
+      "platform": "bilibili",
+      "author": "雷霆大思考",
+      "title": "95%胜率！AI卫戍协议，最轮椅叙拉古打法",
+      "url": "https://www.bilibili.com/video/BV1SmSgz9Ebd",
+      "publishedAt": "2026-12-26T18:00:00+08:00",
+      "timestamps": [
+        "00:46",
+        "00:55"
+      ]
+    }
+  ]
+}

@@ -56,17 +56,17 @@ heybox:
 llm:
   base_url: "https://api.deepseek.com/v1"
   api_key_env: "DEEPSEEK_API_KEY"
-  l1_model: "deepseek-chat"
-  l2_model: "deepseek-chat"
+  l1_model: "deepseek-flash"
+  l2_model: "deepseek-flash"
   vlm_base_url: "https://api.deepseek.com/v1"
   vlm_api_key_env: "VLM_API_KEY"
-  vlm_model: "deepseek-chat"
-  timeout_seconds: 60
+  vlm_model: "deepseek-flash"
+  timeout_seconds: 90
   max_retries: 3
   max_tokens_per_run: 1500000
   max_cny_budget_per_run: 15.0
-  l1_max_tokens: 512
-  l2_max_tokens: 4096
+  l1_max_tokens: 2048
+  l2_max_tokens: 8192
   temperature: 0.1
   input_price_per_1m_cny: 2.0
   output_price_per_1m_cny: 3.0

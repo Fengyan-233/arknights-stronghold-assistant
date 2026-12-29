@@ -1,0 +1,234 @@
+{
+  "archetypeId": "ursus_swift_arcane",
+  "title": "乌萨斯塔露拉冻河奥迅叠层流",
+  "origin": "community_extracted",
+  "verificationStatus": "verified",
+  "pregameRequirements": [
+    "推荐 W（char_113_cqbw）在局外预设为 1 技能提升回转效率；若走冻河高频取消后摇联动，可于局外手动将冻河（char_4244_tocka）切换为 2 技能【意欲呼啸之心】",
+    "若局内联动华法琳走四合院变体，华法琳务必预设为 1 技能且严禁默认直接合金"
+  ],
+  "relatedArchetypeIds": [
+    "ursus_indom_brawler",
+    "kjerag_swift_snhunt_tocka",
+    "sub_speed_skillful_swift_preci"
+  ],
+  "meta": {
+    "seasonId": "act3autochess",
+    "patchVersion": "V3_1_1",
+    "patchEffectiveDate": "2026-12-02T16:00:00+08:00",
+    "applicableModes": [
+      "mode_multi_funny",
+      "mode_multi_normal",
+      "mode_multi_hard",
+      "mode_multi_abyss"
+    ],
+    "status": "active",
+    "confidence": 0.91,
+    "freshnessWeight": 1.0
+  },
+  "banConstraints": {
+    "mustAliveBonds": [
+      "ursusShip",
+      "swiftShip",
+      "arcaneShip"
+    ],
+    "mustAliveUnits": [
+      "char_4247_oxi",
+      "char_4244_tocka",
+      "char_113_cqbw",
+      "char_1047_halo2"
+    ],
+    "favorableBans": [
+      "egirShip",
+      "iberiaShip",
+      "kazimierzShip"
+    ],
+    "pivotTargets": [
+      "ursus_indom_brawler",
+      "kjerag_swift_snhunt_tocka",
+      "sub_speed_skillful_swift_preci"
+    ]
+  },
+  "startupAndEconomy": {
+    "recommendedStrategies": [
+      "band_ursus",
+      "band_jesica",
+      "band_bonus",
+      "band_damaztic"
+    ],
+    "recommendedDiyUnits": [
+      "char_4247_oxi",
+      "char_4244_tocka"
+    ],
+    "earlyTransition": "前三回合全买人保血，优先拿烈夏（开局+4/8 临时层）、折桠（转化固定层）与真理（仅 1 费且兼顾乌萨斯+奥术双户口）开 3 乌萨斯，搭配陨星/青枳铺迅捷、卡达铺奥术；第四回合连升两本，3 本快速找乌啾批量转化乌萨斯临时层数，不长时间停留。",
+    "levelingRhythm": "最迟第 7 回合升 4 本抓 W（休整稳定+12/24 迅捷）与霍尔海雅（开技叠奥术），最迟第 11 回合上 5 本集中搜冻河（乌萨斯+迅捷双叠）、溯光星源（耗资叠奥术）与怒潮凛冬，6 本合精锐塔露拉将 6 乌萨斯击倒临时层拉升至每杀+8 层并补逻各斯/妮芙终结 Boss。"
+  },
+  "stackingEngine": {
+    "primaryBonds": [
+      "ursusShip",
+      "swiftShip",
+      "arcaneShip"
+    ],
+    "secondaryBonds": [
+      "docShip",
+      "visiShip"
+    ],
+    "coreUnits": [
+      {
+        "charId": "char_4247_oxi",
+        "preferRank": "elite",
+        "role": "grant_stacker",
+        "note": "6 阶乌萨斯+奥术+协防核心，强化【乌萨斯】击倒叠加临时层数至 4/6 层（6 乌萨斯精锐高达 8 层），决战单局可冲 400+ 总层数"
+      },
+      {
+        "charId": "char_4244_tocka",
+        "preferRank": "elite",
+        "role": "stacker",
+        "note": "5 阶乌萨斯+迅捷双叠中枢（第一盟约乌萨斯），攻击范围内击倒同步叠加乌萨斯（+1/16，精锐+2/32）与迅捷（+1/8，精锐+2/16）"
+      },
+      {
+        "charId": "char_4224_turdus",
+        "preferRank": "elite",
+        "role": "stacker",
+        "note": "3 阶乌萨斯核心转化器，进入休整期时场上每名乌萨斯干员转化 1/精锐 2 层临时层为永久固定层，滚雪球必抓"
+      },
+      {
+        "charId": "char_113_cqbw",
+        "preferRank": "elite",
+        "role": "stacker",
+        "note": "4 阶纯迅捷叠层引擎，休整期结束稳定+12/精锐+24 迅捷，加速跨过 40 层全员回 15 SP 与 229 层 100% 永动线"
+      },
+      {
+        "charId": "char_1047_halo2",
+        "preferRank": "elite",
+        "role": "stacker",
+        "note": "5 阶奥术+迅捷双栖枢纽，休整期按消耗资金叠加奥术（至多+18/精锐+36），快速堆高 3 奥术法伤与减法抗收益"
+      },
+      {
+        "charId": "char_4179_monstr",
+        "preferRank": "elite",
+        "role": "cap_mult",
+        "note": "周围八格叠层上限+30%/精锐+60%，覆盖冻河与霍尔海雅放大单回合战斗叠层天花板"
+      }
+    ],
+    "positionTopology": [
+      {
+        "fromCharId": "char_4179_monstr",
+        "toCharId": "char_4244_tocka",
+        "relation": "around_8"
+      },
+      {
+        "fromCharId": "char_488_buildr",
+        "toCharId": "char_4244_tocka",
+        "relation": "back_of"
+      }
+    ]
+  },
+  "transferAndRetrieval": {
+    "transfers": [
+      {
+        "carrierCharId": "char_4247_oxi",
+        "equipId": "chess_item_3_04_e_a",
+        "targetBondId": "swiftShip"
+      },
+      {
+        "carrierCharId": "char_1047_halo2",
+        "equipId": "chess_item_3_12_e_a",
+        "targetBondId": "ursusShip"
+      }
+    ],
+    "retrievalChains": [
+      {
+        "anchorCharId": "char_194_leto",
+        "tool": "pager_module",
+        "targetLevelL": 6,
+        "targetCharIds": [
+          "char_4247_oxi",
+          "char_4244_tocka"
+        ],
+        "note": "烈夏第一盟约为乌萨斯，6 本寻呼模块高概率定向检索塔露拉与冻河"
+      },
+      {
+        "anchorCharId": "char_219_meteo",
+        "tool": "comm_device",
+        "targetLevelL": 5,
+        "targetCharIds": [
+          "char_113_cqbw",
+          "char_1047_halo2"
+        ],
+        "note": "陨星第一盟约为迅捷，5 本简易通讯机精准捞取 W 与溯光星源"
+      },
+      {
+        "anchorCharId": "char_195_glassb",
+        "tool": "hr_record",
+        "targetLevelL": 5,
+        "targetCharIds": [
+          "char_4244_tocka",
+          "char_1051_headb2"
+        ],
+        "note": "真理虽带奥术但第一盟约为乌萨斯，5 本人事部记录特刷乌萨斯高阶组件"
+      }
+    ],
+    "keyFusions": [
+      "chess_item_6_03_e_a",
+      "chess_item_6_08_e_a",
+      "chess_item_6_10_e_a"
+    ]
+  },
+  "terminalCarries": {
+    "mainCarries": [
+      "char_4247_oxi",
+      "char_4244_tocka"
+    ],
+    "subCarries": [
+      "char_4133_logos",
+      "char_1051_headb2"
+    ],
+    "substitutes": {
+      "char_4133_logos": [
+        "char_4146_nymph",
+        "char_4027_heyak"
+      ]
+    },
+    "requires9PopDoc": false
+  },
+  "pitfallsAndCounters": {
+    "pitfalls": [
+      "V3_1_1 更新后奥术已下放至仅 1 费的 2 阶真理（char_195_glassb），4 阶维伊（char_4226_veen）无副盟约且不产层，常规对局切勿浪费经济抓取维伊。",
+      "真理与冻河的第一盟约均为【乌萨斯】而非奥术/迅捷，切勿用其作为通讯机/寻呼锚点去捞 W 或逻各斯。",
+      "折桠与乌啾是将乌萨斯击倒【临时层数】转化为永久【固定层数】的关键，若未转化则临时层数仅在当回合战斗内生效。",
+      "道中面对非隐匿怪无需过早强开 3 奥术以免敌人死太快漏冻河击倒层数，进终局再凑齐 3 奥术享减法抗与反隐匿。"
+    ],
+    "bossCounters": [
+      {
+        "tip": "6 乌萨斯+塔露拉击倒临时层在 Boss 波次清杂后可达 400~500 层，配合 3 奥术减法抗破隐匿与 229 层迅捷满概率回 15 SP，塔露拉与逻各斯可高频法爆速融终局 Boss。"
+      },
+      {
+        "tip": "面对高威胁隐匿或小体型 Boss 时，可依托乌啾+任意聚合奶妈顺手补 2 聚合防前排暴毙。"
+      }
+    ]
+  },
+  "sources": [
+    {
+      "platform": "bilibili",
+      "author": "柠檬味の小小猪",
+      "title": "轻松上手！迅捷灵巧乌萨斯运营思路保姆级解说一图流【卫戍协议：规程】",
+      "url": "https://www.bilibili.com/video/BV1YkULzzEA6",
+      "publishedAt": "2026-12-19T17:08:22+08:00",
+      "timestamps": [
+        "01:01",
+        "01:40",
+        "02:41",
+        "03:54",
+        "04:11"
+      ]
+    },
+    {
+      "platform": "bilibili",
+      "author": "金乌___",
+      "title": "【冻河2实战】萨谢双雪雪！轻松百万DPS的玻璃大炮",
+      "url": "https://www.bilibili.com/video/BV1J1CmzFEa4",
+      "publishedAt": "2026-12-14T02:56:29+08:00"
+    }
+  ]
+}

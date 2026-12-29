@@ -1,0 +1,320 @@
+{
+  "archetypeId": "sub_speed_skillful_swift_preci",
+  "title": "灵巧+迅捷+精准 跨阵营极速高频连发流",
+  "origin": "community_extracted",
+  "verificationStatus": "verified",
+  "relatedArchetypeIds": [
+    "sub_econ_visi_invest_loop",
+    "sub_immune_mira_doc_indom",
+    "kjerag_swift_snhunt_tocka",
+    "siheyuan_sargon_skillful",
+    "iberia_preci_deput"
+  ],
+  "banBranches": [
+    {
+      "branchName": "分支A：重度核心Ban·纯无核心精迅灵高频连发",
+      "extraBans": [
+        "yanShip",
+        "sargonShip",
+        "victoriaShip",
+        "kjeragShip",
+        "ursusShip"
+      ],
+      "earlyMidPlan": "全套骨架零核心阵营依赖：低本陨星+霜叶+灰喉+承曦格雷伊起手，3本补空弦+青枳，4本陨星寻呼捞W直冲40层迅捷全员回SP，6本蕾缪安+帕拉斯+妮芙形成极速高频双穿火力网。",
+      "stackers": [
+        "char_219_meteo",
+        "char_113_cqbw",
+        "char_332_archet",
+        "char_171_bldsk",
+        "char_391_rosmon",
+        "char_485_pallas"
+      ],
+      "searchAnchors": [
+        "char_219_meteo",
+        "char_367_swllow",
+        "char_193_frostl"
+      ],
+      "pivotTargets": [
+        "sub_econ_visi_invest_loop",
+        "sub_immune_mira_doc_indom"
+      ]
+    },
+    {
+      "branchName": "分支B：奥术/助力顺风兼修分支",
+      "extraBans": [],
+      "earlyMidPlan": "依托迷迭香+帕拉斯自带【助力】以及卡达/霍尔海雅/溯光星源自带【奥术】，在精迅灵成型基础上零额外成本顺带点亮2助力（休整期全盟约再+2）或3奥术（全图减法抗+反隐），兼顾物理与法术双系终局输出。",
+      "stackers": [
+        "char_485_pallas",
+        "char_391_rosmon",
+        "char_4193_lemuen",
+        "char_1047_halo2",
+        "char_4027_heyak"
+      ],
+      "searchAnchors": [
+        "char_367_swllow",
+        "char_193_frostl",
+        "char_219_meteo"
+      ],
+      "pivotTargets": [
+        "sub_econ_visi_invest_loop",
+        "sub_immune_mira_doc_indom"
+      ]
+    }
+  ],
+  "meta": {
+    "seasonId": "act3autochess",
+    "patchVersion": "V3_1_1",
+    "patchEffectiveDate": "2026-12-02T16:00:00+08:00",
+    "applicableModes": [
+      "mode_multi_normal",
+      "mode_multi_hard",
+      "mode_multi_abyss"
+    ],
+    "status": "active",
+    "confidence": 0.93,
+    "freshnessWeight": 1.0
+  },
+  "banConstraints": {
+    "mustAliveBonds": [
+      "skillfulShip",
+      "swiftShip",
+      "preciShip"
+    ],
+    "mustAliveUnits": [
+      "char_4193_lemuen",
+      "char_485_pallas",
+      "char_171_bldsk",
+      "char_113_cqbw",
+      "char_332_archet",
+      "char_219_meteo"
+    ],
+    "favorableBans": [
+      "yanShip",
+      "sargonShip",
+      "victoriaShip",
+      "ursusShip"
+    ],
+    "pivotTargets": [
+      "sub_econ_visi_invest_loop",
+      "sub_immune_mira_doc_indom"
+    ]
+  },
+  "startupAndEconomy": {
+    "recommendedStrategies": [
+      "band_weakness",
+      "band_jesica",
+      "band_amiya",
+      "band_damaztic"
+    ],
+    "recommendedDiyUnits": [
+      "char_4193_lemuen",
+      "char_485_pallas",
+      "char_171_bldsk"
+    ],
+    "earlyTransition": "1~2本纯无核心丝滑开局：抓陨星（T1唯一迅捷+灵巧双栖，开技双叠）配合霜叶/卡达快速激活2灵巧，配灰喉与承曦格雷伊（获得时白嫖灵巧涡轮手套或精准狙击镜，精锐拿2件）稳血过渡；3本补空弦与青枳（进入休整期贴身双叠），凑齐3精准（全远程吃加攻+30%双穿）+2灵巧+2迅捷完整三核作战闭环。",
+    "levelingRhythm": "4本以陨星（第一盟约迅捷）寻呼捞 W 稳叠每回合12/24层迅捷，抢先冲破40层解锁全员技能结束额外回15 SP；同步以霜叶（第一盟约灵巧）捞白华法琳配空弦1技能高频连发叠层；5本补迷迭香（休整结束精准+助力各+10/20）与隐德来希；6本三线检索蕾缪安、帕拉斯与妮芙，构成无视核心Ban的高频连发永动机。"
+  },
+  "stackingEngine": {
+    "primaryBonds": [
+      "skillfulShip",
+      "swiftShip",
+      "preciShip"
+    ],
+    "secondaryBonds": [
+      "deputShip",
+      "visiShip",
+      "arcaneShip"
+    ],
+    "coreUnits": [
+      {
+        "charId": "char_4193_lemuen",
+        "preferRank": "elite",
+        "role": "stacker",
+        "note": "6阶精准+迅捷双栖终端大C，【精准】【迅捷】每叠加5层攻击力+1%/精锐+2%，同时吃满3精准30%双穿、40层灵巧周围8格攻速与40层迅捷高频回SP"
+      },
+      {
+        "charId": "char_485_pallas",
+        "preferRank": "elite",
+        "role": "stacker",
+        "note": "6阶灵巧+助力回合结束核心，使自身及身前一格干员已激活盟约+9/精锐+18，朝向蕾缪安或空弦站位可单回合同步猛抬精准+迅捷+灵巧"
+      },
+      {
+        "charId": "char_171_bldsk",
+        "preferRank": "normal",
+        "role": "grant_stacker",
+        "note": "4阶灵巧发动机，战斗开始赋予身前一格开技叠层特质（白1/7，金2/14），朝向高频1技能空弦或蕾缪安稳定叠层；搭配双阿米娅时严禁手快直接合金"
+      },
+      {
+        "charId": "char_113_cqbw",
+        "preferRank": "elite",
+        "role": "stacker",
+        "note": "4阶纯迅捷稳态引擎，休整结束固定叠加迅捷+12/精锐+24，不吃击杀与站位，最快打通40层全员回15 SP质变门槛"
+      },
+      {
+        "charId": "char_391_rosmon",
+        "preferRank": "elite",
+        "role": "stacker",
+        "note": "5阶精准+助力引擎，休整结束精准与助力各+10/精锐+20，配合帕拉斯同步抬高精准层数喂饱蕾缪安面板乘区"
+      },
+      {
+        "charId": "char_219_meteo",
+        "preferRank": "elite",
+        "role": "stacker",
+        "note": "1阶唯一迅捷+灵巧双栖无核心干员，开技双叠迅捷+灵巧（白1/2，金2/4），1~4本低费保底兼4~6本迅捷检索锚点"
+      }
+    ],
+    "positionTopology": [
+      {
+        "fromCharId": "char_485_pallas",
+        "toCharId": "char_4193_lemuen",
+        "relation": "front_of"
+      },
+      {
+        "fromCharId": "char_171_bldsk",
+        "toCharId": "char_332_archet",
+        "relation": "front_of"
+      },
+      {
+        "fromCharId": "char_332_archet",
+        "toCharId": "char_4193_lemuen",
+        "relation": "front_of"
+      },
+      {
+        "fromCharId": "char_488_buildr",
+        "toCharId": "char_113_cqbw",
+        "relation": "back_of"
+      }
+    ]
+  },
+  "transferAndRetrieval": {
+    "transfers": [
+      {
+        "carrierCharId": "char_4193_lemuen",
+        "equipId": "chess_item_2_10_e_a",
+        "targetBondId": "skillfulShip"
+      },
+      {
+        "carrierCharId": "char_485_pallas",
+        "equipId": "chess_item_3_02_e_a",
+        "targetBondId": "preciShip"
+      },
+      {
+        "carrierCharId": "char_332_archet",
+        "equipId": "chess_item_3_04_e_a",
+        "targetBondId": "swiftShip"
+      }
+    ],
+    "retrievalChains": [
+      {
+        "anchorCharId": "char_219_meteo",
+        "tool": "pager_module",
+        "targetLevelL": 4,
+        "targetCharIds": [
+          "char_113_cqbw"
+        ],
+        "note": "陨星第一盟约为迅捷，4本寻呼高概率定向捞W加速突破40层迅捷质变线"
+      },
+      {
+        "anchorCharId": "char_367_swllow",
+        "tool": "pager_module",
+        "targetLevelL": 6,
+        "targetCharIds": [
+          "char_4193_lemuen",
+          "char_391_rosmon",
+          "char_332_archet"
+        ],
+        "note": "灰喉第一盟约为精准，6本寻呼高效定向检索蕾缪安、迷迭香与空弦"
+      },
+      {
+        "anchorCharId": "char_193_frostl",
+        "tool": "comm_device",
+        "targetLevelL": 6,
+        "targetCharIds": [
+          "char_485_pallas",
+          "char_171_bldsk",
+          "char_4010_etlchi"
+        ],
+        "note": "霜叶第一盟约为灵巧，6本简易通讯机同步检索帕拉斯、华法琳与隐德来希"
+      }
+    ],
+    "keyFusions": [
+      "chess_item_6_08_e_a",
+      "chess_item_6_03_e_a",
+      "chess_item_6_10_e_a"
+    ]
+  },
+  "terminalCarries": {
+    "mainCarries": [
+      "char_4193_lemuen",
+      "char_485_pallas"
+    ],
+    "subCarries": [
+      "char_4146_nymph",
+      "char_391_rosmon"
+    ],
+    "substitutes": {
+      "char_4193_lemuen": [
+        "char_4146_nymph",
+        "char_4027_heyak",
+        "char_332_archet"
+      ],
+      "char_485_pallas": [
+        "char_4010_etlchi",
+        "char_113_cqbw"
+      ]
+    },
+    "requires9PopDoc": false
+  },
+  "pitfallsAndCounters": {
+    "pitfalls": [
+      "谨防攻速帧阈值陷阱（BV1f9kCzVEeC，卫戍首领战为20逻辑帧/秒）：若外挂霍尔海雅2技能（9发弹道固定0.05s间隔）在400攻速即触顶；若外挂逻各斯3技能须控在506~581攻速六帧区间，超过581反掉回七帧导致DPS下降。",
+      "务必保持场上至少3名不同【精准】干员（空弦/迷迭香/蕾缪安），才能将精准加攻与30%无视双抗扩散至所有远程干员（含妮芙、W等）。",
+      "华法琳在搭配双阿米娅时严禁默认直接合金（BV1jz2jzCEhY），白华法琳触发次数优势在特定上限配置下净赚层数。",
+      "迅捷未满40层前仅【迅捷】干员回12 SP，必须靠W+陨星抢先跨过40层，才能激活全员回15 SP的无限技能连发。"
+    ],
+    "bossCounters": [
+      {
+        "tip": "面对高甲/高抗终局Boss，依靠3精准30%双穿+以己之长弱点伤害+精锐蕾缪安（动能轰击弩）极速连发快速融化，并由妮芙高频恐惧控场拖住冲阵精英。"
+      }
+    ]
+  },
+  "sources": [
+    {
+      "platform": "bilibili",
+      "author": "梦灵飞鸟",
+      "title": "明日方舟_卫戍协议攻速机制讲解",
+      "url": "https://www.bilibili.com/video/BV1f9kCzVEeC",
+      "publishedAt": "2026-12-03T20:21:14+08:00",
+      "timestamps": [
+        "00:57",
+        "01:08",
+        "01:25",
+        "06:52"
+      ]
+    },
+    {
+      "platform": "bilibili",
+      "author": "傲娇败犬太多了",
+      "title": "【宝宝巴四#1】非坚雷情况下，佩佩/华法空弦四合院-银兔薇配件选择。含内不同配置四合院叠层速查表",
+      "url": "https://www.bilibili.com/video/BV1jz2jzCEhY",
+      "publishedAt": "2026-12-27T18:29:43+08:00",
+      "timestamps": [
+        "00:34",
+        "03:26",
+        "05:31"
+      ]
+    },
+    {
+      "platform": "bilibili",
+      "author": "lei_莫提",
+      "title": "【卫戍协议】不怕ban位，无需四合院，精灵迅谢拉格低本流坚雷思路讲解，背负坚雷大人的力量，我不能输",
+      "url": "https://www.bilibili.com/video/BV1GykYz6EfF",
+      "publishedAt": "2026-12-05T18:46:42+08:00",
+      "timestamps": [
+        "00:39",
+        "01:05",
+        "03:10"
+      ]
+    }
+  ]
+}

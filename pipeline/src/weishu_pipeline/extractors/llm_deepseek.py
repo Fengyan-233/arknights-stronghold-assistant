@@ -8,6 +8,7 @@ from __future__ import annotations
 import json
 import os
 import re
+import time
 from typing import Any
 
 import httpx
@@ -21,10 +22,51 @@ from ..m3_models import (
 )
 
 DEFAULT_BASE_URL = "https://api.deepseek.com/v1"
-DEFAULT_MODEL = "deepseek-chat"
+DEFAULT_MODEL = "deepseek-flash"
+DEFAULT_TRANSCRIPT_MAX_CHARS = 9000
+
+_PRIMARY_TACTICAL_KEYWORDS: tuple[str, ...] = (
+    "盟约",
+    "叠层",
+    "转职",
+    "站位",
+    "装备",
+    "检索",
+    "主c",
+    "升本",
+    "策略",
+    "避坑",
+)
+
+_SECONDARY_TACTICAL_KEYWORDS: tuple[str, ...] = (
+    "层数",
+    "核心",
+    "阵容",
+    "过渡",
+    "节奏",
+    "对策",
+    "boss",
+    "四合院",
+    "三连",
+    "卡本",
+    "副c",
+    "启动",
+    "上限",
+    "下限",
+    "ban",
+    "身前",
+    "身后",
+    "周围",
+    "同构体",
+    "寻呼机",
+    "通讯",
+    "千万不要",
+)
 
 # CNY per 1M tokens (input, output)
 MODEL_PRICING_CNY_PER_1M: dict[str, tuple[float, float]] = {
+    "deepseek-flash": (1.0, 2.0),
+    "deepseek-v4-pro": (4.0, 16.0),
     "deepseek-chat": (2.0, 3.0),
     "deepseek-reasoner": (4.0, 16.0),
     "gemini-2.0-flash": (0.75, 3.0),
@@ -195,6 +237,164 @@ def extract_json_from_text(raw_text: str) -> dict[str, Any]:
     raise ValueError(f"Unable to extract valid JSON object from LLM output: {text[:240]}")
 
 
+def _is_deepseek_thinking_model(model: str) -> bool:
+    """Return True for DeepSeek models supporting the native `thinking` switch."""
+    lowered = (model or "").lower()
+    return "deepseek" in lowered and (
+        "flash" in lowered or "pro" in lowered or "reasoner" in lowered
+    )
+
+
+def _score_tactical_segment(segment: str) -> int:
+    """Score a transcript line/segment by tactical keyword density."""
+    lowered = segment.lower()
+    score = 0
+    for kw in _PRIMARY_TACTICAL_KEYWORDS:
+        if kw in lowered:
+            score += 3
+    for kw in _SECONDARY_TACTICAL_KEYWORDS:
+        if kw in lowered:
+            score += 1
+    return score
+
+
+def _split_transcript_segments(text: str) -> list[str]:
+    """Split transcript into line segments, or sentence/chunk segments if single-line."""
+    lines = text.splitlines()
+    if len(lines) > 1:
+        return lines
+    # Single-line unpunctuated/paragraph fallback: split on sentence punctuation or ~150-char slices
+    parts = [p for p in re.split(r"(?<=[。！？；!?])", text) if p]
+    if len(parts) > 3:
+        return parts
+    chunk_size = 150
+    return [text[i : i + chunk_size] for i in range(0, len(text), chunk_size)]
+
+
+def truncate_transcript(text: str, max_chars: int = DEFAULT_TRANSCRIPT_MAX_CHARS) -> str:
+    """Cap long transcripts while preserving head thesis, tactical middle segments, and tail summary.
+
+    - If `len(text) <= max_chars`, returns `text` unchanged.
+    - Otherwise allocates ~3000 chars for head (intro/core thesis), ~4000 chars for
+      highest-density tactical middle segments (prioritizing 盟约/叠层/转职/站位/装备/
+      检索/主C/升本/策略/避坑), and ~2000 chars for tail (endgame/boss summary), scaling
+      proportionally when `max_chars != 9000`.
+    """
+    if not text or len(text) <= max_chars:
+        return text
+
+    orig_len = len(text)
+    marker = f"\n...（已按战术关键词截取，原文共 {orig_len} 字）...\n"
+    if max_chars <= len(marker) + 30:
+        return text[:max_chars]
+
+    content_budget = max_chars - 2 * len(marker)
+    if content_budget <= 0:
+        return text[:max_chars]
+
+    head_budget = int(content_budget * (3000 / 9000))
+    mid_budget = int(content_budget * (4000 / 9000))
+    tail_budget = max(0, content_budget - head_budget - mid_budget)
+
+    segments = _split_transcript_segments(text)
+    joiner = "\n" if "\n" in text else ""
+    joiner_len = len(joiner)
+
+    # 1. Head segments
+    head_parts: list[str] = []
+    head_len = 0
+    head_end_idx = 0
+    for idx, seg in enumerate(segments):
+        add_len = len(seg) + (joiner_len if head_parts else 0)
+        if head_parts and head_len + add_len > head_budget:
+            break
+        if not head_parts and len(seg) > head_budget:
+            head_parts.append(seg[:head_budget])
+            head_len = head_budget
+            head_end_idx = idx + 1
+            break
+        head_parts.append(seg)
+        head_len += add_len
+        head_end_idx = idx + 1
+
+    # 2. Tail segments (walk backwards without overlapping head)
+    tail_parts_rev: list[str] = []
+    tail_len = 0
+    tail_start_idx = len(segments)
+    for idx in range(len(segments) - 1, head_end_idx - 1, -1):
+        seg = segments[idx]
+        add_len = len(seg) + (joiner_len if tail_parts_rev else 0)
+        if tail_parts_rev and tail_len + add_len > tail_budget:
+            break
+        if not tail_parts_rev and len(seg) > tail_budget:
+            tail_parts_rev.append(seg[-tail_budget:] if tail_budget > 0 else "")
+            tail_len = min(len(seg), tail_budget)
+            tail_start_idx = idx
+            break
+        tail_parts_rev.append(seg)
+        tail_len += add_len
+        tail_start_idx = idx
+    tail_parts = list(reversed(tail_parts_rev))
+
+    # 3. Highest-density tactical middle segments (preserving chronological order)
+    middle_indices = list(range(head_end_idx, tail_start_idx))
+    selected_mid_indices: list[int] = []
+    if middle_indices and mid_budget > 0:
+        scored = [(_score_tactical_segment(segments[idx]), idx) for idx in middle_indices]
+        has_tactical_hits = any(s > 0 for s, _ in scored)
+        if has_tactical_hits:
+            # Sort by score descending, then slightly favor denser/shorter lines and earlier order
+            ranked = sorted(
+                scored,
+                key=lambda pair: (-pair[0], len(segments[pair[1]]), pair[1]),
+            )
+            used_mid = 0
+            picked: set[int] = set()
+            for score, idx in ranked:
+                if score <= 0:
+                    continue
+                seg = segments[idx]
+                add_len = len(seg) + (joiner_len if picked else 0)
+                if used_mid + add_len <= mid_budget:
+                    picked.add(idx)
+                    used_mid += add_len
+            # If budget still has substantial room, pull adjacent context lines for continuity
+            if used_mid < int(mid_budget * 0.75) and picked:
+                neighbors: list[int] = []
+                for idx in sorted(picked):
+                    for nb in (idx - 1, idx + 1):
+                        if head_end_idx <= nb < tail_start_idx and nb not in picked:
+                            neighbors.append(nb)
+                for nb in neighbors:
+                    if nb in picked:
+                        continue
+                    seg = segments[nb]
+                    add_len = len(seg) + (joiner_len if picked else 0)
+                    if used_mid + add_len <= mid_budget:
+                        picked.add(nb)
+                        used_mid += add_len
+            selected_mid_indices = sorted(picked)
+        else:
+            # Fallback: evenly sample middle segments when no tactical keywords appear
+            step = max(1, len(middle_indices) // 20)
+            used_mid = 0
+            for idx in middle_indices[::step]:
+                seg = segments[idx]
+                add_len = len(seg) + (joiner_len if selected_mid_indices else 0)
+                if used_mid + add_len > mid_budget:
+                    break
+                selected_mid_indices.append(idx)
+                used_mid += add_len
+
+    head_text = joiner.join(head_parts).strip()
+    mid_text = joiner.join(segments[idx] for idx in selected_mid_indices).strip()
+    tail_text = joiner.join(tail_parts).strip()
+
+    if mid_text:
+        return f"{head_text}{marker}{mid_text}{marker}{tail_text}"
+    return f"{head_text}{marker}{tail_text}"
+
+
 def _post_chat_completion(
     *,
     messages: list[dict[str, str]],
@@ -205,16 +405,22 @@ def _post_chat_completion(
     max_tokens: int,
     timeout_seconds: float,
     client: httpx.Client | None,
+    thinking_type: str | None = None,
+    reasoning_effort: str | None = None,
 ) -> tuple[str, int, int, int]:
     """Execute one OpenAI-compatible POST /chat/completions request over httpx."""
     endpoint = f"{base_url.rstrip('/')}/chat/completions"
-    payload = {
+    payload: dict[str, Any] = {
         "model": model,
         "messages": messages,
         "temperature": temperature,
         "max_tokens": max_tokens,
         "response_format": {"type": "json_object"},
     }
+    if thinking_type and _is_deepseek_thinking_model(model):
+        payload["thinking"] = {"type": thinking_type}
+    elif reasoning_effort and ("flash" in model.lower() or "pro" in model.lower()):
+        payload["reasoning_effort"] = reasoning_effort
     headers = {
         "Authorization": f"Bearer {api_key}",
         "Content-Type": "application/json",
@@ -225,10 +431,38 @@ def _post_chat_completion(
         response.raise_for_status()
         data = response.json()
     else:
-        with httpx.Client(timeout=timeout_seconds) as http_client:
-            response = http_client.post(endpoint, json=payload, headers=headers)
-            response.raise_for_status()
-            data = response.json()
+        last_exc: Exception | None = None
+        data = {}
+        # Try direct connection first on api.deepseek.com if local proxy drops SSL, else default env
+        trust_modes = (False, True) if "deepseek.com" in endpoint else (True, False)
+        for trust_env in trust_modes:
+            for retry_idx in range(2):
+                try:
+                    with httpx.Client(timeout=timeout_seconds, trust_env=trust_env) as http_client:
+                        response = http_client.post(endpoint, json=payload, headers=headers)
+                        if response.status_code in (429, 500, 502, 503, 504) and retry_idx == 0:
+                            time.sleep(2.0)
+                            continue
+                        response.raise_for_status()
+                        data = response.json()
+                        last_exc = None
+                        break
+                except (httpx.TransportError, httpx.HTTPStatusError) as exc:
+                    last_exc = exc
+                    if isinstance(exc, httpx.HTTPStatusError) and exc.response.status_code not in (
+                        429,
+                        500,
+                        502,
+                        503,
+                        504,
+                    ):
+                        raise
+                    if retry_idx == 0:
+                        time.sleep(2.0)
+            if last_exc is None:
+                break
+        if last_exc is not None:
+            raise last_exc
 
     choices = data.get("choices") or []
     if not choices:
@@ -404,6 +638,7 @@ def screen_l1_item(
         max_tokens=eff_max_tokens,
         timeout_seconds=eff_timeout,
         client=client,
+        thinking_type="disabled",
     )
     parsed = extract_json_from_text(content)
     novelty_raw = float(parsed.get("novelty_score", 0.0))
@@ -466,7 +701,8 @@ def build_l2_messages(
             sections.extend(["", "=== UP主置顶评论 / 热修勘误 ===", pinned_block])
 
     if item.transcript:
-        sections.extend(["", "=== 字幕 / FunASR转写 ===", item.transcript.strip()])
+        capped_transcript = truncate_transcript(item.transcript.strip())
+        sections.extend(["", "=== 字幕 / FunASR转写 ===", capped_transcript])
 
     if vlm_notes and vlm_notes.strip():
         sections.extend(["", "=== 一图流 / 站位表 VLM 描述 ===", vlm_notes.strip()])
@@ -545,6 +781,7 @@ def extract_l2_archetype(
             max_tokens=eff_max_tokens,
             timeout_seconds=eff_timeout,
             client=client,
+            thinking_type="disabled",
         )
         total_tokens += call_tokens
         try:

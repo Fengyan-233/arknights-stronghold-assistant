@@ -1,0 +1,338 @@
+{
+  "archetypeId": "sub_immune_mira_doc_indom",
+  "title": "奇迹+聚合+不屈+协防 免疫Ban万能兜底流",
+  "origin": "community_extracted",
+  "verificationStatus": "verified",
+  "relatedArchetypeIds": [
+    "sub_econ_visi_invest_loop",
+    "sub_speed_skillful_swift_preci",
+    "ursus_indom_brawler",
+    "egir_indom_devour",
+    "lethania_arcane_mira"
+  ],
+  "banBranches": [
+    {
+      "branchName": "分支A：极端5+核心全Ban·全免疫协防聚合不屈兜底",
+      "extraBans": [
+        "yanShip",
+        "sargonShip",
+        "victoriaShip",
+        "kjeragShip",
+        "ursusShip"
+      ],
+      "earlyMidPlan": "全套核心零核心阵营依赖，且核心阵营被Ban越多、镜匠寻呼协防干员池（夜莺/塞雷娅/Mon3tr/机械师/缪尔赛思）命中率越高！以3聚合庇护+2协防20%双减伤+3不屈复活回SP硬扛双首领，由精锐史尔特尔与Mon3tr完成终局收割。",
+      "stackers": [
+        "char_4202_haruka",
+        "char_4179_monstr",
+        "char_002_amiya",
+        "char_179_cgbird",
+        "char_202_demkni",
+        "char_350_surtr",
+        "char_4134_cetsyr"
+      ],
+      "searchAnchors": [
+        "char_4134_cetsyr",
+        "char_4169_caledo",
+        "char_4041_chnut",
+        "char_337_utage"
+      ],
+      "pivotTargets": [
+        "sub_econ_visi_invest_loop",
+        "sub_speed_skillful_swift_preci"
+      ]
+    },
+    {
+      "branchName": "分支B：常规局残存核心外挂·魔王调和白嫖核心大羁绊",
+      "extraBans": [],
+      "earlyMidPlan": "若局内仍有1~2个核心阵营存活，可由6本空集100%自检索出的精锐魔王（调和：激活核心盟约人数+1且休整期结束全核心盟约+20层）搭配塞雷娅复制魔王特质，在不破坏聚合/不屈/协防免疫骨架的前提下顺带白嫖高额核心羁绊增幅。",
+      "stackers": [
+        "char_4134_cetsyr",
+        "char_202_demkni",
+        "char_4202_haruka",
+        "char_4179_monstr",
+        "char_350_surtr"
+      ],
+      "searchAnchors": [
+        "char_4134_cetsyr",
+        "char_4169_caledo",
+        "char_4041_chnut"
+      ],
+      "pivotTargets": [
+        "sub_econ_visi_invest_loop",
+        "sub_speed_skillful_swift_preci"
+      ]
+    }
+  ],
+  "meta": {
+    "seasonId": "act3autochess",
+    "patchVersion": "V3_1_1",
+    "patchEffectiveDate": "2026-12-02T16:00:00+08:00",
+    "applicableModes": [
+      "mode_multi_normal",
+      "mode_multi_hard",
+      "mode_multi_abyss"
+    ],
+    "status": "active",
+    "confidence": 0.92,
+    "freshnessWeight": 1.0
+  },
+  "banConstraints": {
+    "mustAliveBonds": [
+      "miraShip",
+      "docShip",
+      "indomShip"
+    ],
+    "mustAliveUnits": [
+      "char_4202_haruka",
+      "char_002_amiya",
+      "char_4179_monstr",
+      "char_179_cgbird",
+      "char_202_demkni",
+      "char_171_bldsk",
+      "char_350_surtr",
+      "char_4134_cetsyr"
+    ],
+    "favorableBans": [
+      "yanShip",
+      "sargonShip",
+      "victoriaShip",
+      "kjeragShip",
+      "ursusShip"
+    ],
+    "pivotTargets": [
+      "sub_econ_visi_invest_loop",
+      "sub_speed_skillful_swift_preci"
+    ]
+  },
+  "startupAndEconomy": {
+    "recommendedStrategies": [
+      "band_amiya",
+      "band_qalaisa",
+      "band_survive",
+      "band_emperor"
+    ],
+    "recommendedDiyUnits": [
+      "char_4202_haruka",
+      "char_350_surtr",
+      "char_4179_monstr",
+      "char_4134_cetsyr"
+    ],
+    "earlyTransition": "极端核心被Ban局的100%防卡手兜底通解：1~3本抓镜匠（T1协防干员，休整结束全附加盟约+1且精锐在整备区也生效）、褐果/波登可（聚合售出回资金）、摆渡人/宴/风丸（低费不屈骨架，风丸傀儡替换每回合可叠10/20层不屈）及星极/云迹/星源激活奇迹免费刷新，平滑稳血。",
+    "levelingRhythm": "4本抓夜莺（免疫Ban聚合+协防双栖）与华法琳搭出高额生存底座；5本以镜匠寻呼稳抓Mon3tr、塞雷娅与阿米娅，同步点亮2协防干员（全队物理法术减伤-20%、精锐协防增伤140%）并用塞雷娅复制隐德来希休整结束特质；6本借奇迹100层必出高阶卡与褐果/宴/镜匠三线捞遥、史尔特尔与机械师，并对魔王使用简易通讯机触发100%空集自检索速合精锐魔王兜底终局。"
+  },
+  "stackingEngine": {
+    "primaryBonds": [
+      "miraShip",
+      "docShip",
+      "indomShip"
+    ],
+    "secondaryBonds": [
+      "emptyShip",
+      "maniShip",
+      "steadShip",
+      "skillfulShip"
+    ],
+    "coreUnits": [
+      {
+        "charId": "char_4202_haruka",
+        "preferRank": "elite",
+        "role": "stacker",
+        "note": "6阶聚合+奇迹双栖核心，战斗中攻击范围内击倒敌人双叠【聚合】【奇迹】+1上限12/精锐+2上限24，吃Mon3tr+阿米娅后单回合爆叠庇护与奇迹层数"
+      },
+      {
+        "charId": "char_4179_monstr",
+        "preferRank": "elite",
+        "role": "cap_mult",
+        "note": "5阶免疫Ban协防核心，周围八格叠层上限+30%/精锐+60%，兼顾高额真伤输出与前排承伤，与夜莺/塞雷娅激活2协防干员全队20%双减伤"
+      },
+      {
+        "charId": "char_002_amiya",
+        "preferRank": "elite",
+        "role": "extra_pierce",
+        "note": "5阶奇迹突破核心，身前一格干员每次叠层额外+1/精锐+2且突破上限，朝向遥或史尔特尔站位大幅放大战斗内叠层收益"
+      },
+      {
+        "charId": "char_179_cgbird",
+        "preferRank": "elite",
+        "role": "stacker",
+        "note": "4阶免疫Ban聚合+协防双栖枢纽，战斗结束按存活人数叠聚合（白+1/金+2），与华法琳、遥无缝凑齐3聚合（范围全员15%+庇护+元素损伤回复）"
+      },
+      {
+        "charId": "char_202_demkni",
+        "preferRank": "either",
+        "role": "grant_stacker",
+        "note": "5阶免疫Ban坚守+协防复制器，复制身前一格【休整期结束时】特质（适配隐德来希+12/24不屈灵巧、镜匠全附加盟约+1或魔王全核心+10/20）"
+      },
+      {
+        "charId": "char_350_surtr",
+        "preferRank": "elite",
+        "role": "stacker",
+        "note": "6阶突袭+不屈终极主C，部署即叠突袭与不屈（白+4上限16/精锐+8上限32），搭配3不屈复活回5 SP与聚合高额回血实现黄昏持续爆发"
+      },
+      {
+        "charId": "char_4134_cetsyr",
+        "preferRank": "elite",
+        "role": "stacker",
+        "note": "6阶免疫Ban调和核心，6本通讯机空集100%自检索速合精锐，自身免Ban且可借二技能/调和特性拐高全队终端上限"
+      }
+    ],
+    "positionTopology": [
+      {
+        "fromCharId": "char_4179_monstr",
+        "toCharId": "char_4202_haruka",
+        "relation": "around_8"
+      },
+      {
+        "fromCharId": "char_002_amiya",
+        "toCharId": "char_4202_haruka",
+        "relation": "front_of"
+      },
+      {
+        "fromCharId": "char_4179_monstr",
+        "toCharId": "char_350_surtr",
+        "relation": "around_8"
+      },
+      {
+        "fromCharId": "char_202_demkni",
+        "toCharId": "char_4010_etlchi",
+        "relation": "front_of"
+      }
+    ]
+  },
+  "transferAndRetrieval": {
+    "transfers": [
+      {
+        "carrierCharId": "char_4179_monstr",
+        "equipId": "chess_item_2_01_e_a",
+        "targetBondId": "indomShip"
+      },
+      {
+        "carrierCharId": "char_350_surtr",
+        "equipId": "chess_item_2_09_e_a",
+        "targetBondId": "docShip"
+      },
+      {
+        "carrierCharId": "char_4202_haruka",
+        "equipId": "chess_item_2_10_e_a",
+        "targetBondId": "skillfulShip"
+      }
+    ],
+    "retrievalChains": [
+      {
+        "anchorCharId": "char_4134_cetsyr",
+        "tool": "comm_device",
+        "targetLevelL": 6,
+        "targetCharIds": [
+          "char_4134_cetsyr"
+        ],
+        "note": "魔王第一盟约为调和，常规商店无其他可检索调和干员，6本简易通讯机触发100%空集自检索必出魔王"
+      },
+      {
+        "anchorCharId": "char_4169_caledo",
+        "tool": "pager_module",
+        "targetLevelL": 6,
+        "targetCharIds": [
+          "char_4179_monstr",
+          "char_202_demkni",
+          "char_4230_mcnist",
+          "char_249_mlyss"
+        ],
+        "note": "镜匠第一盟约为免疫Ban协防干员，核心阵营被Ban后候选池仅剩5名纯无核心协防神卡，寻呼命中率极高"
+      },
+      {
+        "anchorCharId": "char_4041_chnut",
+        "tool": "pager_module",
+        "targetLevelL": 6,
+        "targetCharIds": [
+          "char_4202_haruka",
+          "char_179_cgbird",
+          "char_171_bldsk"
+        ],
+        "note": "褐果第一盟约为聚合，6本寻呼高效定向检索遥、夜莺与华法琳凑齐3聚合庇护"
+      },
+      {
+        "anchorCharId": "char_337_utage",
+        "tool": "comm_device",
+        "targetLevelL": 6,
+        "targetCharIds": [
+          "char_350_surtr",
+          "char_4010_etlchi",
+          "char_4016_kazema"
+        ],
+        "note": "宴第一盟约为不屈，6本简易通讯机定向捞史尔特尔与隐德来希补齐3不屈与终局火力"
+      }
+    ],
+    "keyFusions": [
+      "chess_item_6_06_e_a",
+      "chess_item_6_12_e_a",
+      "chess_item_6_10_e_a",
+      "chess_item_6_03_e_a"
+    ]
+  },
+  "terminalCarries": {
+    "mainCarries": [
+      "char_350_surtr",
+      "char_4179_monstr"
+    ],
+    "subCarries": [
+      "char_4202_haruka",
+      "char_4134_cetsyr"
+    ],
+    "substitutes": {
+      "char_350_surtr": [
+        "char_4010_etlchi",
+        "char_4088_hodrer",
+        "char_264_f12yin"
+      ],
+      "char_4179_monstr": [
+        "char_4230_mcnist",
+        "char_202_demkni"
+      ]
+    },
+    "requires9PopDoc": false
+  },
+  "pitfallsAndCounters": {
+    "pitfalls": [
+      "协防干员（emptyShip）与调和（maniShip）天然免疫Ban（immuneToBan），无论当局Ban掉多少核心阵营，镜匠/夜莺/塞雷娅/Mon3tr/机械师/缪尔赛思/魔王始终存活，且核心被Ban越多协防寻呼池越纯净。",
+      "塞雷娅仅复制身前一格的【休整期结束时】类特质，切勿放在战斗中触发特质的遥/史尔特尔/Mon3tr身后，应放在隐德来希、镜匠或魔王身后实现双倍休整叠层。",
+      "3聚合庇护（15%+0.08%/层）与每秒回血/元素损伤回复仅在【聚合干员攻击范围内】生效，务必将史尔特尔、Mon3tr等前排主核置于遥与夜莺的覆盖格内。",
+      "BV1FUSpzkEv4 实战警示：道中严禁贪小钱卖掉Mon3tr和遥，二者既是核心叠层与上限放大器，更是极端Ban局防崩盘的顶级生存支柱。"
+    ],
+    "bossCounters": [
+      {
+        "tip": "依靠3聚合高额庇护+元素损伤回复、2协防全队20%双减伤以及夜莺圣域硬抗终局双首领高爆发，配合3不屈复活全队回5 SP与精锐史尔特尔（汲取者之镰/天马之耀）+精锐Mon3tr真伤稳稳收官。"
+      }
+    ]
+  },
+  "sources": [
+    {
+      "platform": "bilibili",
+      "author": "卑微_の中二骚年",
+      "title": "道中不区的慢本奇迹倒转攻略",
+      "url": "https://www.bilibili.com/video/BV1FUSpzkEv4",
+      "publishedAt": "2026-12-24T20:00:00+08:00",
+      "timestamps": [
+        "10:27",
+        "12:32"
+      ]
+    },
+    {
+      "platform": "bilibili",
+      "author": "owo流星owo",
+      "title": "【倒转区必看！】卫戍三大类倒转方式（含全类型全局精讲）",
+      "url": "https://www.bilibili.com/video/BV1HiC1ztE9g",
+      "publishedAt": "2026-12-13T23:51:44+08:00",
+      "timestamps": [
+        "04:41",
+        "05:22"
+      ]
+    },
+    {
+      "platform": "prts",
+      "author": "Stronghold Truth Audit",
+      "title": "卫戍协议·规程 V3_1_1 免疫Ban盟约（协防干员/调和）与无核心干员池核验",
+      "url": "https://prts.wiki/w/卫戍协议·规程",
+      "publishedAt": "2026-12-03T18:00:00+08:00"
+    }
+  ]
+}

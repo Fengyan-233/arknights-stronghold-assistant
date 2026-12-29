@@ -1,0 +1,235 @@
+{
+  "archetypeId": "kazimierz_raid_skillful",
+  "title": "卡西米尔突袭灵巧机动轮椅流",
+  "origin": "community_extracted",
+  "verificationStatus": "verified",
+  "relatedArchetypeIds": [
+    "kazimierz_lethania_dual_arcane",
+    "sub_speed_skillful_swift_preci",
+    "sargon_raid_skillful"
+  ],
+  "meta": {
+    "seasonId": "act3autochess",
+    "patchVersion": "V3_1_1",
+    "patchEffectiveDate": "2026-12-02T16:00:00+08:00",
+    "applicableModes": [
+      "mode_multi_normal",
+      "mode_multi_hard",
+      "mode_multi_abyss"
+    ],
+    "status": "active",
+    "confidence": 0.93,
+    "freshnessWeight": 1.0
+  },
+  "banConstraints": {
+    "mustAliveBonds": [
+      "kazimierzShip",
+      "raidShip",
+      "skillfulShip"
+    ],
+    "mustAliveUnits": [
+      "char_4064_mlynar",
+      "char_423_blemsh",
+      "char_1014_nearl2",
+      "char_4010_etlchi"
+    ],
+    "favorableBans": [
+      "egirShip",
+      "iberiaShip",
+      "yanShip"
+    ],
+    "pivotTargets": [
+      "kazimierz_lethania_dual_arcane",
+      "sub_speed_skillful_swift_preci",
+      "sargon_raid_skillful"
+    ]
+  },
+  "startupAndEconomy": {
+    "recommendedStrategies": [
+      "band_kazimier",
+      "band_mlynar",
+      "band_survive",
+      "band_equipment"
+    ],
+    "recommendedDiyUnits": [
+      "char_4064_mlynar",
+      "char_1014_nearl2"
+    ],
+    "earlyTransition": "1~3 本严禁在二本搜牌超过 3 下，优先拿野鬃、砾（部署叠卡西米尔+不屈）、瑕光（卡西米尔+突袭部署双叠）与历阵锐枪芬（减整备区再部署并自动拉人入场），同步抓霜叶/云迹铺灵巧攻速，靠高频率部署稳血过渡。",
+    "levelingRhythm": "速上 4 本找核心玛恩纳（“叔叔”，特质提供不稀释基础攻击力，1 张即稳中期战损）与远牙/赫德雷（将突袭叠到 50 层全员+50 攻速即可停手）；5 本必抓隐德来希（灵巧+不屈休整+12/24 冲上 200+ 灵巧）与焰尾（满整备区休整叠卡）；6 本补耀骑士临光与帕拉斯，凑齐 6 卡西米尔（开技/部署后 30 秒附带 55% 真伤）轮椅收割。"
+  },
+  "stackingEngine": {
+    "primaryBonds": [
+      "kazimierzShip",
+      "raidShip"
+    ],
+    "secondaryBonds": [
+      "skillfulShip",
+      "indomShip"
+    ],
+    "coreUnits": [
+      {
+        "charId": "char_4064_mlynar",
+        "preferRank": "elite",
+        "role": "stacker",
+        "note": "4 阶卡西米尔真核，每 5 层卡西米尔在部署后 100 秒内提供+10/精锐+20 不稀释基础攻击力，吃满 200+ 灵巧攻速与 6 卡 55% 真伤横扫战场"
+      },
+      {
+        "charId": "char_423_blemsh",
+        "preferRank": "elite",
+        "role": "stacker",
+        "note": "3 阶卡西米尔+突袭枢纽，部署使自身已激活盟约+3/9（精锐+6/18），转职灵巧可三叠且站玛恩纳身前承担阻挡"
+      },
+      {
+        "charId": "char_1014_nearl2",
+        "preferRank": "elite",
+        "role": "grant_stacker",
+        "note": "6 阶卡西米尔+突袭核心，倒地召唤整备区最右侧卡西米尔/突袭干员上场，并使双方激活盟约+6/12（精锐+12/24）"
+      },
+      {
+        "charId": "char_4010_etlchi",
+        "preferRank": "elite",
+        "role": "stacker",
+        "note": "5 阶灵巧+不屈叠层主力，休整期稳定+12/精锐+24 层，快速将灵巧叠至 200+ 补齐卡西米尔攻速乘区"
+      },
+      {
+        "charId": "char_420_flamtl",
+        "preferRank": "elite",
+        "role": "stacker",
+        "note": "5 阶卡西米尔+迅捷双叠，整备区每名干员使休整期+2/精锐+4 卡西米尔，完美契合 6 卡满整备区轮换体系"
+      },
+      {
+        "charId": "char_485_pallas",
+        "preferRank": "elite",
+        "role": "stacker",
+        "note": "6 阶灵巧+助力，站玛恩纳身后每回合休整期给双方+9/精锐+18 激活盟约层数，极大抬升终局上限"
+      }
+    ],
+    "positionTopology": [
+      {
+        "fromCharId": "char_423_blemsh",
+        "toCharId": "char_4064_mlynar",
+        "relation": "front_of"
+      },
+      {
+        "fromCharId": "char_485_pallas",
+        "toCharId": "char_4064_mlynar",
+        "relation": "front_of"
+      }
+    ]
+  },
+  "transferAndRetrieval": {
+    "transfers": [
+      {
+        "carrierCharId": "char_423_blemsh",
+        "equipId": "chess_item_2_10_e_a",
+        "targetBondId": "skillfulShip"
+      },
+      {
+        "carrierCharId": "char_4010_etlchi",
+        "equipId": "chess_item_4_04_e_a",
+        "targetBondId": "kazimierzShip"
+      }
+    ],
+    "retrievalChains": [
+      {
+        "anchorCharId": "char_496_wildmn",
+        "tool": "comm_device",
+        "targetLevelL": 4,
+        "targetCharIds": [
+          "char_4064_mlynar",
+          "char_423_blemsh"
+        ],
+        "note": "野鬃第一盟约为卡西米尔，4 本简易通讯机精准找玛恩纳与瑕光稳血"
+      },
+      {
+        "anchorCharId": "char_423_blemsh",
+        "tool": "pager_module",
+        "targetLevelL": 6,
+        "targetCharIds": [
+          "char_1014_nearl2",
+          "char_420_flamtl",
+          "char_4116_blkkgt"
+        ],
+        "note": "瑕光第一盟约为卡西米尔，6 本寻呼模块定向捞耀骑士临光、焰尾与锏"
+      },
+      {
+        "anchorCharId": "char_193_frostl",
+        "tool": "pager_module",
+        "targetLevelL": 6,
+        "targetCharIds": [
+          "char_4010_etlchi",
+          "char_485_pallas"
+        ],
+        "note": "霜叶第一盟约为灵巧，6 本寻呼模块精准找隐德来希与帕拉斯"
+      }
+    ],
+    "keyFusions": [
+      "chess_item_6_08_e_a",
+      "chess_item_6_10_e_a",
+      "chess_item_6_12_e_a"
+    ]
+  },
+  "terminalCarries": {
+    "mainCarries": [
+      "char_4064_mlynar",
+      "char_1014_nearl2"
+    ],
+    "subCarries": [
+      "char_4010_etlchi",
+      "char_350_surtr"
+    ],
+    "substitutes": {
+      "char_1014_nearl2": [
+        "char_4116_blkkgt",
+        "char_350_surtr"
+      ]
+    },
+    "requires9PopDoc": false
+  },
+  "pitfallsAndCounters": {
+    "pitfalls": [
+      "严禁在二本搜牌超过 3 下耽误上 4 找玛恩纳！玛恩纳的不稀释基础攻击力才是卡西米尔中期控战损与保血的核心。",
+      "突袭（raidShip）只需叠满 50 层触发全员+50 攻速即可，中期避免盲目乱开瑕光技能导致失去阻挡位漏怪。",
+      "道中不屈层数未成型时，玛恩纳务必带汲取者之喙/镰保生存，终局再替换为伊比利亚骨刺刀+精准狙击镜或动能轰击弩拉满 DPS。",
+      "远牙中期减再部署强但打 Boss 输出乏力，后期应换下腾位；两张砾切勿过早盲目三连，留待中后期按需摊叠层。"
+    ],
+    "bossCounters": [
+      {
+        "tip": "200+ 灵巧常驻攻速叠加 50 层突袭攻速与 6 卡西米尔 55% 真伤，配合玛恩纳高额基础攻击力轻松穿透高双抗 Boss；遇强控 Boss 可双玛恩纳并排站位互相承伤解控或配不退者卫护系统。"
+      }
+    ]
+  },
+  "sources": [
+    {
+      "platform": "bilibili",
+      "author": "YaCkylove",
+      "title": "【卫戍协议】卡西米尔焚诀！卡真的不是吸血阵容！一图流+PPT+实战视频讲解",
+      "url": "https://www.bilibili.com/video/BV1Lq16zuEXH",
+      "publishedAt": "2026-12-02T14:25:07+08:00",
+      "timestamps": [
+        "00:43",
+        "02:23",
+        "12:37",
+        "15:39",
+        "17:39",
+        "52:36"
+      ]
+    },
+    {
+      "platform": "bilibili",
+      "author": "星梦黄昏月",
+      "title": "【偶尔解腻，尝个咸淡】机械师灵巧不屈卡西米尔，附省流图",
+      "url": "https://www.bilibili.com/video/BV1iLUNz7EdY",
+      "publishedAt": "2026-12-15T15:29:06+08:00",
+      "timestamps": [
+        "00:49",
+        "04:50",
+        "05:16",
+        "09:58",
+        "15:07",
+        "35:42"
+      ]
+    }
+  ]
+}

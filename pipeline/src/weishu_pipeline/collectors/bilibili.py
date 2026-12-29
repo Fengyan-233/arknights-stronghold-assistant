@@ -1121,29 +1121,54 @@ class BilibiliCollector:
                 dur = parse_duration_seconds(entry.get("duration"))
                 if dur < self.config.min_duration_seconds:
                     continue
+                views_val = float(entry.get("play") or 0)
+                if views_val < self.config.min_views:
+                    continue
+                clean_title = _strip_html(str(entry.get("title") or ""))
+                clean_desc = str(entry.get("description") or "").strip()
+                kw_tokens = [tok.lower() for tok in kw.split() if tok.strip()]
+                haystack = f"{clean_title} {clean_desc}".lower()
+                kw_hits = sum(1 for tok in kw_tokens if tok in haystack)
+                if kw_tokens and kw_hits == 0:
+                    continue
                 seen_bvids.add(bvid)
                 cand: dict[str, Any] = {
                     "bvid": bvid,
                     "aid": int(entry.get("aid") or 0),
-                    "title": _strip_html(str(entry.get("title") or "")),
+                    "title": clean_title,
                     "author": str(entry.get("author") or "").strip(),
                     "mid": int(entry.get("mid") or 0),
                     "published_at": pub_iso,
                     "duration": dur,
-                    "views": float(entry.get("play") or 0),
+                    "views": views_val,
                     "favorites": float(entry.get("favorites") or 0),
-                    "description": str(entry.get("description") or "").strip(),
+                    "description": clean_desc,
                     "pic": str(entry.get("pic") or "").strip(),
                     "is_whitelist": False,
+                    "_kw_hits": kw_hits,
                 }
-                if fetch_details:
-                    self._rate_limit_delay()
-                    cand = self._enrich_candidate_detail(cand)
                 raw_candidates.append(cand)
             self._rate_limit_delay()
 
+        # Pre-rank & cap candidates BEFORE expensive per-video detail calls (relevance first, then engagement)
+        raw_candidates.sort(
+            key=lambda c: (
+                int(c.get("_kw_hits") or 0),
+                (float(c.get("favorites") or 0) / max(float(c.get("views") or 0), 1.0)),
+                float(c.get("views") or 0),
+            ),
+            reverse=True,
+        )
+        enrich_limit = max(top_n * 3, 6) if top_n is not None else self.config.max_daily_quota
+        enriched_candidates: list[dict[str, Any]] = []
+        for cand in raw_candidates[:enrich_limit]:
+            if fetch_details:
+                self._rate_limit_delay()
+                cand = self._enrich_candidate_detail(cand)
+            enriched_candidates.append(cand)
+
         filtered = filter_l0_candidates(
-            raw_candidates,
+            enriched_candidates,
             self.watermark,
             self.config,
             top_n=top_n,

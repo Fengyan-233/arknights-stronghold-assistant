@@ -1,0 +1,231 @@
+{
+  "archetypeId": "lethania_arcane_mira",
+  "title": "莱塔尼亚奥术奇迹召唤法爆流",
+  "origin": "community_extracted",
+  "verificationStatus": "verified",
+  "relatedArchetypeIds": [
+    "kazimierz_lethania_dual_arcane",
+    "siracusa_lethania_dual",
+    "sub_immune_mira_doc_indom"
+  ],
+  "meta": {
+    "seasonId": "act3autochess",
+    "patchVersion": "V3_1_1",
+    "patchEffectiveDate": "2026-12-02T16:00:00+08:00",
+    "applicableModes": [
+      "mode_multi_normal",
+      "mode_multi_hard",
+      "mode_multi_abyss"
+    ],
+    "status": "active",
+    "confidence": 0.92,
+    "freshnessWeight": 1.0
+  },
+  "banConstraints": {
+    "mustAliveBonds": [
+      "lethaniaShip",
+      "arcaneShip",
+      "miraShip"
+    ],
+    "mustAliveUnits": [
+      "char_4031_liesel",
+      "char_180_amgoat",
+      "char_4098_vvana",
+      "char_002_amiya"
+    ],
+    "favorableBans": [
+      "egirShip",
+      "iberiaShip",
+      "ursusShip"
+    ],
+    "pivotTargets": [
+      "kazimierz_lethania_dual_arcane",
+      "siracusa_lethania_dual",
+      "sub_immune_mira_doc_indom"
+    ]
+  },
+  "startupAndEconomy": {
+    "recommendedStrategies": [
+      "band_lethania",
+      "band_bonus",
+      "band_limit",
+      "band_amiya"
+    ],
+    "recommendedDiyUnits": [
+      "char_180_amgoat",
+      "char_4133_logos"
+    ],
+    "earlyTransition": "1~3 本优先抓地灵（击倒叠莱塔尼亚）、复奏（莱塔尼亚+奇迹双栖，首刷+3/精锐+6 莱塔尼亚且在整备区同样生效）与折光/星极/云迹，零额外部署压力即可白嫖奇迹免费刷新；3 本抓车尔尼获得“莱塔尼亚小鼓”（击倒回 2 SP）提前铺垫法爆回转。",
+    "levelingRhythm": "4 本必抓艾雅法拉（术士羊）、黑键（击倒叠+14/精锐+28 莱塔尼亚）与霍尔海雅（开技叠奥术），配合云迹与星源尽早冲到 100 层奇迹解锁“刷新必出当前最高阶干员”；5 本抓薇薇安娜、阿米娅、溯光星源与纯烬艾雅法拉，6 本成型 6 莱塔尼亚（20 召唤物上限+“一个乐部”全员+20 攻速）+ 3 奥术+逻各斯双法爆。"
+  },
+  "stackingEngine": {
+    "primaryBonds": [
+      "lethaniaShip",
+      "arcaneShip"
+    ],
+    "secondaryBonds": [
+      "miraShip",
+      "docShip"
+    ],
+    "coreUnits": [
+      {
+        "charId": "char_4031_liesel",
+        "preferRank": "elite",
+        "role": "stacker",
+        "note": "2 阶莱塔尼亚+奇迹唯一低阶枢纽，每回合首次主动刷新+3/精锐+6 莱塔尼亚且整备区生效，无占格子白嫖经济与层数"
+      },
+      {
+        "charId": "char_180_amgoat",
+        "preferRank": "elite",
+        "role": "stacker",
+        "note": "4 阶莱塔尼亚+奥术主C（术士羊），每叠 2/精锐 1 层双盟约即提升技力回复与攻击力，吃 6 莱乐部攻速与 3 奥术减抗实现火山秒杀"
+      },
+      {
+        "charId": "char_4046_ebnhlz",
+        "preferRank": "elite",
+        "role": "stacker",
+        "note": "4 阶纯莱塔尼亚击倒叠层核心（+1/14，精锐+2/28），搭配召唤物海高效抢击倒滚雪球"
+      },
+      {
+        "charId": "char_4098_vvana",
+        "preferRank": "elite",
+        "role": "cap_add",
+        "note": "5 阶莱塔尼亚+奥术上限放大器，全图同盟约干员战斗期叠层上限+7/精锐+14，大幅抬升黑键、纯烬艾雅法拉与霍尔海雅单局上限"
+      },
+      {
+        "charId": "char_002_amiya",
+        "preferRank": "elite",
+        "role": "extra_pierce",
+        "note": "5 阶奇迹户口核心，身前一格每次叠层额外+1/精锐+2 且无视上限，站黑键或纯烬艾雅法拉身后疯狂拉层"
+      },
+      {
+        "charId": "char_4133_logos",
+        "preferRank": "elite",
+        "role": "stacker",
+        "note": "6 阶奥术+远见法爆副核，获得即+10/精锐+20 奥术且每 3 层奥术+1/精锐+2 攻速，配莱塔尼亚小鼓转职实现双法蒸"
+      }
+    ],
+    "positionTopology": [
+      {
+        "fromCharId": "char_002_amiya",
+        "toCharId": "char_4046_ebnhlz",
+        "relation": "front_of"
+      },
+      {
+        "fromCharId": "char_4179_monstr",
+        "toCharId": "char_1016_agoat2",
+        "relation": "around_8"
+      }
+    ]
+  },
+  "transferAndRetrieval": {
+    "transfers": [
+      {
+        "carrierCharId": "char_4133_logos",
+        "equipId": "chess_item_4_09_e_a",
+        "targetBondId": "lethaniaShip"
+      },
+      {
+        "carrierCharId": "char_4046_ebnhlz",
+        "equipId": "chess_item_3_07_e_a",
+        "targetBondId": "arcaneShip"
+      }
+    ],
+    "retrievalChains": [
+      {
+        "anchorCharId": "char_183_skgoat",
+        "tool": "pager_module",
+        "targetLevelL": 5,
+        "targetCharIds": [
+          "char_4098_vvana",
+          "char_180_amgoat",
+          "char_1016_agoat2"
+        ],
+        "note": "地灵第一盟约为莱塔尼亚，5 本寻呼模块精准捞薇薇安娜、艾雅法拉与纯烬艾雅法拉"
+      },
+      {
+        "anchorCharId": "char_328_cammou",
+        "tool": "comm_device",
+        "targetLevelL": 6,
+        "targetCharIds": [
+          "char_4133_logos",
+          "char_1047_halo2",
+          "char_180_amgoat"
+        ],
+        "note": "卡达第一盟约为奥术，6 本简易通讯机定向找逻各斯、溯光星源与艾雅法拉"
+      },
+      {
+        "anchorCharId": "char_274_astesi",
+        "tool": "hr_record",
+        "targetLevelL": 6,
+        "targetCharIds": [
+          "char_002_amiya",
+          "char_4202_haruka"
+        ],
+        "note": "星极第一盟约为奇迹，6 本人事部记录精准检索阿米娅与遥"
+      }
+    ],
+    "keyFusions": [
+      "chess_item_6_03_e_a",
+      "chess_item_6_08_e_a",
+      "chess_item_6_10_e_a"
+    ]
+  },
+  "terminalCarries": {
+    "mainCarries": [
+      "char_180_amgoat",
+      "char_4133_logos"
+    ],
+    "subCarries": [
+      "char_4098_vvana",
+      "char_4046_ebnhlz"
+    ],
+    "substitutes": {
+      "char_4133_logos": [
+        "char_4046_ebnhlz",
+        "char_1047_halo2"
+      ]
+    },
+    "requires9PopDoc": false
+  },
+  "pitfallsAndCounters": {
+    "pitfalls": [
+      "【奇迹】（miraShip）不可转职（无转职装备），且整备区奇迹干员（复奏/星极/云迹）即可激活奇迹；早冲 100 层奇迹解锁“刷新必出当前本数最高阶卡”是低成本追 5~6 阶精锐的核心秘诀。",
+      "纯烬艾雅法拉（char_1016_agoat2）的第一盟约是【聚合（docShip）】而非莱塔尼亚，严禁把寻呼/通讯机给纯烬艾雅法拉去捞莱塔尼亚卡。",
+      "道中非隐匿波次先保持 2 奥术防止敌人死太快漏黑键/纯烬艾雅法拉击倒层数，终局再补满 3 奥术吃满减法抗与破隐匿。",
+      "6 莱塔尼亚召唤物上限高达 20 个，面对小体型隐藏 Boss 时优先前置站位堵门，避免敌人在角落被小节卡住导致术士羊打不到。"
+    ],
+    "bossCounters": [
+      {
+        "tip": "6 莱塔尼亚召唤海承伤并触发“一个乐部”全员+20 攻速，配合 3 奥术每段伤害削减敌方法抗并破除隐匿，精锐艾雅法拉与转职莱塔尼亚的逻各斯可在数秒内法爆融化终局 Boss。"
+      }
+    ]
+  },
+  "sources": [
+    {
+      "platform": "bilibili",
+      "author": "柠檬味の小小猪",
+      "title": "超高下限！灵巧奥术莱塔尼亚运营思路保姆级解说一图流【卫戍协议：规程】",
+      "url": "https://www.bilibili.com/video/BV14DUmzWEZi",
+      "publishedAt": "2026-12-23T07:02:32+08:00",
+      "timestamps": [
+        "01:38",
+        "02:49",
+        "03:03",
+        "04:00",
+        "04:03"
+      ]
+    },
+    {
+      "platform": "bilibili",
+      "author": "owo流星owo",
+      "title": "【倒转区必看！】卫戍三大类倒转方式（含全类型全局精讲）",
+      "url": "https://www.bilibili.com/video/BV1HiC1ztE9g",
+      "publishedAt": "2026-12-13T23:51:44+08:00",
+      "timestamps": [
+        "03:06",
+        "05:15"
+      ]
+    }
+  ]
+}

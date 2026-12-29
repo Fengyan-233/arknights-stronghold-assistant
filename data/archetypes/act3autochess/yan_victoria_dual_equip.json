@@ -1,0 +1,287 @@
+{
+  "archetypeId": "yan_victoria_dual_equip",
+  "title": "炎维双户口装备灼燃流",
+  "origin": "community_extracted",
+  "verificationStatus": "verified",
+  "relatedArchetypeIds": [
+    "yan_arcane_burn",
+    "victoria_equip_stead",
+    "yan_kjerag_dual_cap"
+  ],
+  "banBranches": [
+    {
+      "branchName": "分支A：炎维双核标准稳血转终局",
+      "extraBans": [],
+      "earlyMidPlan": "1~4本以炎国稳血（拜松+风絮+余）衔接维多利亚装备轴（凯瑟琳+涤火杰西卡+白铁），拜松与涤火杰西卡天然双开坚守；5本塞雷娅视局面灵活对位涤火杰西卡或风絮，6本合精锐烛煌+夕打灼燃元素损伤双叠。",
+      "stackers": [
+        "char_1040_blaze2",
+        "char_1034_jesca2",
+        "char_2026_yu",
+        "char_4222_taraxa",
+        "char_202_demkni"
+      ],
+      "searchAnchors": [
+        "char_325_bison",
+        "char_185_frncat",
+        "char_4162_cathy"
+      ],
+      "pivotTargets": [
+        "yan_arcane_burn",
+        "victoria_equip_stead"
+      ]
+    },
+    {
+      "branchName": "分支B：坚守被Ban·炎维迅捷元素爆发",
+      "extraBans": [
+        "steadShip"
+      ],
+      "earlyMidPlan": "放弃塞雷娅坚守轴，依靠烛煌自带【炎】【维多利亚】【迅捷】三户口与4阶W/青枳补迅捷回技力，通过灼燃维式重锤+白铁升金高频引爆元素损伤叠炎维双层。",
+      "stackers": [
+        "char_1040_blaze2",
+        "char_1034_jesca2",
+        "char_2026_yu",
+        "char_2015_dusk",
+        "char_113_cqbw"
+      ],
+      "searchAnchors": [
+        "char_325_bison",
+        "char_4162_cathy"
+      ],
+      "pivotTargets": [
+        "yan_arcane_burn",
+        "yan_kjerag_dual_cap"
+      ]
+    }
+  ],
+  "meta": {
+    "seasonId": "act3autochess",
+    "patchVersion": "V3_1_1",
+    "patchEffectiveDate": "2026-12-02T16:00:00+08:00",
+    "applicableModes": [
+      "mode_multi_funny",
+      "mode_multi_normal",
+      "mode_multi_hard",
+      "mode_multi_abyss"
+    ],
+    "status": "active",
+    "confidence": 0.91,
+    "freshnessWeight": 1.0
+  },
+  "banConstraints": {
+    "mustAliveBonds": [
+      "yanShip",
+      "victoriaShip"
+    ],
+    "mustAliveUnits": [
+      "char_1040_blaze2",
+      "char_1034_jesca2",
+      "char_2026_yu",
+      "char_4072_ironmn",
+      "char_202_demkni"
+    ],
+    "favorableBans": [
+      "egirShip",
+      "iberiaShip",
+      "ursusShip"
+    ],
+    "pivotTargets": [
+      "yan_arcane_burn",
+      "victoria_equip_stead",
+      "yan_kjerag_dual_cap"
+    ]
+  },
+  "startupAndEconomy": {
+    "recommendedStrategies": [
+      "band_bonus",
+      "band_victoria",
+      "band_yan2"
+    ],
+    "recommendedDiyUnits": [
+      "char_1040_blaze2",
+      "char_1034_jesca2"
+    ],
+    "earlyTransition": "1~3本用炎国（拜松、截云、风絮）补足维多利亚道中偏弱的短板，同时抓慕斯、Miss.Christine与凯瑟琳积攒免费维式重锤；拜松自带【炎】【坚守】可与4本涤火杰西卡无缝激活坚守防线，前期不乱买非关键装备。",
+    "levelingRhythm": "第3回合升2本、第4回合升3本找风絮与凯瑟琳；第5~7回合升4本搜齐余、涤火杰西卡与白铁（找齐4本炎/维核心后启动）；第8~9回合升5本找塞雷娅与维娜·维多利亚，第11~12回合升6本集中碰精锐烛煌、夕与酒神完成炎维双6或6炎3维终局。"
+  },
+  "stackingEngine": {
+    "primaryBonds": [
+      "yanShip",
+      "victoriaShip"
+    ],
+    "secondaryBonds": [
+      "steadShip",
+      "swiftShip",
+      "arcaneShip"
+    ],
+    "coreUnits": [
+      {
+        "charId": "char_1040_blaze2",
+        "preferRank": "elite",
+        "role": "stacker",
+        "note": "6阶唯一炎+维多利亚双户口核心（兼带迅捷），攻击范围内敌人触发元素损伤爆发同步叠加【炎】【维多利亚】（白+1/12，金+2/24）"
+      },
+      {
+        "charId": "char_1034_jesca2",
+        "preferRank": "elite",
+        "role": "stacker",
+        "note": "4阶维多利亚全员持装叠层核心，每回合休整期稳定拉高维多利亚层数并每25层反哺随机特殊维式重锤（含灼燃维式重锤）"
+      },
+      {
+        "charId": "char_2026_yu",
+        "preferRank": "elite",
+        "role": "stacker",
+        "note": "4阶炎元素损伤爆发叠层核心，与烛煌共享周围八格敌人爆条节奏，转职维多利亚后单次爆条同时叠加炎与维多利亚"
+      },
+      {
+        "charId": "char_4072_ironmn",
+        "preferRank": "either",
+        "role": "cap_add",
+        "note": "4阶装备升金器，每回合将灼燃维式重锤、终极维式重锤与炎国短刀点金，拉满烛煌与夕的爆发系数"
+      },
+      {
+        "charId": "char_202_demkni",
+        "preferRank": "either",
+        "role": "grant_stacker",
+        "note": "5阶休整期特质复制器：场上全员满装时对位涤火杰西卡狂叠维多利亚，买人回合多时可切换对位风絮或夕补炎"
+      },
+      {
+        "charId": "char_2015_dusk",
+        "preferRank": "elite",
+        "role": "stacker",
+        "note": "6阶炎+奥术法伤终局副C，携带灼燃维式重锤可每次法术伤害额外附带10%灼燃损伤，高频喂饱烛煌与余的爆条叠层"
+      }
+    ],
+    "positionTopology": [
+      {
+        "fromCharId": "char_202_demkni",
+        "toCharId": "char_1034_jesca2",
+        "relation": "front_of"
+      },
+      {
+        "fromCharId": "char_2026_yu",
+        "toCharId": "char_1040_blaze2",
+        "relation": "around_8"
+      }
+    ]
+  },
+  "transferAndRetrieval": {
+    "transfers": [
+      {
+        "carrierCharId": "char_2015_dusk",
+        "equipId": "chess_item_4_05_e_a",
+        "targetBondId": "victoriaShip"
+      },
+      {
+        "carrierCharId": "char_1034_jesca2",
+        "equipId": "chess_item_3_03_e_a",
+        "targetBondId": "yanShip"
+      }
+    ],
+    "retrievalChains": [
+      {
+        "anchorCharId": "char_325_bison",
+        "tool": "pager_module",
+        "targetLevelL": 6,
+        "targetCharIds": [
+          "char_1040_blaze2",
+          "char_2015_dusk",
+          "char_2026_yu"
+        ],
+        "note": "拜松第一盟约为炎，6本寻呼模块精准定向捞烛煌与夕"
+      },
+      {
+        "anchorCharId": "char_185_frncat",
+        "tool": "pager_module",
+        "targetLevelL": 4,
+        "targetCharIds": [
+          "char_1034_jesca2",
+          "char_4072_ironmn",
+          "char_4162_cathy"
+        ],
+        "note": "慕斯第一盟约为维多利亚，4本寻呼模块快速找齐涤火杰西卡与白铁"
+      },
+      {
+        "anchorCharId": "char_4162_cathy",
+        "tool": "comm_device",
+        "targetLevelL": 6,
+        "targetCharIds": [
+          "char_1040_blaze2",
+          "char_1042_phatm2",
+          "char_1019_siege2"
+        ],
+        "note": "凯瑟琳第一盟约为维多利亚，6本通讯机可跨阵营检索到带维多利亚副户口的烛煌及酒神"
+      }
+    ],
+    "keyFusions": [
+      "chess_item_6_11_e_a",
+      "chess_item_6_03_e_a",
+      "chess_item_6_10_e_a"
+    ]
+  },
+  "terminalCarries": {
+    "mainCarries": [
+      "char_1040_blaze2",
+      "char_2015_dusk"
+    ],
+    "subCarries": [
+      "char_1019_siege2",
+      "char_1034_jesca2"
+    ],
+    "substitutes": {
+      "char_2015_dusk": [
+        "char_4082_qiubai",
+        "char_1042_phatm2"
+      ]
+    },
+    "requires9PopDoc": false
+  },
+  "pitfallsAndCounters": {
+    "pitfalls": [
+      "烛煌第一盟约是【炎】而非【维多利亚】，用烛煌做锚点只能检索炎干员；但用慕斯/凯瑟琳做维多利亚锚点时，因烛煌 bondIds 包含 victoriaShip，6本仍可被检索出来。",
+      "灼燃维式重锤仅在造成法术伤害时附加灼燃损伤，务必装备给夕或Miss.Christine等高频法伤干员，再用白铁升金以最大化引爆烛煌与余的元素爆发叠层。",
+      "炎的攻击力加成与维多利亚的独立增伤呈乘算关系，双3激活即可打出极高收益，切忌在中期为硬凑6维拆掉余与风絮导致道中失血。"
+    ],
+    "bossCounters": [
+      {
+        "tip": "面对超高血量关底Boss时，依托白铁点金的终极维式重锤+灼燃维式重锤配合6炎高频元素损伤爆发，兼顾物理/法术/元素三段穿透，无惧高双抗Boss。"
+      }
+    ]
+  },
+  "sources": [
+    {
+      "platform": "bilibili",
+      "author": "星梦黄昏月",
+      "title": "【经典玩法、炎维炎谢】复奏超强势超稳定的炎维炎谢，附省流图",
+      "url": "https://www.bilibili.com/video/BV1nPUxzjEnc",
+      "publishedAt": "2026-12-20T21:23:11+08:00",
+      "timestamps": [
+        "02:59",
+        "12:46",
+        "01:31:34"
+      ]
+    },
+    {
+      "platform": "bilibili",
+      "author": "取之_有道",
+      "title": "【卫戍协议∶规程】维多利亚从基础到进阶！一期视频教您从零精通维多利亚！",
+      "url": "https://www.bilibili.com/video/BV143k9zXEzU",
+      "publishedAt": "2026-12-08T00:43:06+08:00",
+      "timestamps": [
+        "01:25",
+        "01:43",
+        "08:55"
+      ]
+    },
+    {
+      "platform": "bilibili",
+      "author": "冷殿-feat_ika",
+      "title": "【卫戍协议】维多利亚运营思路与关底暴力美学分享",
+      "url": "https://www.bilibili.com/video/BV1TkmZz2EPi",
+      "publishedAt": "2026-12-17T22:08:24+08:00",
+      "timestamps": [
+        "05:37",
+        "07:32"
+      ]
+    }
+  ]
+}

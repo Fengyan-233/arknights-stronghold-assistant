@@ -1,0 +1,306 @@
+{
+  "archetypeId": "yan_kjerag_dual_cap",
+  "title": "炎谢双核高上限叠层流",
+  "origin": "community_extracted",
+  "verificationStatus": "verified",
+  "relatedArchetypeIds": [
+    "yan_arcane_burn",
+    "yan_victoria_dual_equip",
+    "kjerag_freeze_control",
+    "siheyuan_sargon_skillful"
+  ],
+  "banBranches": [
+    {
+      "branchName": "分支A：萨尔贡存活·佩佩仇白双轴顶配",
+      "extraBans": [],
+      "earlyMidPlan": "前期靠炎3~4本战力（拜松/风絮/余/仇白）稳血过渡，5本同步凑凛御银灰+白华法琳+阿米娅+佩佩四合院骨架，多余同构体优先给仇白/佩佩转谢拉格吃银灰+75%/150%叠层上限倍率。",
+      "stackers": [
+        "char_4082_qiubai",
+        "char_1045_svash2",
+        "char_171_bldsk",
+        "char_002_amiya",
+        "char_4058_pepe"
+      ],
+      "searchAnchors": [
+        "char_325_bison",
+        "char_199_yak",
+        "char_193_frostl"
+      ],
+      "pivotTargets": [
+        "siheyuan_sargon_skillful"
+      ]
+    },
+    {
+      "branchName": "分支B：萨尔贡被Ban·纯炎谢仇白单核四合院",
+      "extraBans": [
+        "sargonShip"
+      ],
+      "earlyMidPlan": "无需佩佩即可闭环：仇白自带【炎】【灵巧】双户口，直接由白华法琳+凛御银灰+阿米娅三面向仇白叠炎与灵巧，并用变形同构体+谢拉格不融冰为仇白转谢拉格实现炎谢灵三线齐叠；同时塞雷娅对位风絮双倍补炎。",
+      "stackers": [
+        "char_4082_qiubai",
+        "char_1045_svash2",
+        "char_171_bldsk",
+        "char_002_amiya",
+        "char_4222_taraxa"
+      ],
+      "searchAnchors": [
+        "char_325_bison",
+        "char_199_yak",
+        "char_193_frostl"
+      ],
+      "pivotTargets": [
+        "yan_arcane_burn",
+        "kjerag_freeze_control"
+      ]
+    }
+  ],
+  "meta": {
+    "seasonId": "act3autochess",
+    "patchVersion": "V3_1_1",
+    "patchEffectiveDate": "2026-12-02T16:00:00+08:00",
+    "applicableModes": [
+      "mode_multi_normal",
+      "mode_multi_hard",
+      "mode_multi_abyss"
+    ],
+    "status": "active",
+    "confidence": 0.96,
+    "freshnessWeight": 1.0
+  },
+  "banConstraints": {
+    "mustAliveBonds": [
+      "yanShip",
+      "kjeragShip",
+      "skillfulShip"
+    ],
+    "mustAliveUnits": [
+      "char_4082_qiubai",
+      "char_1045_svash2",
+      "char_171_bldsk",
+      "char_4222_taraxa",
+      "char_2026_yu"
+    ],
+    "favorableBans": [
+      "egirShip",
+      "iberiaShip",
+      "ursusShip"
+    ],
+    "pivotTargets": [
+      "yan_arcane_burn",
+      "kjerag_freeze_control",
+      "yan_victoria_dual_equip",
+      "siheyuan_sargon_skillful"
+    ]
+  },
+  "startupAndEconomy": {
+    "recommendedStrategies": [
+      "band_bonus",
+      "band_yan2",
+      "band_kjerag2"
+    ],
+    "recommendedDiyUnits": [
+      "char_1045_svash2",
+      "char_4082_qiubai"
+    ],
+    "earlyTransition": "第1回合有对子拿对子、优先抓拜松与角峰及陨星/卡达开灵巧；第2回合不急升本，牌差且无对子可直接刷走；前期依靠炎3~4本强战力（风絮、余、仇白）度过中前期无疲软期，二本牌除云迹与雪猎外不必多拿；3本耶拉顺手拿谢拉格不融冰留作后期转谢核心件。",
+    "levelingRhythm": "第3回合升2本、第4回合升3本，采用5回合或7回合上4本找白华法琳、余与仇白；第8~10回合上5本集中搜凛御银灰、阿米娅、塞雷娅（对风絮）与圣聆初雪并碰6本缪尔赛思拿变形同构体，11~12回合上6本成型终局。"
+  },
+  "stackingEngine": {
+    "primaryBonds": [
+      "yanShip",
+      "kjeragShip"
+    ],
+    "secondaryBonds": [
+      "skillfulShip",
+      "preciShip",
+      "visiShip"
+    ],
+    "coreUnits": [
+      {
+        "charId": "char_4082_qiubai",
+        "preferRank": "elite",
+        "role": "stacker",
+        "note": "4阶炎+灵巧双栖核心载体，站白华法琳与凛御银灰身前吃满双特质，转职谢拉格后一举同步飙升炎、谢拉格、灵巧三盟约"
+      },
+      {
+        "charId": "char_1045_svash2",
+        "preferRank": "elite",
+        "role": "cap_mult",
+        "note": "V3_1_1热修后自身及身前一格【谢拉格】【灵巧】每场战斗叠层上限+75%/精锐+150%，必须对准带华法琳特质的仇白或佩佩"
+      },
+      {
+        "charId": "char_171_bldsk",
+        "preferRank": "normal",
+        "role": "grant_stacker",
+        "note": "严禁默认直接合金！白华法琳(1/7)与双阿米娅及上限乘区叠加时触发次数远优于金华法琳(2/14)，仅在同时持有1金1白时分别朝向同一核心叠层"
+      },
+      {
+        "charId": "char_002_amiya",
+        "preferRank": "elite",
+        "role": "extra_pierce",
+        "note": "身前一格叠层每次额外+1/精锐+2且突破上限，与凛御银灰均衡配置（如二兔一银）收益最高"
+      },
+      {
+        "charId": "char_4222_taraxa",
+        "preferRank": "elite",
+        "role": "stacker",
+        "note": "3阶炎休整期买人叠层引擎，与塞雷娅组成副轴稳保炎层数下限"
+      },
+      {
+        "charId": "char_202_demkni",
+        "preferRank": "either",
+        "role": "grant_stacker",
+        "note": "5阶站风絮身后复制“休整期结束时”买人叠炎特质，零战斗风险稳定产出海量炎层"
+      }
+    ],
+    "positionTopology": [
+      {
+        "fromCharId": "char_1045_svash2",
+        "toCharId": "char_4082_qiubai",
+        "relation": "front_of"
+      },
+      {
+        "fromCharId": "char_171_bldsk",
+        "toCharId": "char_4082_qiubai",
+        "relation": "front_of"
+      },
+      {
+        "fromCharId": "char_002_amiya",
+        "toCharId": "char_4082_qiubai",
+        "relation": "front_of"
+      },
+      {
+        "fromCharId": "char_202_demkni",
+        "toCharId": "char_4222_taraxa",
+        "relation": "front_of"
+      }
+    ]
+  },
+  "transferAndRetrieval": {
+    "transfers": [
+      {
+        "carrierCharId": "char_4082_qiubai",
+        "equipId": "chess_item_4_10_e_a",
+        "targetBondId": "kjeragShip"
+      },
+      {
+        "carrierCharId": "char_1045_svash2",
+        "equipId": "chess_item_3_03_e_a",
+        "targetBondId": "yanShip"
+      }
+    ],
+    "retrievalChains": [
+      {
+        "anchorCharId": "char_325_bison",
+        "tool": "comm_device",
+        "targetLevelL": 4,
+        "targetCharIds": [
+          "char_4082_qiubai",
+          "char_2026_yu",
+          "char_4222_taraxa"
+        ],
+        "note": "拜松第一盟约为炎，4本简易通讯机定向补齐仇白、余与风絮"
+      },
+      {
+        "anchorCharId": "char_199_yak",
+        "tool": "pager_module",
+        "targetLevelL": 5,
+        "targetCharIds": [
+          "char_1045_svash2",
+          "char_1046_sbell2",
+          "char_206_gnosis"
+        ],
+        "note": "角峰第一盟约为谢拉格，5本寻呼模块精准捞凛御银灰与圣聆初雪"
+      },
+      {
+        "anchorCharId": "char_193_frostl",
+        "tool": "comm_device",
+        "targetLevelL": 5,
+        "targetCharIds": [
+          "char_171_bldsk",
+          "char_4082_qiubai",
+          "char_1045_svash2"
+        ],
+        "note": "霜叶第一盟约为灵巧，5本通讯机同步检索华法琳、仇白与凛御银灰"
+      }
+    ],
+    "keyFusions": [
+      "chess_item_6_03_e_a",
+      "chess_item_6_06_e_a",
+      "chess_item_6_08_e_a"
+    ]
+  },
+  "terminalCarries": {
+    "mainCarries": [
+      "char_4082_qiubai",
+      "char_1045_svash2"
+    ],
+    "subCarries": [
+      "char_1046_sbell2",
+      "char_2015_dusk"
+    ],
+    "substitutes": {
+      "char_2015_dusk": [
+        "char_1040_blaze2",
+        "char_4116_blkkgt"
+      ]
+    },
+    "requires9PopDoc": false
+  },
+  "pitfallsAndCounters": {
+    "pitfalls": [
+      "常见误区：不要把凛御银灰对准圣聆初雪或普通初雪！应严格对准吃白华法琳特质的仇白（或佩佩），叠层上限与速率呈指数级差距。",
+      "严禁默认将华法琳直接合金：白华法琳搭配双阿米娅与凛御银灰时单回合叠层显著高于金华法琳。",
+      "多余变形同构体优先给核心输出转【谢拉格】（独立增伤倍率+寒冷增伤），一般不优先转【炎】，转谢拉格伤害上限显著高于转炎。",
+      "伤害过高导致小怪死太快时应将核心阵型适当后撤或调整前排输出，避免仇白/佩佩技能吃不满层数；灵知在凑齐盟约后不必多留占格子。"
+    ],
+    "bossCounters": [
+      {
+        "tip": "遇到石头人等强控悬赏/Boss时，优先购买不退者卫护系统（免疫晕眩与冻结）保证核心叠层不断档；隐蔽关可借耶拉凑6谢拉格寒风保底控场，终局补精锐圣聆初雪或夕收割。"
+      }
+    ]
+  },
+  "sources": [
+    {
+      "platform": "bilibili",
+      "author": "猫鱼喵喵喵喵喵喵喵喵",
+      "title": "炎谢：超高上限的选择 全场实况解说运营思路讲解【卫戍协议：规程】",
+      "url": "https://www.bilibili.com/video/BV1gdSAzKELJ",
+      "publishedAt": "2026-12-22T07:36:58+08:00",
+      "timestamps": [
+        "00:28",
+        "06:09",
+        "07:14",
+        "09:37",
+        "13:20"
+      ]
+    },
+    {
+      "platform": "bilibili",
+      "author": "KKKui07",
+      "title": "❄️谢拉格大炎☀️ 由此而生的双生武魂，唯一没有疲软期的t0玩法，教会你坐轮椅的是.....",
+      "url": "https://www.bilibili.com/video/BV1152czyEqH",
+      "publishedAt": "2026-12-29T03:26:43+08:00",
+      "timestamps": [
+        "01:27",
+        "01:55",
+        "06:14",
+        "06:28",
+        "06:37",
+        "06:43",
+        "07:13"
+      ]
+    },
+    {
+      "platform": "bilibili",
+      "author": "星梦黄昏月",
+      "title": "【经典玩法、炎维炎谢】复奏超强势超稳定的炎维炎谢，附省流图",
+      "url": "https://www.bilibili.com/video/BV1nPUxzjEnc",
+      "publishedAt": "2026-12-20T21:23:11+08:00",
+      "timestamps": [
+        "01:31:16",
+        "01:32:15"
+      ]
+    }
+  ]
+}

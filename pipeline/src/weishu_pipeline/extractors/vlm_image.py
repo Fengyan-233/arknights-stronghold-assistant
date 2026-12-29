@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import base64
 import json
 import os
 import re
@@ -13,7 +14,53 @@ import httpx
 from ..m3_models import LlmSourceConfig, WatermarkConfig
 
 DEFAULT_VLM_BASE_URL = "https://api.deepseek.com/v1"
-DEFAULT_VLM_MODEL = "deepseek-chat"
+DEFAULT_VLM_MODEL = "deepseek-flash"
+
+_HOTLINK_REFERERS: tuple[tuple[str, str], ...] = (
+    ("hdslb.com", "https://www.bilibili.com/"),
+    ("bilibili.com", "https://www.bilibili.com/"),
+    ("nga.178.com", "https://bbs.nga.cn/"),
+    ("ngabbs.com", "https://bbs.nga.cn/"),
+    ("xiaoheihe.cn", "https://www.xiaoheihe.cn/"),
+)
+
+
+def _inline_hotlink_image(url: str, timeout_seconds: float = 20.0) -> str:
+    """Download hotlink-protected CDN images into Base64 data URIs for DeepSeek Flash Vision."""
+    if url.startswith("data:"):
+        return url
+    host = (urlparse(url).hostname or "").lower()
+    referer = next((ref for dom, ref in _HOTLINK_REFERERS if host.endswith(dom)), None)
+    if not referer:
+        return url
+    for trust_env in (False, True):
+        try:
+            with httpx.Client(
+                timeout=timeout_seconds,
+                follow_redirects=True,
+                trust_env=trust_env,
+            ) as dl:
+                resp = dl.get(
+                    url,
+                    headers={
+                        "Referer": referer,
+                        "User-Agent": (
+                            "Mozilla/5.0 (Windows NT 10.0; Win64; x64) "
+                            "AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36"
+                        ),
+                    },
+                )
+                resp.raise_for_status()
+                ctype = (resp.headers.get("content-type") or "image/jpeg").split(";")[0].strip()
+                if not ctype.startswith("image/"):
+                    ctype = "image/jpeg"
+                b64 = base64.b64encode(resp.content).decode("ascii")
+                return f"data:{ctype};base64,{b64}"
+        except httpx.TransportError:
+            continue
+        except Exception:
+            return url
+    return url
 
 _INFOGRAPHIC_KEYWORDS = (
     "一图流",
@@ -252,12 +299,23 @@ def extract_infographic_vlm(
 
     resolved_key = _resolve_vlm_api_key(api_key, effective_key_env)
     endpoint = f"{effective_base_url.rstrip('/')}/chat/completions"
-    payload = {
+    prepared_urls = (
+        cleaned_urls
+        if client is not None
+        else [_inline_hotlink_image(u, timeout_seconds=min(effective_timeout, 20.0)) for u in cleaned_urls]
+    )
+    payload: dict[str, Any] = {
         "model": effective_model,
-        "messages": build_vlm_messages(cleaned_urls, watermark),
+        "messages": build_vlm_messages(prepared_urls, watermark),
         "temperature": 0.1,
+        "max_tokens": 4096,
         "response_format": {"type": "json_object"},
     }
+    lowered_model = effective_model.lower()
+    if "deepseek" in lowered_model and (
+        "flash" in lowered_model or "pro" in lowered_model or "reasoner" in lowered_model
+    ):
+        payload["thinking"] = {"type": "disabled"}
     headers = {
         "Authorization": f"Bearer {resolved_key}",
         "Content-Type": "application/json",
@@ -268,10 +326,21 @@ def extract_infographic_vlm(
         response.raise_for_status()
         data = response.json()
     else:
-        with httpx.Client(timeout=effective_timeout) as http_client:
-            response = http_client.post(endpoint, json=payload, headers=headers)
-            response.raise_for_status()
-            data = response.json()
+        last_exc: Exception | None = None
+        data = {}
+        trust_modes = (False, True) if "deepseek.com" in endpoint else (True, False)
+        for trust_env in trust_modes:
+            try:
+                with httpx.Client(timeout=effective_timeout, trust_env=trust_env) as http_client:
+                    response = http_client.post(endpoint, json=payload, headers=headers)
+                    response.raise_for_status()
+                    data = response.json()
+                    last_exc = None
+                    break
+            except httpx.TransportError as exc:
+                last_exc = exc
+        if last_exc is not None:
+            raise last_exc
 
     choices = data.get("choices") or []
     if not choices:

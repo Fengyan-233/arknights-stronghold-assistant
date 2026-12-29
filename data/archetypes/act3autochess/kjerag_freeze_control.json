@@ -1,0 +1,279 @@
+{
+  "archetypeId": "kjerag_freeze_control",
+  "title": "谢拉格灵知初雪冻结永控流",
+  "origin": "community_extracted",
+  "verificationStatus": "verified",
+  "relatedArchetypeIds": [
+    "kjerag_swift_snhunt_tocka",
+    "yan_kjerag_dual_cap",
+    "sub_speed_skillful_swift_preci"
+  ],
+  "banBranches": [
+    {
+      "branchName": "分支A：谢拉格+精准+灵巧低本平推体",
+      "extraBans": [],
+      "earlyMidPlan": "1~3本抓角峰、雪猎、初雪、耶拉、极光，搭配陨星/卡达/承曦格雷伊快速开灵巧与精准；空弦站初雪身后双叠，4本找灵知特刷谢拉格并铺冻结，5本补凛御银灰与圣聆初雪拉高上限。",
+      "stackers": [
+        "char_174_slbell",
+        "char_1046_sbell2",
+        "char_4211_snhunt",
+        "char_332_archet",
+        "char_1045_svash2"
+      ],
+      "searchAnchors": [
+        "char_199_yak",
+        "char_422_aurora",
+        "char_193_frostl"
+      ],
+      "pivotTargets": [
+        "yan_kjerag_dual_cap",
+        "kjerag_swift_snhunt_tocka"
+      ]
+    },
+    {
+      "branchName": "分支B：精准被Ban·纯6谢灵巧冻结控场",
+      "extraBans": [
+        "preciShip"
+      ],
+      "earlyMidPlan": "放弃精准分支，直接转6谢拉格寒风全图每25秒自动挂20+秒寒冷，依靠灵知+初雪+圣聆初雪+极光无缝衔接永久冻结，凛御银灰+白华法琳放大圣聆初雪/灵巧攻速收割。",
+      "stackers": [
+        "char_174_slbell",
+        "char_1046_sbell2",
+        "char_1045_svash2",
+        "char_171_bldsk"
+      ],
+      "searchAnchors": [
+        "char_199_yak",
+        "char_193_frostl"
+      ],
+      "pivotTargets": [
+        "yan_kjerag_dual_cap"
+      ]
+    }
+  ],
+  "meta": {
+    "seasonId": "act3autochess",
+    "patchVersion": "V3_1_1",
+    "patchEffectiveDate": "2026-12-02T16:00:00+08:00",
+    "applicableModes": [
+      "mode_multi_normal",
+      "mode_multi_hard",
+      "mode_multi_abyss"
+    ],
+    "status": "active",
+    "confidence": 0.94,
+    "freshnessWeight": 1.0
+  },
+  "banConstraints": {
+    "mustAliveBonds": [
+      "kjeragShip",
+      "preciShip",
+      "skillfulShip"
+    ],
+    "mustAliveUnits": [
+      "char_174_slbell",
+      "char_206_gnosis",
+      "char_1046_sbell2",
+      "char_1045_svash2",
+      "char_4211_snhunt"
+    ],
+    "favorableBans": [
+      "iberiaShip",
+      "egirShip",
+      "ursusShip"
+    ],
+    "pivotTargets": [
+      "kjerag_swift_snhunt_tocka",
+      "yan_kjerag_dual_cap",
+      "sub_speed_skillful_swift_preci"
+    ]
+  },
+  "startupAndEconomy": {
+    "recommendedStrategies": [
+      "band_limit",
+      "band_kjerag",
+      "band_kjerag2"
+    ],
+    "recommendedDiyUnits": [
+      "char_4211_snhunt",
+      "char_1046_sbell2"
+    ],
+    "earlyTransition": "谢拉格核心牌高度集中在1~3本：前三回合可停留低本猛抓角峰（每次触发升级至多+8谢）、雪猎（获得时谢+精准+4/8）、承曦格雷伊（发精准狙击镜/灵巧手套）与陨星/卡达快速开出2灵巧与2精准，3本抓初雪、极光、耶拉（白嫖谢拉格不融冰）与空弦即可稳定连胜。",
+    "levelingRhythm": "低本坚雷（正直教官）或雪域礼赠节奏下，可卡3本搜精锐雪猎/初雪与耶拉，第7~9回合升4本找灵知（获得时特刷谢拉格干员并补全图冻结脆弱）与白华法琳；第10~11回合升5本找凛御银灰与圣聆初雪，6本视血线补蕾缪安配不融冰转谢拉格打关底。"
+  },
+  "stackingEngine": {
+    "primaryBonds": [
+      "kjeragShip",
+      "preciShip"
+    ],
+    "secondaryBonds": [
+      "skillfulShip",
+      "swiftShip"
+    ],
+    "coreUnits": [
+      {
+        "charId": "char_1046_sbell2",
+        "preferRank": "elite",
+        "role": "stacker",
+        "note": "5阶核心冻结叠层引擎，攻击范围内每有一名敌人进入冻结使谢拉格+1/24（精锐+2/48），吃凛御银灰上限加成后单波暴涨"
+      },
+      {
+        "charId": "char_174_slbell",
+        "preferRank": "elite",
+        "role": "stacker",
+        "note": "3阶冻结叠层与迅捷枢纽（白+1/16，金+2/32），攻击范围叠加极光/耶拉/不融冰寒冷源源不断产出谢拉格层数"
+      },
+      {
+        "charId": "char_206_gnosis",
+        "preferRank": "elite",
+        "role": "grant_stacker",
+        "note": "4阶谢拉格定向检索与永控核心，获得时赠送谢拉格特殊刷新，战斗中提供高频群冻与冻结脆弱"
+      },
+      {
+        "charId": "char_1045_svash2",
+        "preferRank": "elite",
+        "role": "cap_mult",
+        "note": "5阶谢拉格+灵巧双户口上限乘区，V3_1_1加强为自身及身前一格谢拉格/灵巧叠层上限+75%/精锐+150%，站圣聆初雪或转灵巧核心身后"
+      },
+      {
+        "charId": "char_4211_snhunt",
+        "preferRank": "elite",
+        "role": "stacker",
+        "note": "2阶谢拉格+精准双叠核心兼低本打Boss主C，精锐获得时谢/精准+8，配合3精准无视30%双抗与谢拉格寒冷增伤输出爆表"
+      },
+      {
+        "charId": "char_332_archet",
+        "preferRank": "elite",
+        "role": "stacker",
+        "note": "3阶精准休整期叠层手，站初雪或雪猎身后在进入休整期时同步为双人已激活盟约+3/精锐+6"
+      }
+    ],
+    "positionTopology": [
+      {
+        "fromCharId": "char_1045_svash2",
+        "toCharId": "char_1046_sbell2",
+        "relation": "front_of"
+      },
+      {
+        "fromCharId": "char_332_archet",
+        "toCharId": "char_174_slbell",
+        "relation": "front_of"
+      },
+      {
+        "fromCharId": "char_171_bldsk",
+        "toCharId": "char_4211_snhunt",
+        "relation": "front_of"
+      }
+    ]
+  },
+  "transferAndRetrieval": {
+    "transfers": [
+      {
+        "carrierCharId": "char_4193_lemuen",
+        "equipId": "chess_item_4_10_e_a",
+        "targetBondId": "kjeragShip"
+      },
+      {
+        "carrierCharId": "char_1046_sbell2",
+        "equipId": "chess_item_2_10_e_a",
+        "targetBondId": "skillfulShip"
+      }
+    ],
+    "retrievalChains": [
+      {
+        "anchorCharId": "char_199_yak",
+        "tool": "pager_module",
+        "targetLevelL": 5,
+        "targetCharIds": [
+          "char_1046_sbell2",
+          "char_1045_svash2",
+          "char_206_gnosis"
+        ],
+        "note": "角峰第一盟约为谢拉格，5本寻呼模块定向捞圣聆初雪、凛御银灰与灵知"
+      },
+      {
+        "anchorCharId": "char_422_aurora",
+        "tool": "comm_device",
+        "targetLevelL": 4,
+        "targetCharIds": [
+          "char_206_gnosis",
+          "char_174_slbell",
+          "char_4013_kjera"
+        ],
+        "note": "极光第一盟约为谢拉格，4本通讯机快速补齐灵知、初雪与耶拉"
+      },
+      {
+        "anchorCharId": "char_193_frostl",
+        "tool": "comm_device",
+        "targetLevelL": 5,
+        "targetCharIds": [
+          "char_1045_svash2",
+          "char_171_bldsk"
+        ],
+        "note": "霜叶第一盟约为灵巧，5本通讯机同步检索凛御银灰与华法琳"
+      }
+    ],
+    "keyFusions": [
+      "chess_item_6_05_e_a",
+      "chess_item_6_03_e_a",
+      "chess_item_6_08_e_a"
+    ]
+  },
+  "terminalCarries": {
+    "mainCarries": [
+      "char_4211_snhunt",
+      "char_4193_lemuen"
+    ],
+    "subCarries": [
+      "char_1046_sbell2",
+      "char_206_gnosis"
+    ],
+    "substitutes": {
+      "char_4193_lemuen": [
+        "char_1046_sbell2",
+        "char_1045_svash2"
+      ]
+    },
+    "requires9PopDoc": false
+  },
+  "pitfallsAndCounters": {
+    "pitfalls": [
+      "圣聆初雪与初雪的叠层判定看的是“初始攻击范围内敌人进入冻结”，摆放时必须覆盖主怪行进路线与极光/灵知接敌点，避免放太靠后吃不到冻结计数。",
+      "与《迅捷雪猎冻河机关枪》不同，本流派无需局外冻河2技能、亦不依赖乌萨斯存活，是乌萨斯被Ban时谢拉格的最稳健保底骨架。",
+      "精准狙击镜获取率调低后，雪猎单靠装备打Boss伤害会下滑，需尽早凑齐3精准（全远程无视30%双抗）并利用角峰买卖与耶拉不融冰叠高谢拉格层数。",
+      "6谢拉格并非道中刚需，但发牌极差或缺少前排坦度时可直接开6谢利用每25秒寒风保底稳血。"
+    ],
+    "bossCounters": [
+      {
+        "tip": "给灵知或圣聆初雪装配驱逐者防暴装备（冻结时间+100%、对冻结目标增伤30%且技能期50%传染冻结），可实现道中精英与可冻结Boss全程罚站；面对免冻/隐匿Boss时依靠雪猎+蕾缪安3精准破甲与灵知脆弱强行灌死。"
+      }
+    ]
+  },
+  "sources": [
+    {
+      "platform": "bilibili",
+      "author": "lei_莫提",
+      "title": "【卫戍协议】不怕ban位，无需四合院，精灵迅谢拉格低本流坚雷思路讲解，背负坚雷大人的力量，我不能输",
+      "url": "https://www.bilibili.com/video/BV1GykYz6EfF",
+      "publishedAt": "2026-12-05T18:46:42+08:00",
+      "timestamps": [
+        "01:05",
+        "02:30",
+        "03:51",
+        "13:09",
+        "18:39",
+        "20:50"
+      ]
+    },
+    {
+      "platform": "bilibili",
+      "author": "KKKui07",
+      "title": "❄️谢拉格大炎☀️ 由此而生的双生武魂，唯一没有疲软期的t0玩法，教会你坐轮椅的是.....",
+      "url": "https://www.bilibili.com/video/BV1152czyEqH",
+      "publishedAt": "2026-12-29T03:26:43+08:00",
+      "timestamps": [
+        "06:28"
+      ]
+    }
+  ]
+}

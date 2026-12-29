@@ -1,0 +1,280 @@
+{
+  "archetypeId": "victoria_equip_stead",
+  "title": "维多利亚装备重锤驱动流",
+  "origin": "community_extracted",
+  "verificationStatus": "verified",
+  "relatedArchetypeIds": [
+    "yan_victoria_dual_equip",
+    "iberia_preci_deput",
+    "sub_speed_skillful_swift_preci",
+    "sub_immune_mira_doc_indom"
+  ],
+  "banBranches": [
+    {
+      "branchName": "分支A：维多利亚+坚守+精准完全体（标准/高难通用）",
+      "extraBans": [],
+      "earlyMidPlan": "前期抓慕斯、凯瑟琳与空弦顺开远见和精准，给全员佩戴廉价装备后在4本找涤火杰西卡+白铁，5本塞雷娅对位涤火杰西卡双倍休整期叠维多利亚+坚守，6本酒神补装备与蕾缪安转维多利亚享受增伤×加攻不稀释乘区。",
+      "stackers": [
+        "char_1034_jesca2",
+        "char_202_demkni",
+        "char_332_archet",
+        "char_1019_siege2",
+        "char_391_rosmon"
+      ],
+      "searchAnchors": [
+        "char_185_frncat",
+        "char_367_swllow"
+      ],
+      "pivotTargets": [
+        "yan_victoria_dual_equip",
+        "iberia_preci_deput"
+      ]
+    },
+    {
+      "branchName": "分支B：精准被Ban·维坚纯装重锤流",
+      "extraBans": [
+        "preciShip"
+      ],
+      "earlyMidPlan": "放弃精准分支，改用蛇屠箱/罗比菈塔强化3坚守承伤反伤与40%脆弱，集中资源喂养白铁打造精锐终极维式重锤/电流重锤，以维娜·维多利亚与水灯心（弱点伤害）配6维多利亚+80%进阶装备加攻打终局。",
+      "stackers": [
+        "char_1034_jesca2",
+        "char_202_demkni",
+        "char_1019_siege2",
+        "char_150_snakek"
+      ],
+      "searchAnchors": [
+        "char_185_frncat",
+        "char_4166_varkis"
+      ],
+      "pivotTargets": [
+        "yan_victoria_dual_equip",
+        "sub_immune_mira_doc_indom"
+      ]
+    }
+  ],
+  "meta": {
+    "seasonId": "act3autochess",
+    "patchVersion": "V3_1_1",
+    "patchEffectiveDate": "2026-12-02T16:00:00+08:00",
+    "applicableModes": [
+      "mode_multi_funny",
+      "mode_multi_normal",
+      "mode_multi_hard",
+      "mode_multi_abyss"
+    ],
+    "status": "active",
+    "confidence": 0.94,
+    "freshnessWeight": 1.0
+  },
+  "banConstraints": {
+    "mustAliveBonds": [
+      "victoriaShip",
+      "steadShip",
+      "preciShip"
+    ],
+    "mustAliveUnits": [
+      "char_1034_jesca2",
+      "char_4072_ironmn",
+      "char_4162_cathy",
+      "char_202_demkni",
+      "char_332_archet"
+    ],
+    "favorableBans": [
+      "egirShip",
+      "ursusShip",
+      "kazimierzShip"
+    ],
+    "pivotTargets": [
+      "yan_victoria_dual_equip",
+      "iberia_preci_deput",
+      "sub_speed_skillful_swift_preci"
+    ]
+  },
+  "startupAndEconomy": {
+    "recommendedStrategies": [
+      "band_victoria",
+      "band_harold",
+      "band_equipment"
+    ],
+    "recommendedDiyUnits": [
+      "char_1034_jesca2",
+      "char_4072_ironmn"
+    ],
+    "earlyTransition": "1~2回合抓慕斯、摆渡人、灰喉、蛇屠箱稳血并留意1费便宜装备；3本优先抓凯瑟琳（获得时发维式重锤）与空弦（精准+远见双开润滑经济），水灯心弱点伤害保中期不漏怪；每凑齐维多利亚25层自动白嫖特殊维式重锤，优先给场上每位干员至少穿1件装备为4本涤火杰西卡铺路。",
+    "levelingRhythm": "第3回合升2本、第4回合升3本稳血找凯瑟琳与空弦，最晚第5~6回合上4本全力搜涤火杰西卡（本家核心叠层引擎）与白铁（装备变精锐）；找到精锐涤火杰西卡且场上全员挂满装备后升5本补塞雷娅、维娜与迷迭香，11回合后上6本找酒神与蕾缪安开6维收割关底。"
+  },
+  "stackingEngine": {
+    "primaryBonds": [
+      "victoriaShip",
+      "steadShip"
+    ],
+    "secondaryBonds": [
+      "preciShip",
+      "visiShip",
+      "deputShip"
+    ],
+    "coreUnits": [
+      {
+        "charId": "char_1034_jesca2",
+        "preferRank": "elite",
+        "role": "stacker",
+        "note": "4阶维多利亚+坚守唯一核心叠层引擎，休整期结束时场上每有一名携带装备的干员（不限维多利亚本家），维多利亚与坚守各+2/精锐+4"
+      },
+      {
+        "charId": "char_202_demkni",
+        "preferRank": "either",
+        "role": "grant_stacker",
+        "note": "5阶坚守核心外援，站涤火杰西卡身后直接复制其休整期全员持装叠层特质，单回合轻松产出32~64层维多利亚+坚守"
+      },
+      {
+        "charId": "char_4072_ironmn",
+        "preferRank": "either",
+        "role": "cap_add",
+        "note": "4阶装备升金引擎，进入休整期自动将自身携带装备变为精锐版本（点金电流/灼燃/终极重锤与精准狙击镜），吃满6维进阶装备+80%攻"
+      },
+      {
+        "charId": "char_4162_cathy",
+        "preferRank": "elite",
+        "role": "grant_stacker",
+        "note": "3阶重锤制造机，获得时发放维式重锤/特殊重锤（精锐小概率直出终极维式重锤），且与空弦双开远见"
+      },
+      {
+        "charId": "char_332_archet",
+        "preferRank": "elite",
+        "role": "stacker",
+        "note": "3阶精准+远见桥梁，进入休整期使自身及身前一格干员已激活盟约+3/精锐+6，站涤火杰西卡或凯瑟琳身后同步补维多利亚与精准"
+      },
+      {
+        "charId": "char_1019_siege2",
+        "preferRank": "elite",
+        "role": "stacker",
+        "note": "5阶维多利亚补充叠层手，休整期按场上不同阶维多利亚干员数叠维多利亚+2/4，也是关底6维爆发输出点"
+      }
+    ],
+    "positionTopology": [
+      {
+        "fromCharId": "char_202_demkni",
+        "toCharId": "char_1034_jesca2",
+        "relation": "front_of"
+      },
+      {
+        "fromCharId": "char_332_archet",
+        "toCharId": "char_1034_jesca2",
+        "relation": "front_of"
+      }
+    ]
+  },
+  "transferAndRetrieval": {
+    "transfers": [
+      {
+        "carrierCharId": "char_4193_lemuen",
+        "equipId": "chess_item_1_01_e_a",
+        "targetBondId": "victoriaShip"
+      },
+      {
+        "carrierCharId": "char_1034_jesca2",
+        "equipId": "chess_item_3_02_e_a",
+        "targetBondId": "preciShip"
+      }
+    ],
+    "retrievalChains": [
+      {
+        "anchorCharId": "char_185_frncat",
+        "tool": "pager_module",
+        "targetLevelL": 4,
+        "targetCharIds": [
+          "char_1034_jesca2",
+          "char_4072_ironmn",
+          "char_4162_cathy"
+        ],
+        "note": "慕斯第一盟约为维多利亚，4本寻呼模块高效定向捞涤火杰西卡、白铁与凯瑟琳"
+      },
+      {
+        "anchorCharId": "char_185_frncat",
+        "tool": "comm_device",
+        "targetLevelL": 6,
+        "targetCharIds": [
+          "char_1042_phatm2",
+          "char_1019_siege2"
+        ],
+        "note": "慕斯6本通讯机补齐酒神（每回合白嫖装备喂满杰西卡）与维娜·维多利亚"
+      },
+      {
+        "anchorCharId": "char_367_swllow",
+        "tool": "pager_module",
+        "targetLevelL": 6,
+        "targetCharIds": [
+          "char_4193_lemuen",
+          "char_391_rosmon",
+          "char_332_archet"
+        ],
+        "note": "灰喉第一盟约为精准，6本寻呼模块定向捞蕾缪安与迷迭香"
+      }
+    ],
+    "keyFusions": [
+      "chess_item_6_11_e_a",
+      "chess_item_6_03_e_a",
+      "chess_item_6_08_e_a"
+    ]
+  },
+  "terminalCarries": {
+    "mainCarries": [
+      "char_4193_lemuen",
+      "char_1019_siege2"
+    ],
+    "subCarries": [
+      "char_1034_jesca2",
+      "char_4177_brigid"
+    ],
+    "substitutes": {
+      "char_4193_lemuen": [
+        "char_1042_phatm2",
+        "char_4177_brigid"
+      ]
+    },
+    "requires9PopDoc": false
+  },
+  "pitfallsAndCounters": {
+    "pitfalls": [
+      "道中切忌过早硬凑6维多利亚导致战力虚胖：未到关底Boss前3维多利亚增伤已足够，前期优先保涤火杰西卡+塞雷娅+全员穿装把层数滚高，关底再补满6维爆发。",
+      "涤火杰西卡的叠层计数只看“场上携带装备的干员人数”，哪怕是非维多利亚外援穿1费便宜装备也能触发，千万别把空余装备烂在装备栏里。",
+      "白铁的装填装置（炮台）攻击时会持续掉血，面对高伤害Boss时切忌正脸顶前，应反摆离Boss一格以外避免秒碎，并每回合把需要升金的终极/电流/灼燃重锤或狙击镜轮换塞给白铁点金。",
+      "维多利亚本家干员均不自带【精准】，需要依靠空弦/迷迭香/蕾缪安或精准狙击镜转职来激活3精准，实现“维多利亚独立增伤 × 精准加攻破甲”零稀释乘算。"
+    ],
+    "bossCounters": [
+      {
+        "tip": "关底Boss战切出6维多利亚（配合洛洛自发制造策略在开技能时使周围八格共享终极维式重锤、电流重锤与精准狙击镜效果），并依托3坚守分摊40%伤害+40%脆弱与电流重锤30%无视双抗瞬间融化高血量Boss。"
+      }
+    ]
+  },
+  "sources": [
+    {
+      "platform": "bilibili",
+      "author": "取之_有道",
+      "title": "【卫戍协议∶规程】维多利亚从基础到进阶！一期视频教您从零精通维多利亚！",
+      "url": "https://www.bilibili.com/video/BV143k9zXEzU",
+      "publishedAt": "2026-12-08T00:43:06+08:00",
+      "timestamps": [
+        "01:25",
+        "01:43",
+        "04:46",
+        "08:55"
+      ]
+    },
+    {
+      "platform": "bilibili",
+      "author": "冷殿-feat_ika",
+      "title": "【卫戍协议】维多利亚运营思路与关底暴力美学分享",
+      "url": "https://www.bilibili.com/video/BV1TkmZz2EPi",
+      "publishedAt": "2026-12-17T22:08:24+08:00",
+      "timestamps": [
+        "01:08",
+        "05:37",
+        "06:28",
+        "07:32",
+        "08:12",
+        "10:46"
+      ]
+    }
+  ]
+}

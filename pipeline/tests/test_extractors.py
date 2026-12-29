@@ -25,6 +25,7 @@ from weishu_pipeline.extractors.llm_deepseek import (
     extract_json_from_text,
     extract_l2_archetype,
     screen_l1_item,
+    truncate_transcript,
 )
 from weishu_pipeline.extractors.vlm_image import (
     extract_infographic_vlm,
@@ -326,7 +327,7 @@ def test_l1_prompt_excludes_full_transcript_and_screens_via_mock() -> None:
 
     assert isinstance(res, L1ScreenResult)
     assert captured["response_format"] == {"type": "json_object"}
-    assert captured["model"] == "deepseek-chat"
+    assert captured["model"] == "deepseek-flash"
     assert res.is_relevant is True
     assert res.is_outdated_repost is False
     assert res.novelty_score == pytest.approx(0.92)
@@ -604,3 +605,211 @@ def test_estimate_cost_cny_and_season_budget() -> None:
 
     with pytest.raises(ValueError):
         estimate_cost_cny(-1, 100)
+
+
+# ---------------------------------------------------------------------------
+# 4. Transcript Truncation, Thinking-Control Payload & Concurrent CLI Tests
+# ---------------------------------------------------------------------------
+
+
+def test_truncate_transcript_short_unchanged() -> None:
+    short_text = "[00:00] 炎谢开局讲解\n[00:15] 叠层与站位要点"
+    assert truncate_transcript(short_text, max_chars=9000) == short_text
+    assert truncate_transcript("", max_chars=9000) == ""
+
+
+def test_truncate_transcript_keeps_head_tactical_middle_tail_and_marker() -> None:
+    head_lines = [f"[00:{i:02d}] 开局核心思路引入第{i}句，这把打炎谢高上限运营。" for i in range(120)]
+    filler_lines = [f"[05:{i:02d}] 嗯这里刷一下商店看看发牌员给什么普通随从牌哈哈。" for i in range(260)]
+    tactical_lines = [
+        "[12:01] 关键避坑：主C佩佩必须站凛御银灰身前，转职装备变形同构体给华法琳。",
+        "[14:22] 盟约与叠层策略：先凑萨尔贡与灵巧，四本升本后用检索工具找阿米娅。",
+        "[16:45] 站位避坑提示：千万不要合金华法琳，装备留给主C。",
+    ]
+    tail_lines = [f"[35:{i:02d}] 终局Boss收尾总结第{i}句，打Boss注意站位防漏怪。" for i in range(90)]
+
+    full_lines = head_lines + filler_lines[:130] + tactical_lines + filler_lines[130:] + tail_lines
+    full_text = "\n".join(full_lines)
+    assert len(full_text) > 12000
+
+    truncated = truncate_transcript(full_text, max_chars=9000)
+    assert len(truncated) <= 9000
+    assert f"...（已按战术关键词截取，原文共 {len(full_text)} 字）..." in truncated
+
+    # Head thesis preserved
+    assert head_lines[0] in truncated
+    # High-density tactical middle lines preserved in chronological order
+    for tac in tactical_lines:
+        assert tac in truncated
+    assert truncated.index(tactical_lines[0]) < truncated.index(tactical_lines[1]) < truncated.index(tactical_lines[2])
+    # Endgame tail preserved
+    assert tail_lines[-1] in truncated
+
+
+def test_truncate_transcript_single_line_and_build_l2_integration() -> None:
+    watermark = load_watermark_config()
+    filler = "平时刷牌随便看看。" * 600
+    tactical = "核心盟约叠层站位转职装备检索主C升本策略避坑一定要记住！"
+    single_line = "开局导语讲解。" + filler + tactical + filler + "终局Boss总结收尾。"
+    assert len(single_line) > 9000
+
+    capped = truncate_transcript(single_line, max_chars=3000)
+    assert len(capped) <= 3000
+    assert tactical in capped
+    assert "开局导语讲解。" in capped
+    assert "终局Boss总结收尾。" in capped
+    assert f"原文共 {len(single_line)} 字" in capped
+
+    item = _sample_guide_item(transcript=single_line)
+    messages = build_l2_messages(item, watermark, "【盟约】炎、谢拉格")
+    user_content = messages[1]["content"]
+    assert f"...（已按战术关键词截取，原文共 {len(single_line)} 字）..." in user_content
+    assert len(user_content) < len(single_line)
+
+
+def test_thinking_control_payload_in_l1_l2_and_vlm(monkeypatch: pytest.MonkeyPatch) -> None:
+    watermark = load_watermark_config()
+    item = _sample_guide_item()
+    monkeypatch.setenv("VLM_API_KEY", "test-vlm-key")
+
+    l1_payload: dict[str, Any] = {}
+    l2_payload: dict[str, Any] = {}
+    vlm_payload: dict[str, Any] = {}
+    non_ds_payload: dict[str, Any] = {}
+
+    def l1_handler(request: httpx.Request) -> httpx.Response:
+        l1_payload.update(json.loads(request.content.decode("utf-8")))
+        return httpx.Response(
+            200,
+            json={
+                "choices": [{"message": {"content": '{"is_relevant":true,"is_outdated_repost":false,"novelty_score":0.8,"archetype_hint":"炎谢","reason":"ok"}'}}],
+                "usage": {"prompt_tokens": 100, "completion_tokens": 40, "total_tokens": 140},
+            },
+        )
+
+    def l2_handler(request: httpx.Request) -> httpx.Response:
+        l2_payload.update(json.loads(request.content.decode("utf-8")))
+        return httpx.Response(
+            200,
+            json={
+                "choices": [{"message": {"content": '{"outdated_content_detected":false,"outdated_reason":null,"evidence_quotes":[],"archetype_draft":{"archetypeId":"test_id","title":"测试"}}'}}],
+                "usage": {"prompt_tokens": 500, "completion_tokens": 100, "total_tokens": 600},
+            },
+        )
+
+    def vlm_handler(request: httpx.Request) -> httpx.Response:
+        vlm_payload.update(json.loads(request.content.decode("utf-8")))
+        return httpx.Response(
+            200,
+            json={
+                "choices": [{"message": {"content": '{"detected_operators":["佩佩"],"detected_bonds":[],"positioning_hints":[],"detected_equips":[],"outdated_signals":[],"summary":"ok"}'}}],
+                "usage": {"prompt_tokens": 300, "completion_tokens": 50, "total_tokens": 350},
+            },
+        )
+
+    def non_ds_handler(request: httpx.Request) -> httpx.Response:
+        non_ds_payload.update(json.loads(request.content.decode("utf-8")))
+        return httpx.Response(
+            200,
+            json={
+                "choices": [{"message": {"content": '{"is_relevant":true,"is_outdated_repost":false,"novelty_score":0.5,"archetype_hint":"","reason":"ok"}'}}],
+                "usage": {"prompt_tokens": 100, "completion_tokens": 20, "total_tokens": 120},
+            },
+        )
+
+    with _make_mock_client(l1_handler) as c1:
+        screen_l1_item(item, watermark, api_key="k", model="deepseek-flash", client=c1)
+    with _make_mock_client(l2_handler) as c2:
+        extract_l2_archetype(item, watermark, "【盟约】炎", api_key="k", model="deepseek-flash", client=c2)
+    with _make_mock_client(vlm_handler) as c3:
+        extract_infographic_vlm(["https://example.com/a.jpg"], watermark, model="deepseek-flash", client=c3)
+    with _make_mock_client(non_ds_handler) as c4:
+        screen_l1_item(item, watermark, api_key="k", model="gpt-4o-mini", client=c4)
+
+    assert l1_payload.get("thinking") == {"type": "disabled"}
+    assert "reasoning_effort" not in l1_payload
+    assert l2_payload.get("thinking") == {"type": "disabled"}
+    assert "reasoning_effort" not in l2_payload
+    assert vlm_payload.get("thinking") == {"type": "disabled"}
+    assert "reasoning_effort" not in vlm_payload
+    assert "thinking" not in non_ds_payload
+
+
+def test_cli_extract_concurrent_workers_preserves_order_and_isolates_errors(
+    tmp_path: Path,
+    monkeypatch: pytest.MonkeyPatch,
+    capsys: pytest.CaptureFixture[str],
+) -> None:
+    import time
+    from weishu_pipeline import cli as cli_mod
+
+    raw_items = [
+        _sample_guide_item(source_id="BV_ORDER_0", title="第0个视频").to_dict(),
+        _sample_guide_item(source_id="BV_SKIP_1", title="第1个无关水视频").to_dict(),
+        _sample_guide_item(source_id="BV_ERR_2", title="第2个瞬态报错视频").to_dict(),
+        _sample_guide_item(source_id="BV_ORDER_3", title="第3个视频").to_dict(),
+    ]
+    in_path = tmp_path / "raw_items.json"
+    out_path = tmp_path / "drafts.json"
+    in_path.write_text(json.dumps(raw_items, ensure_ascii=False), encoding="utf-8")
+
+    def fake_screen_l1(item: RawGuideItem, *_args: Any, **_kwargs: Any) -> L1ScreenResult:
+        if item.source_id == "BV_SKIP_1":
+            return L1ScreenResult(
+                is_relevant=False,
+                is_outdated_repost=False,
+                novelty_score=0.1,
+                archetype_hint="",
+                reason="irrelevant",
+                tokens_used=100,
+            )
+        return L1ScreenResult(
+            is_relevant=True,
+            is_outdated_repost=False,
+            novelty_score=0.9,
+            archetype_hint="炎谢",
+            reason="ok",
+            tokens_used=110,
+        )
+
+    def fake_extract_l2(item: RawGuideItem, *_args: Any, **_kwargs: Any) -> L2ExtractionResult:
+        # Deliberately finish item 0 slower than item 3 to verify order preservation!
+        if item.source_id == "BV_ORDER_0":
+            time.sleep(0.05)
+        if item.source_id == "BV_ERR_2":
+            raise httpx.ReadTimeout("simulated transient timeout")
+        return L2ExtractionResult(
+            outdated_content_detected=False,
+            outdated_reason=None,
+            archetype_draft={"archetypeId": f"id_{item.source_id}", "title": item.title},
+            evidence_quotes=[],
+            tokens_used=500,
+        )
+
+    monkeypatch.setattr(cli_mod, "screen_l1_item", fake_screen_l1)
+    monkeypatch.setattr(cli_mod, "extract_l2_archetype", fake_extract_l2)
+
+    rc = cli_mod.main(
+        [
+            "extract",
+            "--input",
+            str(in_path),
+            "--out",
+            str(out_path),
+            "--workers",
+            "4",
+        ]
+    )
+    assert rc == 0
+    drafts = json.loads(out_path.read_text(encoding="utf-8"))
+    assert [d["archetype_draft"]["archetypeId"] for d in drafts] == [
+        "id_BV_ORDER_0",
+        "id_BV_ORDER_3",
+    ]
+    captured = capsys.readouterr()
+    assert "skipped_l1=1" in captured.out
+    assert "failed=1" in captured.out
+    assert "workers=4" in captured.out
+    # Tokens: 110+500 (item0) + 100 (skip1) + 110 (err2 before L2 failed) + 110+500 (item3) = 1430
+    assert "tokens=1430" in captured.out
+    assert "BV_ERR_2" in captured.err

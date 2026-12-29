@@ -1,0 +1,296 @@
+{
+  "archetypeId": "kazimierz_lethania_dual_arcane",
+  "title": "卡莱薇薇安娜锏多核防Ban流",
+  "origin": "community_extracted",
+  "verificationStatus": "verified",
+  "pregameRequirements": [
+    "薇薇安娜（char_4098_vvana）与锏（char_4116_blkkgt）推荐局外预设为 1 技能以高频触发华法琳叠层特质，薇薇安娜建议装备高练模组",
+    "华法琳（char_171_bldsk）预设为 1 技能且严禁默认直接合金（仅一金一白可共存叠加）"
+  ],
+  "relatedArchetypeIds": [
+    "lethania_arcane_mira",
+    "kazimierz_raid_skillful",
+    "siracusa_lethania_dual"
+  ],
+  "banBranches": [
+    {
+      "branchName": "分支A：卡莱双活完全体",
+      "extraBans": [],
+      "earlyMidPlan": "前期走复奏/车尔尼+卡西米尔低阶稳血，5 本薇薇安娜+华法琳+阿米娅起四合院，6 本补锏+魔王轻松齐开 6 莱塔尼亚+3 卡西米尔+3 奥术，艾雅法拉与玛恩纳/锏混伤轰炸。",
+      "stackers": [
+        "char_4098_vvana",
+        "char_4116_blkkgt",
+        "char_171_bldsk",
+        "char_002_amiya",
+        "char_4134_cetsyr"
+      ],
+      "searchAnchors": [
+        "char_4116_blkkgt",
+        "char_4098_vvana",
+        "char_4134_cetsyr"
+      ],
+      "pivotTargets": [
+        "lethania_arcane_mira",
+        "kazimierz_raid_skillful"
+      ]
+    },
+    {
+      "branchName": "分支B：卡西米尔被Ban多核防Ban变阵",
+      "extraBans": [
+        "kazimierzShip"
+      ],
+      "earlyMidPlan": "因薇薇安娜（莱/卡/奥）与锏（卡/谢/莱）均持有莱塔尼亚核心户口，Ban 卡局二者双双存活！对锏（第一盟约=卡西米尔）使用简易通讯机可 100% 唯一必出薇薇安娜，配合焰尾策略与谢拉格不融冰转职无缝转 6 莱+奥术+谢拉格吃鸡。",
+      "stackers": [
+        "char_4098_vvana",
+        "char_4116_blkkgt",
+        "char_171_bldsk",
+        "char_1016_agoat2"
+      ],
+      "searchAnchors": [
+        "char_4116_blkkgt",
+        "char_183_skgoat"
+      ],
+      "pivotTargets": [
+        "lethania_arcane_mira"
+      ]
+    },
+    {
+      "branchName": "分支C：莱塔尼亚被Ban防Ban变阵",
+      "extraBans": [
+        "lethaniaShip"
+      ],
+      "earlyMidPlan": "薇薇安娜与锏依托卡西米尔户口双双存活，顺势切入 6 卡西米尔真伤主轴，利用薇薇安娜全图同盟约+14 上限放大玛恩纳与瑕光/耀骑士临光叠层收益。",
+      "stackers": [
+        "char_4098_vvana",
+        "char_4116_blkkgt",
+        "char_4064_mlynar",
+        "char_420_flamtl"
+      ],
+      "searchAnchors": [
+        "char_496_wildmn",
+        "char_423_blemsh"
+      ],
+      "pivotTargets": [
+        "kazimierz_raid_skillful"
+      ]
+    }
+  ],
+  "meta": {
+    "seasonId": "act3autochess",
+    "patchVersion": "V3_1_1",
+    "patchEffectiveDate": "2026-12-02T16:00:00+08:00",
+    "applicableModes": [
+      "mode_multi_normal",
+      "mode_multi_hard",
+      "mode_multi_abyss"
+    ],
+    "status": "active",
+    "confidence": 0.94,
+    "freshnessWeight": 1.0
+  },
+  "banConstraints": {
+    "mustAliveBonds": [
+      "kazimierzShip",
+      "lethaniaShip"
+    ],
+    "mustAliveUnits": [
+      "char_4098_vvana",
+      "char_4116_blkkgt",
+      "char_180_amgoat",
+      "char_4064_mlynar"
+    ],
+    "favorableBans": [
+      "egirShip",
+      "iberiaShip",
+      "ursusShip"
+    ],
+    "pivotTargets": [
+      "lethania_arcane_mira",
+      "kazimierz_raid_skillful",
+      "siracusa_lethania_dual"
+    ]
+  },
+  "startupAndEconomy": {
+    "recommendedStrategies": [
+      "band_kazimier",
+      "band_limit",
+      "band_lethania",
+      "band_damaztic"
+    ],
+    "recommendedDiyUnits": [
+      "char_4116_blkkgt",
+      "char_4098_vvana"
+    ],
+    "earlyTransition": "前三回合全买人凑卡/莱低阶与灵巧过渡（复奏首刷叠莱塔尼亚、车尔尼送小鼓、地灵不卡独行可抓），第四回合连升两本，5~6 回合上 4 本优先找华法琳（面朝霍尔海雅或陨星）与艾雅法拉（术士羊）/玛恩纳稳血。",
+    "levelingRhythm": "找到华法琳即准备升 5 本（最迟 11 回合），5 本最高优先级抓薇薇安娜（全局同盟约上限+7/14），其次阿米娅、Mon3tr、纯烬艾雅法拉与焰尾；6 本搜锏（获得即全所属盟约+8/16、部署再叠+16/48）与魔王（调和+1 激活人数），配合买谢拉格不融冰转职薇薇安娜即可多核齐开 6 莱+3 卡+3 奥+3 谢。"
+  },
+  "stackingEngine": {
+    "primaryBonds": [
+      "kazimierzShip",
+      "lethaniaShip"
+    ],
+    "secondaryBonds": [
+      "arcaneShip",
+      "skillfulShip"
+    ],
+    "coreUnits": [
+      {
+        "charId": "char_4098_vvana",
+        "preferRank": "elite",
+        "role": "cap_add",
+        "note": "5 阶莱/卡/奥三栖核心（第一盟约莱塔尼亚），全图同盟约干员战斗叠层上限+7/精锐+14，吃华法琳特质 1 技能高频自叠多盟约"
+      },
+      {
+        "charId": "char_4116_blkkgt",
+        "preferRank": "elite",
+        "role": "stacker",
+        "note": "6 阶卡/谢/莱三核防Ban战神（第一盟约卡西米尔），获得即全所属盟约+8/精锐+16，部署再叠+8/24（精锐+16/48），双核桥接与物理爆发兼具"
+      },
+      {
+        "charId": "char_180_amgoat",
+        "preferRank": "elite",
+        "role": "stacker",
+        "note": "4 阶莱塔尼亚+奥术终局真核（术士羊），每叠 2/精锐 1 层双盟约即加攻与技力回复，吃 6 莱乐部攻速与灵巧后火山瞬间清屏"
+      },
+      {
+        "charId": "char_171_bldsk",
+        "preferRank": "normal",
+        "role": "grant_stacker",
+        "note": "4 阶四合院发动器，严禁默认合金！面朝 1 技能薇薇安娜赋予开技叠层特质，仅一金一白可共存叠加"
+      },
+      {
+        "charId": "char_002_amiya",
+        "preferRank": "elite",
+        "role": "extra_pierce",
+        "note": "5 阶身前一格每次叠层额外+1/精锐+2 且无视上限，面朝薇薇安娜与华法琳组成核爆叠层拓扑"
+      },
+      {
+        "charId": "char_4134_cetsyr",
+        "preferRank": "elite",
+        "role": "stacker",
+        "note": "6 阶调和核心，休整期所有已激活核心盟约+10/精锐+20，且激活核心人数+1 轻松同时凑齐 6 莱+3 卡"
+      }
+    ],
+    "positionTopology": [
+      {
+        "fromCharId": "char_171_bldsk",
+        "toCharId": "char_4098_vvana",
+        "relation": "front_of"
+      },
+      {
+        "fromCharId": "char_002_amiya",
+        "toCharId": "char_4098_vvana",
+        "relation": "front_of"
+      },
+      {
+        "fromCharId": "char_4179_monstr",
+        "toCharId": "char_4098_vvana",
+        "relation": "around_8"
+      }
+    ]
+  },
+  "transferAndRetrieval": {
+    "transfers": [
+      {
+        "carrierCharId": "char_4098_vvana",
+        "equipId": "chess_item_4_10_e_a",
+        "targetBondId": "kjeragShip"
+      },
+      {
+        "carrierCharId": "char_4116_blkkgt",
+        "equipId": "chess_item_3_07_e_a",
+        "targetBondId": "arcaneShip"
+      }
+    ],
+    "retrievalChains": [
+      {
+        "anchorCharId": "char_4116_blkkgt",
+        "tool": "comm_device",
+        "targetLevelL": 5,
+        "targetCharIds": [
+          "char_4098_vvana"
+        ],
+        "note": "锏第一盟约为卡西米尔且通讯机优先不出自己，5 本以上给锏可高概率（Ban 卡局 100% 唯一）精准拉出薇薇安娜"
+      },
+      {
+        "anchorCharId": "char_4098_vvana",
+        "tool": "pager_module",
+        "targetLevelL": 6,
+        "targetCharIds": [
+          "char_4116_blkkgt",
+          "char_180_amgoat"
+        ],
+        "note": "薇薇安娜第一盟约为莱塔尼亚，6 本寻呼模块定向反捞锏与艾雅法拉"
+      },
+      {
+        "anchorCharId": "char_4134_cetsyr",
+        "tool": "comm_device",
+        "targetLevelL": 6,
+        "targetCharIds": [
+          "char_4134_cetsyr"
+        ],
+        "note": "魔王第一盟约调和候选池唯一，简易通讯机空集 100% 必出自身速合精锐"
+      }
+    ],
+    "keyFusions": [
+      "chess_item_6_03_e_a",
+      "chess_item_6_08_e_a",
+      "chess_item_6_12_e_a"
+    ]
+  },
+  "terminalCarries": {
+    "mainCarries": [
+      "char_180_amgoat",
+      "char_4116_blkkgt"
+    ],
+    "subCarries": [
+      "char_4098_vvana",
+      "char_4064_mlynar"
+    ],
+    "substitutes": {
+      "char_180_amgoat": [
+        "char_4133_logos",
+        "char_4046_ebnhlz"
+      ]
+    },
+    "requires9PopDoc": false
+  },
+  "pitfallsAndCounters": {
+    "pitfalls": [
+      "精准区分第一盟约：薇薇安娜第一盟约是【莱塔尼亚】，锏第一盟约是【卡西米尔】！简易通讯机给锏不会出锏自己而会稳定拉出薇薇安娜，追精锐锏需用寻呼/人事部记录配合莱塔尼亚或卡西米尔其他锚点。",
+      "严禁默认将华法琳直接合金：仅一金一白可叠加，且搭配双精锐阿米娅+薇薇安娜时白华法琳（105 层）高于金华法琳（84 层）。",
+      "道中非隐匿怪阶段切勿过早强开 3 奥术，避免小怪死太快导致四合院叠层未满就结束回合。",
+      "区分术士羊（char_180_amgoat 艾雅法拉，莱/奥法爆主C）与奶羊（char_1016_agoat2 纯烬艾雅法拉，第一盟约聚合，负责续航与击倒叠莱塔尼亚/聚合），勿错用奶羊作莱塔尼亚检索锚点。"
+    ],
+    "bossCounters": [
+      {
+        "tip": "成型 6 莱塔尼亚（20 召唤物+乐部加攻速）+3 奥术（减法抗破隐匿）+3 卡西米尔，艾雅法拉火山与锏/玛恩纳物法真三混伤轻松在终极局打穿帝国余晖与隐藏 Boss；打小体型隐藏 Boss 建议前置堵门防召唤物卡位。"
+      }
+    ]
+  },
+  "sources": [
+    {
+      "platform": "bilibili",
+      "author": "柠檬味の小小猪",
+      "title": "超高下限！灵巧奥术莱塔尼亚运营思路保姆级解说一图流【卫戍协议：规程】",
+      "url": "https://www.bilibili.com/video/BV14DUmzWEZi",
+      "publishedAt": "2026-12-23T07:02:32+08:00",
+      "timestamps": [
+        "01:38",
+        "02:49",
+        "03:03",
+        "03:24",
+        "04:00",
+        "04:03",
+        "04:44"
+      ]
+    },
+    {
+      "platform": "bilibili",
+      "author": "柠檬味の小小猪",
+      "title": "【卫戍协议：规程】焰尾队608莱塔尼亚302奥术201谢拉格201卡西米尔200聚合72灵巧 4人终极帝国余晖+假想敌：茧（普通50%隐藏80%播报）",
+      "url": "https://www.bilibili.com/video/BV1KWSxz4E33",
+      "publishedAt": "2026-12-24T19:30:25+08:00"
+    }
+  ]
+}

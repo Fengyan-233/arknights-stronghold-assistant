@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import os
 from dataclasses import asdict, dataclass, field
 from datetime import datetime, timedelta, timezone, tzinfo
 from pathlib import Path
@@ -9,11 +10,64 @@ from typing import Any, Literal
 
 import yaml
 
-from .paths import CONFIG_DIR
+from .paths import CONFIG_DIR, REPO_ROOT
 
 CN_TIMEZONE = timezone(timedelta(hours=8))
 DEFAULT_WATERMARK_PATH = CONFIG_DIR / "patch_watermark.yaml"
 DEFAULT_SOURCES_PATH = CONFIG_DIR / "sources.yaml"
+
+
+def normalize_cookie_text(raw: str) -> str:
+    """Normalize raw single- or multi-line cookie text into a clean HTTP Cookie header."""
+    parts: list[str] = []
+    for line in raw.replace("\r", "").splitlines():
+        stripped = line.strip()
+        if not stripped or stripped.startswith("#"):
+            continue
+        for token in stripped.split(";"):
+            t = token.strip()
+            if t and "=" in t:
+                parts.append(t)
+    return "; ".join(parts)
+
+
+def load_local_env(repo_root: Path = REPO_ROOT) -> list[str]:
+    """Load local gitignored secrets from `.env.local` / `.env` and `cookies/*.cookie`.
+
+    Existing non-empty process environment variables always take precedence.
+    Returns the list of environment variable names populated (never values).
+    """
+    loaded: list[str] = []
+    for env_name in (".env.local", ".env"):
+        env_file = repo_root / env_name
+        if not env_file.is_file():
+            continue
+        for raw_line in env_file.read_text(encoding="utf-8").splitlines():
+            line = raw_line.strip()
+            if not line or line.startswith("#") or "=" not in line:
+                continue
+            key, val = line.split("=", 1)
+            key = key.strip()
+            val = val.strip()
+            if len(val) >= 2 and val[0] == val[-1] and val[0] in ("'", '"'):
+                val = val[1:-1].strip()
+            if key and val and not os.environ.get(key):
+                os.environ[key] = val
+                loaded.append(key)
+
+    cookie_files = (
+        ("BILI_COOKIE", repo_root / "cookies" / "bilibili.cookie"),
+        ("NGA_COOKIE", repo_root / "cookies" / "nga.cookie"),
+    )
+    for env_key, cookie_path in cookie_files:
+        if os.environ.get(env_key) or not cookie_path.is_file():
+            continue
+        normalized = normalize_cookie_text(cookie_path.read_text(encoding="utf-8"))
+        if normalized:
+            os.environ[env_key] = normalized
+            loaded.append(env_key)
+
+    return loaded
 
 PlatformType = Literal["bilibili", "nga", "heybox"]
 SeverityType = Literal["error", "warning"]

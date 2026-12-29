@@ -1,0 +1,286 @@
+{
+  "archetypeId": "sargon_raid_skillful",
+  "title": "萨尔贡灵巧突袭速攻流",
+  "origin": "community_extracted",
+  "verificationStatus": "verified",
+  "relatedArchetypeIds": [
+    "siheyuan_sargon_skillful",
+    "kazimierz_raid_skillful",
+    "sub_speed_skillful_swift_preci"
+  ],
+  "banBranches": [
+    {
+      "branchName": "分支A：谢拉格被Ban·纯萨尔贡灵巧突袭完全体",
+      "extraBans": [
+        "kjeragShip"
+      ],
+      "earlyMidPlan": "无需凛御银灰即可独立成军：1~3本抓艾丝黛尔、泡泡、至简吃沙洲梦魇升本减费，同步抓杰克/铸铁/伊桑/霜叶凑灵巧与突袭；4本赫德雷部署冲50层突袭（全员+50攻速）并拿异客批发萨尔贡浓茶，5~6本佩佩带突袭手雷晕眩自叠、帕拉斯站佩佩身后保下限、史尔特尔接浓茶转萨尔贡切入收割。",
+      "stackers": [
+        "char_4058_pepe",
+        "char_4088_hodrer",
+        "char_350_surtr",
+        "char_485_pallas",
+        "char_171_bldsk"
+      ],
+      "searchAnchors": [
+        "char_127_estell",
+        "char_347_jaksel",
+        "char_193_frostl"
+      ],
+      "pivotTargets": [
+        "kazimierz_raid_skillful",
+        "sub_speed_skillful_swift_preci"
+      ]
+    },
+    {
+      "branchName": "分支B：突袭被Ban·萨尔贡灵巧迅捷转线",
+      "extraBans": [
+        "raidShip"
+      ],
+      "earlyMidPlan": "若突袭被Ban但迅捷存活，迅速用W+塞雷娅替换赫德雷与史尔特尔，走迅捷无限技能轴配合沙洲梦魇6萨开技全队加攻，真言与鸿雪吃满300萨尔贡攻速+190灵巧直抵490满攻速阈值。",
+      "stackers": [
+        "char_4058_pepe",
+        "char_4055_bgsnow",
+        "char_171_bldsk",
+        "char_485_pallas"
+      ],
+      "searchAnchors": [
+        "char_127_estell",
+        "char_193_frostl"
+      ],
+      "pivotTargets": [
+        "siheyuan_sargon_skillful",
+        "sub_speed_skillful_swift_preci"
+      ]
+    }
+  ],
+  "meta": {
+    "seasonId": "act3autochess",
+    "patchVersion": "V3_1_1",
+    "patchEffectiveDate": "2026-12-02T16:00:00+08:00",
+    "applicableModes": [
+      "mode_multi_normal",
+      "mode_multi_hard",
+      "mode_multi_abyss"
+    ],
+    "status": "active",
+    "confidence": 0.92,
+    "freshnessWeight": 1.0
+  },
+  "banConstraints": {
+    "mustAliveBonds": [
+      "sargonShip",
+      "raidShip",
+      "skillfulShip"
+    ],
+    "mustAliveUnits": [
+      "char_4058_pepe",
+      "char_4204_mantra",
+      "char_472_pasngr",
+      "char_4088_hodrer",
+      "char_350_surtr"
+    ],
+    "favorableBans": [
+      "kjeragShip",
+      "iberiaShip",
+      "egirShip"
+    ],
+    "pivotTargets": [
+      "siheyuan_sargon_skillful",
+      "kazimierz_raid_skillful",
+      "sub_speed_skillful_swift_preci"
+    ]
+  },
+  "startupAndEconomy": {
+    "recommendedStrategies": [
+      "band_sargon",
+      "band_pepe",
+      "band_damaztic"
+    ],
+    "recommendedDiyUnits": [
+      "char_4058_pepe",
+      "char_4204_mantra"
+    ],
+    "earlyTransition": "使用沙洲梦魇（娜仁图亚）或博学多通开局：1~2回合停留1本买艾丝黛尔、杰克（1费弱点伤害突袭打工）与霜叶凑齐3萨尔贡减升本费；2~3本抓泡泡（开技双叠萨尔贡/坚守）、莎草（身前一格回技力）、1费至简（廉价凑数触发升本减3费）与铸铁（2费原价卖理财突袭）、伊桑（售出置换萨尔贡干员）。",
+    "levelingRhythm": "依托沙洲梦魇每级买3萨尔贡减3费机制速升4本，4本集中搜白华法琳、异客（每回合白嫖萨尔贡浓茶与盟约之币）、森蚺与赫德雷（速冲50层突袭全员+50攻速）；5本找佩佩与鸿雪并留阿米娅，6本合精锐真言、史尔特尔与帕拉斯终局速攻。"
+  },
+  "stackingEngine": {
+    "primaryBonds": [
+      "sargonShip",
+      "raidShip"
+    ],
+    "secondaryBonds": [
+      "skillfulShip",
+      "indomShip"
+    ],
+    "coreUnits": [
+      {
+        "charId": "char_4058_pepe",
+        "preferRank": "elite",
+        "role": "stacker",
+        "note": "5阶萨尔贡+灵巧双叠核心，佩戴突袭手雷后每次部署10秒内普攻自带2秒晕眩，直接稳定高频自触发周围八格眩晕双叠特质（白1/9，金2/18）"
+      },
+      {
+        "charId": "char_4088_hodrer",
+        "preferRank": "elite",
+        "role": "stacker",
+        "note": "4阶纯突袭叠层引擎，每次部署叠突袭+4/16（精锐+8/32），1~2回合即可冲过50层突袭阈值解锁全员+50攻速"
+      },
+      {
+        "charId": "char_350_surtr",
+        "preferRank": "elite",
+        "role": "stacker",
+        "note": "6阶突袭+不屈爆发引擎（部署叠突袭/不屈+4/16，金+8/32），接异客免费产出的萨尔贡浓茶转职萨尔贡，配合6萨攻速+突袭瞬移切杀后排与Boss"
+      },
+      {
+        "charId": "char_485_pallas",
+        "preferRank": "elite",
+        "role": "stacker",
+        "note": "6阶灵巧休整期叠层手，谢拉格被Ban无凛御银灰时站佩佩身后每回合稳定+9/精锐+18萨尔贡与灵巧层数，同时给佩佩拉满攻速"
+      },
+      {
+        "charId": "char_171_bldsk",
+        "preferRank": "normal",
+        "role": "grant_stacker",
+        "note": "4阶白华法琳朝向佩佩提供开技叠层特质，严禁默认直接合金（有1金1白时可同时朝向同一目标叠加）"
+      },
+      {
+        "charId": "char_472_pasngr",
+        "preferRank": "either",
+        "role": "grant_stacker",
+        "note": "4阶萨尔贡后勤引擎，进入休整期稳定产出萨尔贡浓茶（给史尔特尔转萨尔贡的核心件）、盟约之币与拟态物质"
+      }
+    ],
+    "positionTopology": [
+      {
+        "fromCharId": "char_485_pallas",
+        "toCharId": "char_4058_pepe",
+        "relation": "front_of"
+      },
+      {
+        "fromCharId": "char_171_bldsk",
+        "toCharId": "char_4058_pepe",
+        "relation": "front_of"
+      },
+      {
+        "fromCharId": "char_4139_papyrs",
+        "toCharId": "char_4058_pepe",
+        "relation": "front_of"
+      }
+    ]
+  },
+  "transferAndRetrieval": {
+    "transfers": [
+      {
+        "carrierCharId": "char_350_surtr",
+        "equipId": "chess_item_2_04_e_a",
+        "targetBondId": "sargonShip"
+      },
+      {
+        "carrierCharId": "char_4058_pepe",
+        "equipId": "chess_item_3_10_e_a",
+        "targetBondId": "raidShip"
+      }
+    ],
+    "retrievalChains": [
+      {
+        "anchorCharId": "char_127_estell",
+        "tool": "pager_module",
+        "targetLevelL": 6,
+        "targetCharIds": [
+          "char_4204_mantra",
+          "char_4058_pepe",
+          "char_4055_bgsnow"
+        ],
+        "note": "艾丝黛尔第一盟约为萨尔贡，6本寻呼模块高效定向捞真言、佩佩与鸿雪"
+      },
+      {
+        "anchorCharId": "char_347_jaksel",
+        "tool": "pager_module",
+        "targetLevelL": 6,
+        "targetCharIds": [
+          "char_350_surtr",
+          "char_4088_hodrer"
+        ],
+        "note": "杰克第一盟约为突袭，6本寻呼模块直接锁定史尔特尔与赫德雷"
+      },
+      {
+        "anchorCharId": "char_193_frostl",
+        "tool": "comm_device",
+        "targetLevelL": 6,
+        "targetCharIds": [
+          "char_485_pallas",
+          "char_4058_pepe",
+          "char_171_bldsk"
+        ],
+        "note": "霜叶第一盟约为灵巧，6本通讯机同步覆盖帕拉斯、佩佩与华法琳"
+      }
+    ],
+    "keyFusions": [
+      "chess_item_6_03_e_a",
+      "chess_item_6_08_e_a",
+      "chess_item_6_10_e_a"
+    ]
+  },
+  "terminalCarries": {
+    "mainCarries": [
+      "char_4204_mantra",
+      "char_350_surtr"
+    ],
+    "subCarries": [
+      "char_4058_pepe",
+      "char_4055_bgsnow"
+    ],
+    "substitutes": {
+      "char_350_surtr": [
+        "char_4055_bgsnow",
+        "char_416_zumama"
+      ]
+    },
+    "requires9PopDoc": false
+  },
+  "pitfallsAndCounters": {
+    "pitfalls": [
+      "满攻速上限约490：萨尔贡基础盟约已提供至多+300攻速、50层突袭提供+50攻速，因此灵巧只需叠至140~190层即可吃满全队极限攻速，切勿过度浪费资源硬叠萨尔贡层数（150~260层已够覆盖全波次，真言每5层仅+1%/2%攻转化率偏低）。",
+      "佩佩在本流派中定位为万能叠层引擎兼眩晕控场前排，真正的终局破局输出是吃满沙洲梦魇6萨加攻的精锐真言与转职萨尔贡的史尔特尔。",
+      "严禁默认将华法琳直接合金；若场上已触发1金1白两张华法琳，可同时朝向佩佩叠加各自独立特质。",
+      "V3_1_1版本异客为4阶萨尔贡后勤/装备产出核心（批发萨尔贡浓茶），并非本家直接叠层主力，不要将其当叠层核心培养。"
+    ],
+    "bossCounters": [
+      {
+        "tip": "面对带强控的隐藏Boss（如大肥鱼/石头人），给泡泡或前排佩戴不退者卫护系统（免疫晕眩与冻结）稳稳接住Boss，后排真言配动能轰击弩+转萨史尔特尔依托490极限攻速与突袭瞬移快速击杀。"
+      }
+    ]
+  },
+  "sources": [
+    {
+      "platform": "bilibili",
+      "author": "纯这昵称不够长呢",
+      "title": "超低叠层也能打50%？！无限技能！新版本迅捷萨尔贡一图流攻略！（附带倒转精灵奥和非大姨玩法讲解）",
+      "url": "https://www.bilibili.com/video/BV1RjCPzFEDM",
+      "publishedAt": "2026-12-06T11:00:00+08:00",
+      "timestamps": [
+        "01:54",
+        "02:04",
+        "02:37",
+        "03:28",
+        "04:07",
+        "05:01",
+        "09:30",
+        "11:17"
+      ]
+    },
+    {
+      "platform": "bilibili",
+      "author": "傲娇败犬太多了",
+      "title": "【宝宝巴四#1】非坚雷情况下，佩佩/华法空弦四合院-银兔薇配件选择。含内不同配置四合院叠层速查表",
+      "url": "https://www.bilibili.com/video/BV1jz2jzCEhY",
+      "publishedAt": "2026-12-27T18:29:43+08:00",
+      "timestamps": [
+        "05:31",
+        "06:57",
+        "09:51"
+      ]
+    }
+  ]
+}

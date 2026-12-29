@@ -1,0 +1,329 @@
+{
+  "archetypeId": "sub_econ_visi_invest_loop",
+  "title": "远见+投资人+奇迹 跨阵营经济倒转流",
+  "origin": "community_extracted",
+  "verificationStatus": "verified",
+  "relatedArchetypeIds": [
+    "sub_speed_skillful_swift_preci",
+    "sub_immune_mira_doc_indom",
+    "siheyuan_sargon_skillful",
+    "lethania_arcane_mira"
+  ],
+  "banBranches": [
+    {
+      "branchName": "分支A：极端多核心被Ban·纯无核心三连倒转",
+      "extraBans": [
+        "yanShip",
+        "sargonShip",
+        "victoriaShip",
+        "kjeragShip",
+        "ursusShip"
+      ],
+      "earlyMidPlan": "完全不依赖任何核心阵营！用锡人+山+可露希尔零核心激活3投资人，二本蹲双金云迹+星源+渡桥速冲100层奇迹与150层远见，6本专买逻各斯启动无限倒转并用缪尔赛思批量产变形同构体补满奥术/精准乘区。",
+      "stackers": [
+        "char_4165_ctrail",
+        "char_4228_closur",
+        "char_332_archet",
+        "char_4133_logos",
+        "char_002_amiya"
+      ],
+      "searchAnchors": [
+        "char_4151_tinman",
+        "char_4147_mitm",
+        "char_274_astesi",
+        "char_4169_caledo"
+      ],
+      "pivotTargets": [
+        "sub_speed_skillful_swift_preci",
+        "sub_immune_mira_doc_indom"
+      ]
+    },
+    {
+      "branchName": "分支B：常规局外挂提速分支（远见/投资人核心辅助存活）",
+      "extraBans": [],
+      "earlyMidPlan": "若常规对局中核心阵营开放，前期仍以云迹/锡人/渡桥无核心骨架保底，中后期可按发牌灵活外挂同属投资人或远见的高阶经济件加速破百，但不把单核心干员作为刚需卡锁死退路。",
+      "stackers": [
+        "char_4133_logos",
+        "char_4228_closur",
+        "char_332_archet",
+        "char_341_sntlla",
+        "char_249_mlyss"
+      ],
+      "searchAnchors": [
+        "char_4151_tinman",
+        "char_4147_mitm",
+        "char_274_astesi"
+      ],
+      "pivotTargets": [
+        "sub_speed_skillful_swift_preci",
+        "sub_immune_mira_doc_indom"
+      ]
+    }
+  ],
+  "meta": {
+    "seasonId": "act3autochess",
+    "patchVersion": "V3_1_1",
+    "patchEffectiveDate": "2026-12-02T16:00:00+08:00",
+    "applicableModes": [
+      "mode_multi_normal",
+      "mode_multi_hard",
+      "mode_multi_abyss"
+    ],
+    "status": "active",
+    "confidence": 0.94,
+    "freshnessWeight": 1.0
+  },
+  "banConstraints": {
+    "mustAliveBonds": [
+      "visiShip",
+      "investShip",
+      "miraShip"
+    ],
+    "mustAliveUnits": [
+      "char_4133_logos",
+      "char_4228_closur",
+      "char_4151_tinman",
+      "char_264_f12yin",
+      "char_4165_ctrail",
+      "char_002_amiya"
+    ],
+    "favorableBans": [
+      "yanShip",
+      "sargonShip",
+      "victoriaShip",
+      "kjeragShip"
+    ],
+    "pivotTargets": [
+      "sub_speed_skillful_swift_preci",
+      "sub_immune_mira_doc_indom"
+    ]
+  },
+  "startupAndEconomy": {
+    "recommendedStrategies": [
+      "band_cannot",
+      "band_fund",
+      "band_gain",
+      "band_damaztic"
+    ],
+    "recommendedDiyUnits": [
+      "char_4133_logos",
+      "char_4228_closur",
+      "char_249_mlyss"
+    ],
+    "earlyTransition": "结合 BV1HiC1ztE9g 与 BV1FUSpzkEv4 实战运营，1~3回合在低本凑对子并抓锡人（获得时投资人+4）、渡桥（远见+2）、星极（2张合精锐）、星源（整备区叠加最高盟约）与云迹（开技叠奇迹+灵巧）；3本补空弦与承曦格雷伊稳血。零核心阵营下用锡人+山+可露希尔即可独立激活3投资人。",
+    "levelingRhythm": "慢本路线二本蹲至第7~8回合冲刺100层奇迹（解锁刷新必出当前等阶干员），8~9回合直上4~5本找可露希尔、寒檀、山与阿米娅；10~13回合达成【100层投资人（获得时触发3次）+ 150层远见（远见干员永久-2资金）+ 328层奇迹（100%免费刷新）】，上6本专买逻各斯（降价后2金购入触发3×5=15层远见回3资金且售出回1金，买进即净赚）启动无限经济倒转，并抓缪尔赛思批量产变形同构体补满输出乘区。"
+  },
+  "stackingEngine": {
+    "primaryBonds": [
+      "visiShip",
+      "investShip",
+      "miraShip"
+    ],
+    "secondaryBonds": [
+      "arcaneShip",
+      "preciShip",
+      "skillfulShip"
+    ],
+    "coreUnits": [
+      {
+        "charId": "char_4133_logos",
+        "preferRank": "either",
+        "role": "stacker",
+        "note": "6阶纯无核心倒转印钞兼终端核心（奥术+远见），获得时奥术+10/远见+5（精锐+20/+10）；150远见降价-2金配100投资人3次触发实现买进即净赚，且奥术/远见每3层加攻速"
+      },
+      {
+        "charId": "char_4165_ctrail",
+        "preferRank": "elite",
+        "role": "stacker",
+        "note": "2阶奇迹启动核心（灵巧+奇迹），开技使自身已激活盟约+3上限6/精锐+6上限12，双金云迹即可稳定突破100层必出高阶线与328层全免刷新线"
+      },
+      {
+        "charId": "char_4228_closur",
+        "preferRank": "elite",
+        "role": "stacker",
+        "note": "5阶投资人叠层核心，休整结束时本回合每获得1名干员使投资人+2上限16/精锐+4上限32，配合锡人+山零核心凑齐3投资人冲刺100层"
+      },
+      {
+        "charId": "char_332_archet",
+        "preferRank": "elite",
+        "role": "stacker",
+        "note": "3阶精准+远见枢纽，进入休整期使自身及身前一格已激活盟约+3/精锐+6；可配合渡桥与白华法琳组成无核心四合院加速叠远见"
+      },
+      {
+        "charId": "char_002_amiya",
+        "preferRank": "elite",
+        "role": "extra_pierce",
+        "note": "5阶奇迹突破核心，身前一格每次叠层额外+1/精锐+2且不受叠层上限限制，同时在整备区即可激活奇迹"
+      },
+      {
+        "charId": "char_249_mlyss",
+        "preferRank": "either",
+        "role": "grant_stacker",
+        "note": "6阶免疫Ban协防干员，获得时白给1个/精锐2个【变形同构体】，在100层投资人3次触发加持下批量产球完成跨盟约转职"
+      }
+    ],
+    "positionTopology": [
+      {
+        "fromCharId": "char_002_amiya",
+        "toCharId": "char_4165_ctrail",
+        "relation": "front_of"
+      },
+      {
+        "fromCharId": "char_4147_mitm",
+        "toCharId": "char_332_archet",
+        "relation": "front_of"
+      },
+      {
+        "fromCharId": "char_171_bldsk",
+        "toCharId": "char_332_archet",
+        "relation": "front_of"
+      }
+    ]
+  },
+  "transferAndRetrieval": {
+    "transfers": [
+      {
+        "carrierCharId": "char_332_archet",
+        "equipId": "chess_item_2_10_e_a",
+        "targetBondId": "skillfulShip"
+      },
+      {
+        "carrierCharId": "char_332_archet",
+        "equipId": "chess_item_3_07_e_a",
+        "targetBondId": "arcaneShip"
+      },
+      {
+        "carrierCharId": "char_4133_logos",
+        "equipId": "chess_item_3_02_e_a",
+        "targetBondId": "preciShip"
+      }
+    ],
+    "retrievalChains": [
+      {
+        "anchorCharId": "char_4151_tinman",
+        "tool": "pager_module",
+        "targetLevelL": 5,
+        "targetCharIds": [
+          "char_4228_closur",
+          "char_264_f12yin"
+        ],
+        "note": "锡人第一盟约为投资人，5本寻呼模块在炎/谢拉格被Ban后候选池仅剩山与可露希尔，几乎100%集齐零核心3投资人"
+      },
+      {
+        "anchorCharId": "char_4147_mitm",
+        "tool": "pager_module",
+        "targetLevelL": 6,
+        "targetCharIds": [
+          "char_4133_logos",
+          "char_341_sntlla",
+          "char_332_archet"
+        ],
+        "note": "渡桥第一盟约为远见，6本寻呼高效定向检索逻各斯与寒檀启动倒转循环"
+      },
+      {
+        "anchorCharId": "char_274_astesi",
+        "tool": "comm_device",
+        "targetLevelL": 5,
+        "targetCharIds": [
+          "char_4165_ctrail",
+          "char_002_amiya"
+        ],
+        "note": "星极第一盟约为奇迹（且仅需2张合精锐），5本通讯机同步检索云迹与阿米娅"
+      },
+      {
+        "anchorCharId": "char_4169_caledo",
+        "tool": "pager_module",
+        "targetLevelL": 6,
+        "targetCharIds": [
+          "char_249_mlyss",
+          "char_4179_monstr"
+        ],
+        "note": "镜匠第一盟约为免疫Ban协防干员，6本寻呼精准捞缪尔赛思批量产变形同构体与Mon3tr"
+      }
+    ],
+    "keyFusions": [
+      "chess_item_6_03_e_a",
+      "chess_item_6_08_e_a",
+      "chess_item_6_10_e_a"
+    ]
+  },
+  "terminalCarries": {
+    "mainCarries": [
+      "char_4133_logos",
+      "char_485_pallas"
+    ],
+    "subCarries": [
+      "char_4193_lemuen",
+      "char_4146_nymph"
+    ],
+    "substitutes": {
+      "char_4133_logos": [
+        "char_4193_lemuen",
+        "char_4146_nymph",
+        "char_4027_heyak"
+      ],
+      "char_485_pallas": [
+        "char_264_f12yin",
+        "char_350_surtr"
+      ]
+    },
+    "requires9PopDoc": false
+  },
+  "pitfallsAndCounters": {
+    "pitfalls": [
+      "三大倒转数学节点务必记牢：奇迹100层解锁刷新必出当前等阶干员（43%免刷），328层实现100%完全免费刷新；远见80层/150层永久各降1金，150层前优先专抓逻各斯冲线。",
+      "远见叠满999层后不再触发每10层返2资金（BV1rAS3zCEXZ），必须及时停刷空转远见牌防止资金倒亏，并在Boss回合倒计时剩余30秒前停止买卖将精锐逻各斯与终端落位。",
+      "远见、投资人、奇迹均无官方转职装备（不可用变形同构体转职），变形同构体应留给空弦转灵巧/奥术或逻各斯转精准补足输出乘区。",
+      "华法琳+空弦四合院在无转职球与多张阿米娅前道中战力偏弱（BV1HiC1ztE9g），未成型前不可硬搜透支血线，活着才能稳步叠层。"
+    ],
+    "bossCounters": [
+      {
+        "tip": "倒转成型后借助无限经济将奥术、精准、灵巧、迅捷多项附加盟约叠高，由精锐逻各斯（注意控攻速在506~581六帧区间）配精锐蕾缪安/帕拉斯+动能轰击弩融化终局双首领。"
+      }
+    ]
+  },
+  "sources": [
+    {
+      "platform": "bilibili",
+      "author": "owo流星owo",
+      "title": "【倒转区必看！】卫戍三大类倒转方式（含全类型全局精讲）",
+      "url": "https://www.bilibili.com/video/BV1HiC1ztE9g",
+      "publishedAt": "2026-12-13T23:51:44+08:00",
+      "timestamps": [
+        "00:50",
+        "02:17",
+        "02:51",
+        "03:06",
+        "04:04",
+        "04:41"
+      ]
+    },
+    {
+      "platform": "bilibili",
+      "author": "卑微_の中二骚年",
+      "title": "道中不区的慢本奇迹倒转攻略",
+      "url": "https://www.bilibili.com/video/BV1FUSpzkEv4",
+      "publishedAt": "2026-12-24T20:00:00+08:00",
+      "timestamps": [
+        "00:46",
+        "01:34",
+        "03:11",
+        "05:12",
+        "12:25",
+        "13:17"
+      ]
+    },
+    {
+      "platform": "bilibili",
+      "author": "奈七奈",
+      "title": "【卫戍协议】自动倒转！一回合能给队友发10个缪缪？3金白手起家干满8个999！开源免费卫戍小助手正式版",
+      "url": "https://www.bilibili.com/video/BV1rAS3zCEXZ",
+      "publishedAt": "2026-12-26T10:00:00+08:00",
+      "timestamps": [
+        "00:24",
+        "00:36",
+        "01:20"
+      ]
+    }
+  ]
+}
