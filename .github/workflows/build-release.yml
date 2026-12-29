@@ -39,13 +39,16 @@ jobs:
           python -m pip install --upgrade pip
           pip install -e "./pipeline[dev]"
 
+      - name: Build static offline bundle from archived snapshot
+        run: python -m weishu_pipeline build
+
       - name: Run Python pipeline unit tests
         run: pytest -q pipeline/tests
 
       - name: Setup pnpm
         uses: pnpm/action-setup@v4
         with:
-          version: 12
+          version: "12.3.4"
 
       - name: Setup Node.js 24
         uses: actions/setup-node@v4
@@ -152,15 +155,21 @@ jobs:
   build-windows-exe:
     name: Build Windows Tauri 2.0 Installer (.exe)
     runs-on: windows-latest
-    needs: ci-verify
+    needs: [ci-verify, publish-bundle]
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
 
+      - name: Download verified static data bundle
+        uses: actions/download-artifact@v4
+        with:
+          name: stronghold-bundle-latest
+          path: data/dist
+
       - name: Setup pnpm
         uses: pnpm/action-setup@v4
         with:
-          version: 12
+          version: "12.3.4"
 
       - name: Setup Node.js 24
         uses: actions/setup-node@v4
@@ -206,15 +215,21 @@ jobs:
   build-android-apk:
     name: Build Android Capacitor APK (.apk)
     runs-on: ubuntu-latest
-    needs: ci-verify
+    needs: [ci-verify, publish-bundle]
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
 
+      - name: Download verified static data bundle
+        uses: actions/download-artifact@v4
+        with:
+          name: stronghold-bundle-latest
+          path: data/dist
+
       - name: Setup pnpm
         uses: pnpm/action-setup@v4
         with:
-          version: 12
+          version: "12.3.4"
 
       - name: Setup Node.js 24
         uses: actions/setup-node@v4
@@ -250,7 +265,7 @@ jobs:
 
       - name: Run Capacitor Android sync
         working-directory: apps/mobile
-        run: npx cap sync android
+        run: pnpm exec cap sync android
 
       - name: Build Android APK (Release if keystore configured, else Debug)
         working-directory: apps/mobile/android
