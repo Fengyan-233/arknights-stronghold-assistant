@@ -1,6 +1,6 @@
 # 《卫戍协议》本地开发环境与多通道模型协作手册（DEV_ENVIRONMENT）
 
-> **最后核验时间**：2026-12-29 11:18（全部链路实测通过）
+> **最后核验时间**：2026-12-29 13:02（M0+M1+M2 全链路实测通过；本地 `allowlist.toml` 已补齐 `tsc_web_check` / `vitest_web` 与低打扰派单准则）
 > **工作区路径**：`F:\weishuxieyi`
 > **安全红线**：本文件**严禁写入任何 API Key、Authtoken、Cookie 或完整 `/mcp/<key>` URL**。
 
@@ -16,13 +16,13 @@
 | **Python** | `3.11.8` | 独立虚拟环境位于 `pipeline\.venv\`，调用 `pipeline\.venv\Scripts\python.exe` / `pytest.exe` |
 | **待 M4 阶段补装** | `cargo` / `rustc`、Android SDK / Gradle | 当前未安装，M2/M3 不依赖；进入 M4 打包 Tauri 2.0 `.exe` / Capacitor `.apk` 时再装 |
 
-### 一键回归验证命令（M0+M1 基线全绿）
+### 一键回归验证命令（M0+M1+M2 基线全绿）
 
 ```powershell
 pipeline\.venv\Scripts\pytest.exe -q pipeline\tests   # 10 passed
 pnpm.cmd typecheck                                     # 0 error
 pnpm.cmd build                                         # 0 error
-pnpm.cmd test                                          # 6 files / 26 passed
+pnpm.cmd test                                          # 9 files / 53 passed (core-engine 26 + apps/web 27)
 ```
 
 ---
@@ -59,7 +59,7 @@ pnpm.cmd test                                          # 6 files / 26 passed
   - 定制白名单：`.tools\gemlatch\gemlatch-v0.8.2-windows-x86_64\allowlist.toml`
     - 安全模式锁定：`delegate = false`、`allow_shell_exec = false`、`allow_unrestricted_fs = false`、`redaction.enabled = true`
     - 写保护禁区：`forbidden_paths` 禁止写入 `.git/**`、`.tools/**`、`.runtime/**`、`.mcp-trash/**`、`data/raw_cache/**`、`pipeline/.venv/**`、`node_modules/**`
-    - 已配 Windows `scoped_exec` 预设：`tsc_types_check`、`tsc_core_check`、`vitest_core`、`pytest_pipeline`、`git_readonly`（后续新建 `apps/web` 后可按需追加 `tsc_web_check`）
+    - 已配 Windows `scoped_exec` 预设：`tsc_types_check`、`tsc_core_check`、`tsc_web_check`、`vitest_core`、`vitest_web`、`pytest_pipeline`、`git_readonly`（本地 `allowlist.toml` 已实装 `tsc_web_check` 与 `vitest_web`）
 - **日常启停与自检命令**（在 `F:\weishuxieyi` PowerShell 执行）：
   ```powershell
   # 启动（自动清代理环境变量避开 ERR_NGROK_9009，并将私密 URL 复制到剪贴板）
@@ -86,10 +86,21 @@ pnpm.cmd test                                          # 6 files / 26 passed
 
 ---
 
-## 四、M2 阶段推荐协作纪律（防文件冲突）
+## 四、多通道协作纪律与低打扰派单准则（全阶段通用）
 
-1. **先提交再分流**：每次把独立组件交给 Gemini Web（GemLatch）或 `gemini.cmd` 编写前，先确保 `git status` 干净（或切独立功能分支），便于随时审阅 `git diff` 与回滚。
-2. **明确写文件边界**：
-   - Antigravity 独占：`apps/web/` 工程骨架、`src/store/` 状态层、`src/graph/` AntV G6 v5 纯 Canvas 画布、主布局与集成联调；
-   - Gemini Web / `gemini.cmd` 分流：`src/components/` 或 `src/panels/` 下接口契约已定稿的独立纯展示/表单子组件与对应单测文件。
-3. **统一验收口径**：外部通道写完代码后，回到 Antigravity 统一执行 `pnpm.cmd typecheck`、`pnpm.cmd build`、`pnpm.cmd test` 与浏览器可视化检查，验收通过后再 `git commit` & `git push`。
+> **核心偏好**：在**严禁 CDP 自动化**（保护个人 Google 主账号安全）的前提下，把网页端人工介入压到最低，避免维护者反复守在 Gemini Web 界面前点确认或来回传话。
+
+1. **网页端坚持「低频、大颗粒度、打包版自包含 Prompt」**：
+   - 不把零散小改动拆成多次网页端交互；拆外部任务时，Antigravity 默认将同一阶段内无冲突的独立文件/模块合并为 **1 份可直接整段粘贴的打包版 Prompt**（写全文件边界、冻结区、真实导出符号与验收标准），让每个里程碑的网页端介入收敛到 1～2 次，用完即关隧道。
+   - 派往 Gemini Web 的 Prompt 末尾必须固定附带**免中途打扰指令**：
+     > 「需求与契约已给全，不要中途停下询问或分步确认；请直接按文件边界一次性完成全部目标文件编写，并调用 `scoped_exec`（如 `tsc_web_check` / `vitest_web` / `pytest_pipeline`）自检并修完所有报错后再统一汇报。」
+2. **让网页端本地自检闭环，减少人工传话**：
+   - 每次新增工程模块或测试目标时，先在本地 `.tools\gemlatch\...\allowlist.toml` 补齐对应的只读/测试 `scoped_exec` 预设并重启 GemLatch，使网页端可直接自检并修复报错，无需人工在 PowerShell 与网页间来回复制日志。
+3. **按交互频率合理分流三通道**：
+   - **Antigravity（主控）**：核心架构与难点模块（如 G6 v5 纯 Canvas 画布、状态层、跨包联调）、浏览器可视化验收、Git 提交与 `CHECKPOINT.md` 维护；
+   - **Gemini Web + GemLatch 模式 1（低频重活）**：仅承接长上下文、一次性大块独立代码产出（如整组独立 UI 面板、整模块 Review）；
+   - **官方 `gemini.cmd`（高频全自动）**：终端无弹窗全自动执行，承接高频、琐碎、需反复调试的改动（单测补齐、局部修补、M3 离线脚本与提炼调试），免去守在网页端点 Allow。
+4. **先提交、严边界、回主控统一验收（防文件冲突）**：
+   - 每次外派任务前先确保 `git status` 干净（或切独立分支），便于随时审阅 `git diff` 与回滚；
+   - 明确冻结区与外部独占写边界（外部通道严禁触碰冻结契约与核心主控文件）；
+   - 外部通道完成后，回到 Antigravity 统一执行全仓 `pnpm.cmd typecheck`、`pnpm.cmd build`、`pnpm.cmd test`、`pytest` 与浏览器可视化验收，通过后再提交。
