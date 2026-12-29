@@ -74,7 +74,11 @@ const tauriConf = readJson(path.join(tauriRoot, 'tauri.conf.json'), 'src-tauri/t
 if (tauriConf) {
   check(tauriConf.productName === '卫戍协议助手', 'tauri.conf.json productName verified', `Unexpected productName: ${tauriConf.productName}`);
   check(tauriConf.identifier === 'com.weishu.stronghold', 'tauri.conf.json identifier verified', `Unexpected identifier: ${tauriConf.identifier}`);
-  check(tauriConf.version === '0.4.0', 'tauri.conf.json version is 0.4.0', `Unexpected version: ${tauriConf.version}`);
+  check(
+    typeof tauriConf.version === 'string' && /^\d+\.\d+\.\d+/.test(tauriConf.version) && (!pkg?.version || tauriConf.version === pkg.version),
+    `tauri.conf.json version matches package.json (${tauriConf.version})`,
+    `Unexpected or mismatched version: tauri=${tauriConf.version}, pkg=${pkg?.version}`,
+  );
   check(tauriConf.build?.frontendDist === '../../web/dist', 'tauri.conf.json frontendDist points to ../../web/dist', `Unexpected frontendDist: ${tauriConf.build?.frontendDist}`);
   check(tauriConf.build?.devUrl === 'http://localhost:5173', 'tauri.conf.json devUrl is http://localhost:5173', `Unexpected devUrl: ${tauriConf.build?.devUrl}`);
   check(

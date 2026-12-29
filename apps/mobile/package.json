@@ -1,6 +1,6 @@
 {
   "name": "@weishu/mobile",
-  "version": "0.1.0",
+  "version": "0.5.0",
   "private": true,
   "type": "module",
   "description": "Stronghold Protocol (卫戍协议助手) Capacitor Android (.apk) shell",
