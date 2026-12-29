@@ -1,0 +1,22 @@
+# Version watermark & patch changelog configuration (first-class anti-staleness config)
+# See docs/WORK_PLAN.md §6.2 for the three-layer staleness defense architecture.
+
+season_id: "act3autochess"
+patch_version: "V3_1_1"
+patch_effective_date: "2026-12-02T16:00:00+08:00"
+grace_window_hours: 12
+allow_pinned_errata_rescan: true
+
+# Merged into LLM System Prompts to detect outdated/reposted guides from older patches
+major_changelog_summary:
+  - "当前常驻赛季为《卫戍协议·规程》(act3autochess V3_1_1)，拉特兰已轮换出池，新增乌萨斯/伊比利亚/莱塔尼亚。"
+  - "2026-12-02 热修：5阶【凛御银灰】叠层上限加成范围由仅身前一格加强为【自身及身前一格】。"
+  - "6阶【异客】在本版本为萨尔贡装备产出/输出向，非本家直接叠层主力。"
+  - "4阶【华法琳】白/金与【阿米娅】组合存在触发次数差异，禁止默认推荐将华法琳直接合金。"
+
+# Populated by `patch_diff.py` to mark stale ArchetypeCards as needs_review
+changed_entities:
+  bonds: []
+  units:
+    - "char_1045_svash2"
+  equips: []

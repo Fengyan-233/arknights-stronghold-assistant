@@ -11,7 +11,7 @@ from typing import Any
 
 import yaml
 
-from .paths import DIST_DIR, OVERRIDES_DIR, SNAPSHOTS_DIR
+from .paths import ARCHETYPES_DIR, DIST_DIR, OVERRIDES_DIR, SNAPSHOTS_DIR
 
 TAG_RE = re.compile(r"<(?:[@$/][^>]*)>")
 PLACEHOLDER_RE = re.compile(r"\{(\d+)(?::([^}]+))?\}")
@@ -775,10 +775,63 @@ def build_modes(
     return modes
 
 
+def load_archetypes(
+    season_id: str,
+    include_drafts: bool = True,
+    *,
+    archetypes_dir: Path = ARCHETYPES_DIR,
+    drafts_dir: Path | None = None,
+) -> list[dict[str, Any]]:
+    """Load validated ArchetypeCard JSON files for `season_id` (plus optional theorycrafted drafts)."""
+    cards: list[dict[str, Any]] = []
+    seen_ids: set[str] = set()
+
+    season_dir = Path(archetypes_dir) / season_id
+    if season_dir.exists() and season_dir.is_dir():
+        for json_path in sorted(season_dir.glob("*.json")):
+            try:
+                raw = json.loads(json_path.read_text(encoding="utf-8"))
+            except (OSError, json.JSONDecodeError):
+                continue
+            if not isinstance(raw, dict):
+                continue
+            aid = str(raw.get("archetypeId") or "").strip()
+            if not aid or aid in seen_ids:
+                continue
+            seen_ids.add(aid)
+            cards.append(raw)
+
+    if include_drafts:
+        resolved_drafts = Path(drafts_dir) if drafts_dir is not None else (Path(archetypes_dir) / "drafts")
+        if resolved_drafts.exists() and resolved_drafts.is_dir():
+            for json_path in sorted(resolved_drafts.glob("*.json")):
+                try:
+                    raw = json.loads(json_path.read_text(encoding="utf-8"))
+                except (OSError, json.JSONDecodeError):
+                    continue
+                if not isinstance(raw, dict):
+                    continue
+                aid = str(raw.get("archetypeId") or "").strip()
+                if not aid or aid in seen_ids:
+                    continue
+                card_season = str((raw.get("meta") or {}).get("seasonId") or "").strip()
+                if card_season and card_season != season_id:
+                    continue
+                # Drafts must retain their governance badge so frontend applies theorycrafted weighting
+                draft_card = dict(raw)
+                draft_card["verificationStatus"] = "theorycrafted"
+                seen_ids.add(aid)
+                cards.append(draft_card)
+
+    return cards
+
+
 def build_bundle(
     snapshot_dir: Path | None = None,
     overrides_dir: Path = OVERRIDES_DIR,
     dist_dir: Path = DIST_DIR,
+    archetypes_dir: Path = ARCHETYPES_DIR,
+    include_drafts: bool = True,
 ) -> tuple[Path, Path]:
     """Build data/dist/bundle.json and data/dist/manifest.json from a snapshot.
 
@@ -805,6 +858,11 @@ def build_bundle(
     equips = build_equips(subtable, characters_subset, mechanics_overrides)
     strategies = build_strategies(stronghold_raw, mechanics_overrides)
     modes = build_modes(subtable, ban_rules)
+    archetypes = load_archetypes(
+        season_id,
+        include_drafts=include_drafts,
+        archetypes_dir=archetypes_dir,
+    )
 
     mechanics_config = dict(mechanics_overrides.get("mechanics_config") or {})
     patch_meta = (
@@ -821,7 +879,7 @@ def build_bundle(
         "units": units,
         "equips": equips,
         "strategies": strategies,
-        "archetypes": [],
+        "archetypes": archetypes,
         "transitionModules": [],
         "mechanicsConfig": mechanics_config,
     }

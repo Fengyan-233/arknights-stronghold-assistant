@@ -266,11 +266,16 @@ describe('networkBuilder (AntV G6 v5 Pure Canvas Modal 1)', () => {
 
 describe('mindmapBuilder (AntV G6 v5 Pure Canvas Modal 2)', () => {
   it('synthesizes a rich 5-branch Core Bond mindmap when bundle.archetypes is empty', () => {
-    expect(bundle.archetypes.length).toBe(0);
-    const { banResult, forwardRadar, recommendResult } = makeContext();
+    const emptyBundle: StrongholdBundle = { ...bundle, archetypes: [] };
+    const { banResult, forwardRadar } = makeContext();
+    const recommendResult = recommendArchetypes({
+      bundle: emptyBundle,
+      banResult,
+      shopLevelL: 5,
+    });
 
     const result = buildMindmapGraphData({
-      bundle,
+      bundle: emptyBundle,
       banResult,
       forwardRadar,
       recommendResult,

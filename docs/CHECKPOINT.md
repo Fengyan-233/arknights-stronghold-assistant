@@ -1,7 +1,7 @@
 # 《卫戍协议》助手开发进度与断点续传记录（CHECKPOINT）
 
 > **用途**：用于在额度受限、会话切换或中断后无缝续接工作。每次续接时，请先阅读本文件、[WORK_PLAN.md](./WORK_PLAN.md) 与 [DEV_ENVIRONMENT.md](./DEV_ENVIRONMENT.md)，按「当前断点与下一步指令」直接继续，无需重复调研。
-> **最后更新**：2026-12-29 13:02（**M2 完整验收闭环**：Phase 1 `apps/web` + AntV G6 v5 纯 Canvas 双模态图谱底座 + Phase 2 四大独立计算器/推荐面板与单测全链路通过，准备进入 M3）
+> **最后更新**：2026-12-29 14:00（**M3 完整验收闭环**：离线攻略采集/提炼/L3 防幻觉校验管道全栈落地 + 3 张首批实战/理论流派卡合入 `bundle.json` + **163/163** 双端自动化测试与浏览器 E2E 全通过，准备进入 M4 双端打包与热更新）
 
 ---
 
@@ -15,8 +15,8 @@
 | **M1.2：纯 TS 确定性核心引擎** | Ban 推演、公式化叠层、DPS 乘区、双向+链式定向检索、玩法推荐打分（零运行时依赖） | ✅ 已完成 | `packages/core-engine/`（5 大引擎 + 26 个 Vitest 用例全绿） |
 | **M1.3：端到端契约验收** | TS 引擎直连真实 `data/dist/bundle.json` 非 skip 联调 + `grant_garrison` 边界审计修复 | ✅ 已完成 | `pytest 10/10` + `pnpm.cmd typecheck/build/test 26/26` 全通过 |
 | **M2：图谱前端与计算器 UI** | `apps/web/`：React + Vite + AntV G6 v5 纯 Canvas 关系网/思维导图 + PC 抽屉 / Android BottomSheet + 叠层/DPS/检索/推荐 4 大计算器面板 | ✅ 已完成 | **Phase 1**：`apps/web/` 底座（React 19 + Vite 6 + Tailwind v4 + Zustand 5 + `@antv/g6@5.1.1` 纯 Canvas 双模态图谱、顶部 Ban 芯片条、PC 抽屉 / Mobile 3 段 BottomSheet、节点详情与总览、`PlatformAdapter` 离线加载/导入、`store`/`graph` 14 单测）<br>**Phase 2**：4 大独立面板（`StackingCalculatorPanel.tsx` + `stackingPresets.ts`、`DpsCalculatorPanel.tsx` + `dpsHelpers.ts`、`RetrievalPanel.tsx` + `retrievalHelpers.ts`、`RecommendPanel.tsx` + `recommendHelpers.ts`）+ `panelsHelpers.test.ts`（13 单测），全仓 **53 TS + 10 Python 单测全绿**，桌面/Mobile `390×844` 端到端交互与离线红线（0 报错、空 API Key 0 外网请求）验收通过 |
-| **M3：社区攻略离线采集管道** | B站/NGA/小黑盒混合采集 + `patch_watermark.yaml` + DeepSeek 结构化提炼 + 防幻觉校验 | ⬜ 未开始 | 依赖 M1（已就绪；M0+M1+M2 已闭环，下一阶段启动） |
-| **M4：双端独立安装包与热更新** | Tauri 2.0 (`.exe`) + Capacitor (`.apk`) + `PlatformAdapter` + 数据包一键热更/本地导入 | ⬜ 未开始 | 依赖 M2（已就绪） |
+| **M3：社区攻略离线采集管道** | B站/NGA/小黑盒混合采集 + `patch_watermark.yaml` + DeepSeek 结构化提炼 + 防幻觉校验 | ✅ 已完成 | `pipeline/config/`（`patch_watermark.yaml`、`sources.yaml`）、`patch_diff.py`、3 大采集器（`bilibili.py`、`nga.py`、`heybox_share.py` + 油猴收件箱脚本）、3 大提取器（`asr_funasr.py` 导出 422 热词、`vlm_image.py`、`llm_deepseek.py`）、L3 防幻觉校验与融合（`normalizer.py`、`anti_hallucination.py`、`merger.py` + 扩充 `slang_dict.json`）、CLI 8 子命令 + 3 张种子流派卡合入 `bundle.json`；**110 Python + 53 TS = 163/163 单测全绿**，浏览器实时 E2E 与离线/安全红线验收通过（详见 [M3_PIPELINE_GUIDE.md](./M3_PIPELINE_GUIDE.md)） |
+| **M4：双端独立安装包与热更新** | Tauri 2.0 (`.exe`) + Capacitor (`.apk`) + `PlatformAdapter` + 数据包一键热更/本地导入 | ⬜ 未开始 | 依赖 M2 + M3（均已就绪；下一阶段启动） |
 | **M5（P2 低优先级扩展）** | `skills/stronghold-strategist/SKILL.md` + `packages/agent-bridge/` 启发式联想攻略研发 | ⬜ 未开始 | 依赖 M1 + M3 |
 
 ---
@@ -34,28 +34,27 @@
 
 ### 2. 一键回归命令（均已实测 0 退出码）
 ```powershell
-# 1) 重新同步官方解包并构建静态数据包
+# 1) 重新同步官方解包、导出 FunASR 热词并构建静态数据包（含 3 张已校验流派卡）
 pipeline\.venv\Scripts\python.exe -m weishu_pipeline sync
 pipeline\.venv\Scripts\python.exe -m weishu_pipeline build
+pipeline\.venv\Scripts\python.exe -m weishu_pipeline export-hotwords
 
-# 2) 运行 Python 数据完整性测试（10 passed）
+# 2) 运行 Python 管道全量测试（110 passed / 7 test files，100% 离线 fixture 驱动）
 pipeline\.venv\Scripts\pytest.exe -v pipeline\tests
 
-# 3) 运行全仓 TS 类型检查、构建与单测（53 passed：core-engine 6 files / 26 passed + apps/web 3 files / 27 passed）
-pnpm.cmd typecheck
-pnpm.cmd build
-pnpm.cmd test
+# 3) 运行全仓 TS 类型检查、构建与单测（53 passed / 9 test files：@weishu/core-engine 6 files / 26 passed + @weishu/web 3 files / 27 passed）
+pnpm.cmd typecheck; pnpm.cmd build; pnpm.cmd test
 
 # 4) 本地启动 Web 开发预览（完全离线加载本地 data/dist/bundle.json，零外网请求）
 pnpm.cmd --filter @weishu/web dev --port 5173
 ```
 
-### 3. 已落盘官方数据基线
-- **数据版本**：`act3autochess` / `V3_1_1`（`VersionControl:80.4.0`）
+### 3. 已落盘官方数据与流派基线
+- **数据版本**：`act3autochess` / `V3_1_1`（`VersionControl:80.4.0`，`bundleVersion: 2026.12.29.V3_1_1`）
 - **离线归档**：`data/snapshots/act3autochess_V3_1_1/`（`meta.json`, `stronghold_raw.json`, `characters_subset.json`）
-- **静态产物**：`data/dist/bundle.json`（382 KB）与 `data/dist/manifest.json`
-- **SHA-256**：`74be00a79b7f239d9e2b8d0622148b8898122d3395182dcd46a5b96297629eb1`
-- **数据规模**：26 盟约（10 核心 + 9 战斗附加 + 3 整备附加 + 4 特殊免疫 Ban）、156 干员（142 商店固定 + 12 DIY 槽 + 2 隐藏策略）、70 装备（含变形同构体 + 18 盟约转职装备 + 5 检索装备）、26 模式、61 策略。
+- **静态产物**：`data/dist/bundle.json`（405,432 bytes / ~396 KB）、`data/dist/manifest.json`、`data/dist/funasr_hotword.txt`（422 条热词）
+- **SHA-256**：`bb2be24a5951799745b62e2593d31c3bd524ea42fef9901691edc9aa31c5ed87`
+- **数据规模**：26 模式、26 盟约（10 核心 + 9 战斗附加 + 3 整备附加 + 4 特殊免疫 Ban）、156 干员（142 商店固定 + 12 DIY 槽 + 2 隐藏策略）、70 装备（含变形同构体 + 18 盟约转职装备 + 5 检索装备）、61 策略、**3 张已校验流派卡**（`data/archetypes/act3autochess/`：`siheyuan_sargon_skillful.json`、`siracusa_lappland_swarm.json` 2 张 `verified` + `kjerag_swift_snhunt_tocka.json` 1 张 `theorycrafted`）。
 
 ---
 
@@ -68,28 +67,37 @@ pnpm.cmd --filter @weishu/web dev --port 5173
    - **DPS 面板（`dpsHelpers.ts` / `DpsCalculatorPanel.tsx`）**：修复 `parseNumberList` 尾随/前导逗号被解析为 `0` 归零乘区的问题，补充有限数校验防 `NaN`/`Infinity`，并补齐真实 `bundle` 攻速/攻击 `buffBlackboard` 键映射与叠层面板联动同步；
    - **检索与推荐面板（`RetrievalPanel.tsx` / `RecommendPanel.tsx` / `recommendHelpers.ts`）**：补齐从节点详情跳转自动切至 `reverse` 子页与 G6 画布链路高亮/一键清除闭环；核验空 API Key 严格零 `fetch` 离线门禁、修复 `buildChatCompletionsUrl` 重复后缀边界，并解决 396px 抽屉与 Mobile `390×844` BottomSheet 横向溢出。
 
+4. **M3 词典对齐与跨端回归修复**：
+   - 修正 `data/overrides/slang_dict.json` 中 4 个历史错配 `charId`（`圣聆初雪`/`异格初雪` → `char_1046_sbell2`、`青枳` → `char_488_buildr`、`渡桥` → `char_4147_mitm`），并补充方舟卫戍常用黑话与 ASR 谐音条目（100% 校验对齐 `bundle.json`）；
+   - 将 `apps/web/src/graph/__tests__/builders.test.ts` 中 M2 遗留的空流派断言改造为显式构造 `emptyBundle = { ...bundle, archetypes: [] }`，在 `bundle.json` 合入 3 张真实流派卡后同时保留空流派降级回归覆盖。
+
 ---
 
 ## 四、当前断点与下一步续接指令
 
-- **当前断点**：**M0 + M1 + M2 已 100% 验收闭环**。
-  - **全仓静态与单测全绿**：`pnpm.cmd typecheck`（0 error across `@weishu/shared-types` / `@weishu/core-engine` / `@weishu/web`）、`pnpm.cmd build`（`vite build` 2875 modules，0 error）、`pnpm.cmd test`（**53 passed**：`packages/core-engine` 6 files / 26 passed + `apps/web` 3 files / 27 passed，含 `builders.test.ts` 9 + `store.test.ts` 5 + `panelsHelpers.test.ts` 13）、`pytest`（**10 passed**）。
-  - **双端交互与离线红线实测通过**（无头 Chrome CDP，PC 桌面端 + Mobile `390×844`）：**0 console errors / 0 page exceptions / 0 failed requests / 0 external network requests**；四合院（`灵巧 126 层`）一键推至 DPS 面板实时更新（`74 → 177`，30fps `34 帧 / 1.133s`，物理防御与法抗曲线无 `NaN`）、白/金华法琳降次红警（`105 → 84`，净亏 `21`）、L6 反向多步链式检索高亮 G6 画布与清除、推荐面板 10 核心盟约入口与 `theorycrafted` 开关及空 API Key 离线门禁均已实测通过。
-  - **M2 完整交付产物**：
-    - Phase 1：`apps/web/src/platform/`、`apps/web/src/store/`、`apps/web/src/graph/`、`apps/web/src/components/`、`apps/web/src/panels/contracts.ts`；
-    - Phase 2：`apps/web/src/panels/StackingCalculatorPanel.tsx` + `stackingPresets.ts`、`DpsCalculatorPanel.tsx` + `dpsHelpers.ts`、`RetrievalPanel.tsx` + `retrievalHelpers.ts`、`RecommendPanel.tsx` + `recommendHelpers.ts`、`apps/web/src/panels/__tests__/panelsHelpers.test.ts`。
-- **下一步目标（M3：社区攻略离线采集与提炼流水线，依据 [WORK_PLAN.md](./WORK_PLAN.md) 第 6 章）**：
-  1. **版本水位线一等公民与 Diff 驱动**：在 `pipeline/config/` 落地 `patch_watermark.yaml`（`patch_effective_date`、`grace_window_hours`、`allow_pinned_errata_rescan`、`major_changelog_summary`、`changed_entities`）与 `sources.yaml`（B站白名单 UP 主、NGA 版块 `fid`、限流参数），并实现 `weishu_pipeline diff` 自动比对历史快照产出变动实体与标废列表。
-  2. **多源混合采集器（`pipeline/collectors/`）**：
-     - `bilibili.py`：WBI 签名 + Cookie/限流防 `-352/-412`，按 L0（水位线硬截断 + 收藏/播放比）→ L1（官方 AI 总结）→ L2（官方字幕优先 + `yt-dlp -f 30216` 64kbps m4a 音频 + 简介/UP 主置顶勘误评论/Opus 长图）分层采集；
-     - `nga.py`：`thread.php` / `read.php` + `__output=11` JSON 直出（限流时自动降级 HTML 解析）；
-     - `heybox_share.py`（+ 轻量浏览器导出收件箱）：仅解析用户提供的小黑盒分享链接 H5 `initial_state` 与原图，严禁硬磕全站 `hkey`。
-  3. **多模态转写与低成本 LLM 漏斗提炼（`pipeline/extractors/`）**：
-     - `asr_funasr.py`：从官方 `bundle.json` 自动导出全量干员/盟约/装备/策略热词表 `hotword.txt`，驱动本地 FunASR 转写；
-     - `vlm_image.py`：仅对高价值一图流/站位表长图按需调用 VLM；
-     - `llm_deepseek.py`：基于 `openai` 兼容接口实现 L1 轻量判重打分与 L2 Structured Outputs / JSON Mode 精抽（注入 `patch_effective_date` 与 `major_changelog_summary`，强制输出 `outdated_content_detected` 与 `evidence_quotes`）。
-  4. **L3 确定性防幻觉校验与静态包合入（`pipeline/validators/` + `build`）**：
-     - 落地 `data/overrides/slang_dict.json` 黑话/ASR 谐音归一化词典、受控实体 ID 白名单校验、第一盟约与解包 `blackboard` 真值强覆写、同流派多源融合（保留 `sources[].conflictNote`），输出标准 `ArchetypeCard` 写入 `data/archetypes/` 并合入 `data/dist/bundle.json`（与前端 `RecommendPanel` 无缝联动）。
-  5. **离线可回归测试与低成本验证**：在 `pipeline/tests/` 补齐水位线旧样本 100% 拦截、黑话归一化与幻觉拦截、多源融合与 `bundle.json` Schema 契约测试（纯离线 fixture 驱动，不依赖实时外网）。
-- **新会话一键续接指令（进入 M3）**：
-  > 「请先阅读 `docs/CHECKPOINT.md`、`docs/WORK_PLAN.md`（重点第 6 章与第 3.2 节 `ArchetypeCard` Schema）和 `docs/DEV_ENVIRONMENT.md`。当前 M0+M1+M2 已 100% 闭环（53 TS + 10 Python 单测全绿），现在正式启动 **M3：社区攻略离线采集与提炼流水线**。请先检查 `pipeline/` 现有结构与依赖，拆解 M3 实施计划（优先落地 `patch_watermark.yaml` + `diff`、`slang_dict.json` + L3 防幻觉校验器、`llm_deepseek.py` 漏斗与 B站/NGA/小黑盒采集器及离线 pytest 回归集），遵循 `DEV_ENVIRONMENT.md` 多通道低打扰协作纪律开始推进。」
+- **当前断点**：**M0 + M1 + M2 + M3 已 100% 验收闭环**（操作运行手册详见 [M3_PIPELINE_GUIDE.md](./M3_PIPELINE_GUIDE.md)）。
+  - **全仓静态与自动化单测全绿（163/163 passed）**：
+    - Python `pipeline\.venv\Scripts\pytest.exe -v pipeline\tests`：**110/110 passed**（7 个测试文件：`test_bundle.py` 10、`test_cli_e2e.py` 14、`test_collector_bilibili.py` 18、`test_collectors_nga_heybox.py` 18、`test_extractors.py` 21、`test_validators.py` 21、`test_watermark_diff.py` 8）；
+    - TypeScript `pnpm.cmd typecheck`（0 errors across `@weishu/shared-types` / `@weishu/core-engine` / `@weishu/web`）、`pnpm.cmd build`（0 errors）、`pnpm.cmd test`：**53/53 passed**（9 个测试文件：`@weishu/core-engine` 6 files / 26 passed + `@weishu/web` 3 files / 27 passed）。
+  - **真实流派端到端浏览器验收与安全合规审计通过**（`http://localhost:5173/`，`1440×960`）：
+    - **0 console errors / 0 page exceptions / 0 failed requests / 0 external network requests**；
+    - `RecommendPanel` 真实加载 3 张已校验流派卡：关闭 `包含理论构筑 (theorycrafted)` 显示 2 张 `实战已验` 卡（`四合院灵巧萨尔贡叠层流` 83.7、`叙拉古荒芜拉普兰德群叠流` 81.8，`已过滤: 1`）并支持 5 维透明评分条展开；开启开关显示第 3 张 `迅捷雪猎冻河机关枪`（66.0，带 `理论构筑·降权` 紫标与 `局外预设` 提示）；
+    - 点选 Ban `乌萨斯` 后，`迅捷雪猎冻河机关枪` 即时移入 `被 Ban 阻塞流派 (1)` 并精确提示 `缺失盟约：乌萨斯`、`缺失干员：冻河` 与 `平滑转阵` 目标；点击 `切入思维导图` 无缝渲染纯 Canvas G6 v5 五分支导图（29 节点）；
+    - 安全与合规审计通过：0 硬编码 API Key/Cookie/Secret（仅环境变量引用 `BILI_COOKIE`/`NGA_COOKIE`/`DEEPSEEK_API_KEY`/`VLM_API_KEY`），小黑盒零 Native `hkey` 爬取，水位线旧样本拦截率 100%。
+  - **M3 完整交付产物**：
+    - 配置与基座：`pipeline/config/patch_watermark.yaml`、`pipeline/config/sources.yaml`、`pipeline/src/weishu_pipeline/{paths.py,m3_models.py,patch_diff.py,build_bundle.py,cli.py}`；
+    - 采集/提取/校验模块：`pipeline/src/weishu_pipeline/collectors/{bilibili.py,nga.py,heybox_share.py,userscript/weishu_heybox_exporter.user.js}`、`extractors/{asr_funasr.py,vlm_image.py,llm_deepseek.py}`、`validators/{normalizer.py,anti_hallucination.py,merger.py}`；
+    - 数据与文档：`data/overrides/slang_dict.json`、`data/archetypes/act3autochess/*.json`（3 张种子卡）、`data/dist/{bundle.json,manifest.json,funasr_hotword.txt}`、`docs/M3_PIPELINE_GUIDE.md`。
+- **下一步目标（M4：双端独立安装包与热更新，依据 [WORK_PLAN.md](./WORK_PLAN.md) 第 2.1 / 3.3 / 5.2 / 8.1 节）**：
+  1. **Windows 桌面壳工程（`apps/desktop/` — Tauri 2.0 `.exe`）**：
+     - 初始化 Tauri 2.0 壳工程复用 `apps/web` 构建产物（WebView2），集成原生 `fs` / `dialog` / `http`（或安全 fetch）插件，配置窗口尺寸、小窗贴边与快捷键置顶能力，目标安装包体控制在实际轻量区间（~5–10 MB）。
+  2. **Android 移动壳工程（`apps/mobile/` — Capacitor `.apk`）**：
+     - 初始化 Capacitor Android 工程挂载 `apps/web` 构建产物，配置标准 Gradle 构建、安全区 `env(safe-area-inset-*)`、`text-size-adjust: 100%` 防 OEM 字体缩放破坏布局，目标 `.apk` 包体轻量可控（~8–15 MB）。
+  3. **双端 `PlatformAdapter` 原生实现与离线热更新闭环**：
+     - 补齐 `apps/web/src/platform/` 下 Tauri 2.0 与 Capacitor 适配器实现（`readBundle`、`writeBundle`、`pickLocalFile`、`fetchText`、`copyText`）；
+     - 完整落地内嵌兜底包启动 → 「一键检查热更」（拉取 `manifest.json` 对比 `bundleVersion` → 下载 `bundle.json` → 校验 `SHA-256` 与 `schemaVersion` → 原子落盘 `appDataDir` / `Directory.Data` 并零重启重载引擎与图谱）；
+     - 完整落地纯断网「手动导入本地 `.json` 数据包」链路与干员/装备图标本地缓存策略，确保飞行模式完全离线可用。
+  4. **双端打包构建与断网实测验收**：
+     - 在本机验证 Windows `.exe`（NSIS/便携产物）与 Android `.apk` 构建流程，执行断网/飞行模式、热更替换、本地 JSON 导入与全仓单测回归验收。
+- **新会话一键续接指令（进入 M4）**：
+  > 「请先阅读 `docs/CHECKPOINT.md`、`docs/WORK_PLAN.md`（重点第 2.1、3.3、5.2、8.1 节）和 `docs/DEV_ENVIRONMENT.md`。当前 M0+M1+M2+M3 已 100% 闭环（110 Python + 53 TS = 163/163 单测全绿，`bundle.json` 已合入 3 张流派卡，SHA-256 `bb2be24a5951799745b62e2593d31c3bd524ea42fef9901691edc9aa31c5ed87`），现在正式启动 **M4：双端独立安装包与热更新（Tauri 2.0 `.exe` + Capacitor `.apk`）**。请先检查本机 Rust/Cargo、Android SDK/JDK/Gradle 工具链现状以及 `apps/web/src/platform/` 现有适配器接口，制定 M4 实施计划并推进双端壳工程、原生 `PlatformAdapter`、SHA-256 热更新与断网本地导入闭环。」

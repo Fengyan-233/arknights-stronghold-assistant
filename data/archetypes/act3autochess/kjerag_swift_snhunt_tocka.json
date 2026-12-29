@@ -1,0 +1,258 @@
+{
+  "archetypeId": "kjerag_swift_snhunt_tocka",
+  "title": "迅捷雪猎冻河机关枪",
+  "origin": "manual",
+  "verificationStatus": "theorycrafted",
+  "pregameRequirements": [
+    "必须本人持有冻河（char_4244_tocka）并在局外预设中手动切换为 2 技能【意欲呼啸之心】（商店默认携带 3 技能无法触发自动开技取消后摇闭环）",
+    "推荐雪猎（char_4211_snhunt）局外准备 2 技能【风雪连弩】专三（10 SP）并在前期尽早合精锐保模组练度"
+  ],
+  "relatedArchetypeIds": [
+    "siheyuan_sargon_skillful",
+    "siracusa_lappland_swarm"
+  ],
+  "banBranches": [
+    {
+      "branchName": "分支A：精准存活完全体",
+      "extraBans": [],
+      "earlyMidPlan": "前期顺带凑 3 精准补远程加攻与破甲；4本以陨星为迅捷锚点寻呼捞W + 灵知特刷合精锐雪猎，5本乌萨斯低阶锚点定向捞冻河。",
+      "stackers": [
+        "char_4211_snhunt",
+        "char_174_slbell",
+        "char_113_cqbw",
+        "char_4244_tocka"
+      ],
+      "searchAnchors": [
+        "char_219_meteo",
+        "char_4207_branch"
+      ],
+      "pivotTargets": [
+        "siheyuan_sargon_skillful"
+      ]
+    },
+    {
+      "branchName": "分支B：精准被Ban缩池分支",
+      "extraBans": [
+        "preciShip"
+      ],
+      "earlyMidPlan": "放弃精准分支，改用 3 阶青枳贴身站位双叠雪猎/初雪，4本直奔W+灵知双核，吃缩池红利速捞 5 阶冻河+圣聆初雪+凛御银灰。",
+      "stackers": [
+        "char_488_buildr",
+        "char_174_slbell",
+        "char_113_cqbw",
+        "char_1045_svash2"
+      ],
+      "searchAnchors": [
+        "char_219_meteo",
+        "char_199_yak",
+        "char_4207_branch"
+      ],
+      "pivotTargets": [
+        "siheyuan_sargon_skillful"
+      ]
+    },
+    {
+      "branchName": "分支C：缺冻河或无局外2技能兜底",
+      "extraBans": [
+        "ursusShip"
+      ],
+      "earlyMidPlan": "严禁强等残缺机关枪，直接依托前期已叠好的高额谢拉格层数与初雪/灵知骨架，在 5~6 本无缝转向传统 6 谢拉格冻结叠层流或妮芙迅捷流。",
+      "stackers": [
+        "char_174_slbell",
+        "char_1046_sbell2",
+        "char_1045_svash2"
+      ],
+      "searchAnchors": [
+        "char_199_yak"
+      ],
+      "pivotTargets": [
+        "siheyuan_sargon_skillful",
+        "siracusa_lappland_swarm"
+      ]
+    }
+  ],
+  "meta": {
+    "seasonId": "act3autochess",
+    "patchVersion": "V3_1_1",
+    "patchEffectiveDate": "2026-12-02T16:00:00+08:00",
+    "applicableModes": [
+      "mode_multi_normal",
+      "mode_multi_hard",
+      "mode_multi_abyss"
+    ],
+    "status": "active",
+    "confidence": 0.84,
+    "freshnessWeight": 1.0
+  },
+  "banConstraints": {
+    "mustAliveBonds": [
+      "kjeragShip",
+      "ursusShip",
+      "swiftShip"
+    ],
+    "mustAliveUnits": [
+      "char_4211_snhunt",
+      "char_4244_tocka",
+      "char_174_slbell",
+      "char_113_cqbw"
+    ],
+    "favorableBans": [
+      "yanShip",
+      "iberiaShip",
+      "egirShip"
+    ],
+    "pivotTargets": [
+      "siheyuan_sargon_skillful",
+      "siracusa_lappland_swarm"
+    ]
+  },
+  "startupAndEconomy": {
+    "recommendedStrategies": [
+      "band_kjerag",
+      "band_kjerag2",
+      "band_ursus"
+    ],
+    "recommendedDiyUnits": [
+      "char_4211_snhunt",
+      "char_4244_tocka"
+    ],
+    "earlyTransition": "1~3阶谢拉格侧抓角峰/雪猎（尽早合精锐保专三模组）/耶拉/极光，迅捷侧抓陨星/波登可/青枳（贴身双叠雪猎与初雪）；3阶初雪为唯一谢拉格+迅捷双栖枢纽。",
+    "levelingRhythm": "4本以陨星为迅捷第一盟约锚点捞W（冲40层全员回15 SP启动线），配合灵知特刷谢拉格；5本以折桠/烈夏等乌萨斯第一盟约锚点定向捞冻河+圣聆初雪+凛御银灰。"
+  },
+  "stackingEngine": {
+    "primaryBonds": [
+      "kjeragShip",
+      "swiftShip"
+    ],
+    "secondaryBonds": [
+      "ursusShip",
+      "preciShip"
+    ],
+    "coreUnits": [
+      {
+        "charId": "char_4211_snhunt",
+        "preferRank": "elite",
+        "role": "stacker",
+        "note": "2阶机关枪主C，2技能10~14 SP瞬发连弩+裂云兽3秒寒冷，需≥40层迅捷或转职迅捷启动永动"
+      },
+      {
+        "charId": "char_4244_tocka",
+        "preferRank": "elite",
+        "role": "stacker",
+        "note": "5阶核心（第一盟约乌萨斯），局外手切2技能取消雪猎自动开技后摇，同时叠乌萨斯+迅捷（kill_count:2待局内实测核验）"
+      },
+      {
+        "charId": "char_174_slbell",
+        "preferRank": "elite",
+        "role": "stacker",
+        "note": "3阶唯一谢拉格+迅捷双栖枢纽，攻击范围冻结叠谢拉格（白+1/16，金+2/32），与雪猎形成冻结正反馈"
+      },
+      {
+        "charId": "char_113_cqbw",
+        "preferRank": "elite",
+        "role": "stacker",
+        "note": "4阶纯迅捷叠层引擎，持续叠加稳定+12/精锐+24迅捷层数，加速迈过40→229层100%永动线"
+      },
+      {
+        "charId": "char_1045_svash2",
+        "preferRank": "elite",
+        "role": "cap_mult",
+        "note": "5阶谢拉格上限增幅（自身及身前一格+75%/精锐+150%），放大初雪与圣聆初雪叠层上限"
+      }
+    ],
+    "positionTopology": [
+      {
+        "fromCharId": "char_488_buildr",
+        "toCharId": "char_4211_snhunt",
+        "relation": "back_of"
+      },
+      {
+        "fromCharId": "char_1045_svash2",
+        "toCharId": "char_174_slbell",
+        "relation": "front_of"
+      }
+    ]
+  },
+  "transferAndRetrieval": {
+    "transfers": [
+      {
+        "carrierCharId": "char_4211_snhunt",
+        "equipId": "chess_item_3_04_e_a",
+        "targetBondId": "swiftShip"
+      }
+    ],
+    "retrievalChains": [
+      {
+        "anchorCharId": "char_219_meteo",
+        "tool": "pager_module",
+        "targetLevelL": 4,
+        "targetCharIds": [
+          "char_113_cqbw"
+        ],
+        "note": "陨星第一盟约为迅捷，4本寻呼模块高概率定向捞W加速冲40层迅捷"
+      },
+      {
+        "anchorCharId": "char_4207_branch",
+        "tool": "comm_device",
+        "targetLevelL": 5,
+        "targetCharIds": [
+          "char_4244_tocka"
+        ],
+        "note": "冻河第一盟约为乌萨斯而非迅捷！5本必须以折桠/烈夏等乌萨斯锚点定向捞冻河"
+      },
+      {
+        "anchorCharId": "char_199_yak",
+        "tool": "pager_module",
+        "targetLevelL": 5,
+        "targetCharIds": [
+          "char_1046_sbell2",
+          "char_1045_svash2"
+        ],
+        "note": "角峰第一盟约为谢拉格，5本寻呼定向补圣聆初雪与凛御银灰"
+      }
+    ],
+    "keyFusions": [
+      "chess_item_6_03_e_a",
+      "chess_item_6_08_e_a"
+    ]
+  },
+  "terminalCarries": {
+    "mainCarries": [
+      "char_4211_snhunt",
+      "char_1046_sbell2"
+    ],
+    "subCarries": [
+      "char_4116_blkkgt",
+      "char_4146_nymph"
+    ],
+    "substitutes": {
+      "char_4244_tocka": [
+        "char_4116_blkkgt",
+        "char_4146_nymph"
+      ]
+    },
+    "requires9PopDoc": false
+  },
+  "pitfallsAndCounters": {
+    "pitfalls": [
+      "隐形核心 Ban 陷阱：冻河唯一核心盟约是【乌萨斯】而非【迅捷】，即使谢拉格与迅捷全活，只要乌萨斯被 Ban 冻河即移出牌库。",
+      "冻河商店默认携带 3 技能，未在局外手动切换为 2 技能【意欲呼啸之心】时严禁强玩机关枪，应立即转向传统 6 谢拉格冻结流。",
+      "雪猎本体不带【迅捷】，启动永动需将迅捷叠至 ≥ 40 层解锁全员回 15 SP（或用变形同构体+迅捷作战粮提前转职）。",
+      "冻河叠层特质 blackboard 含 kill_count: 2，是否每 2 杀判定 1 次标记仍待局内实测核验。"
+    ],
+    "bossCounters": [
+      {
+        "tip": "面对免冻结 Boss 时依托雪猎高频 2 技能连弩、精准破甲与 6 谢拉格基础增伤补足直伤，并靠妮芙/圣聆初雪补控场。"
+      }
+    ]
+  },
+  "sources": [
+    {
+      "platform": "agent_synthesis",
+      "author": "Stronghold Strategist §9.4",
+      "title": "迅捷-雪猎-冻河-谢拉格（雪猎冻河机关枪）启发式理论构筑推演",
+      "url": "https://prts.wiki/w/卫戍协议·规程",
+      "publishedAt": "2026-12-04T12:00:00+08:00"
+    }
+  ]
+}

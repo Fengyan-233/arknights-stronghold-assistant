@@ -1,0 +1,182 @@
+{
+  "archetypeId": "siracusa_lappland_swarm",
+  "title": "叙拉古荒芜拉普兰德群叠流",
+  "origin": "manual",
+  "verificationStatus": "verified",
+  "relatedArchetypeIds": [
+    "siheyuan_sargon_skillful",
+    "kjerag_swift_snhunt_tocka"
+  ],
+  "meta": {
+    "seasonId": "act3autochess",
+    "patchVersion": "V3_1_1",
+    "patchEffectiveDate": "2026-12-02T16:00:00+08:00",
+    "applicableModes": [
+      "mode_multi_funny",
+      "mode_multi_normal",
+      "mode_multi_hard",
+      "mode_multi_abyss"
+    ],
+    "status": "active",
+    "confidence": 0.94,
+    "freshnessWeight": 1.0
+  },
+  "banConstraints": {
+    "mustAliveBonds": [
+      "siracusaShip"
+    ],
+    "mustAliveUnits": [
+      "char_1038_whitw2",
+      "char_427_vigil",
+      "char_358_lisa"
+    ],
+    "favorableBans": [
+      "yanShip",
+      "victoriaShip",
+      "iberiaShip"
+    ],
+    "pivotTargets": [
+      "siheyuan_sargon_skillful",
+      "kjerag_swift_snhunt_tocka"
+    ]
+  },
+  "startupAndEconomy": {
+    "recommendedStrategies": [
+      "band_siracusa",
+      "band_bond",
+      "band_amiya"
+    ],
+    "recommendedDiyUnits": [
+      "char_1038_whitw2",
+      "char_358_lisa"
+    ],
+    "earlyTransition": "1~3阶围绕拉普兰德、奥斯塔（白嫖免费刷新）、忍冬与伺夜（弱点伤害+击倒双叠叙拉古/精准）稳血过渡，配合复奏与安洁莉娜吃刷新红利。",
+    "levelingRhythm": "3~4本攒免费刷新次稳住血线并抓斥罪/安洁莉娜，5本拿铃兰放在忍冬身后持续触发获得时+6层，速上6本合精锐荒芜拉普兰德开启全叙拉古群叠。"
+  },
+  "stackingEngine": {
+    "primaryBonds": [
+      "siracusaShip"
+    ],
+    "secondaryBonds": [
+      "preciShip",
+      "arcaneShip"
+    ],
+    "coreUnits": [
+      {
+        "charId": "char_1038_whitw2",
+        "preferRank": "elite",
+        "role": "grant_stacker",
+        "note": "6阶核心，晋升精锐后赋予全体【叙拉古】干员击倒叠加叙拉古特质（单人+4/上限40），场上叙拉古越多收益越爆炸"
+      },
+      {
+        "charId": "char_427_vigil",
+        "preferRank": "elite",
+        "role": "stacker",
+        "note": "3阶前期主力，弱点伤害打通高低甲，击倒同步叠加【叙拉古】【精准】"
+      },
+      {
+        "charId": "char_358_lisa",
+        "preferRank": "either",
+        "role": "stacker",
+        "note": "5阶休整触发器，每回合进入休整期自动再触发身前一格干员的“获得时”效果（适配忍冬+6层）"
+      },
+      {
+        "charId": "char_4026_vulpis",
+        "preferRank": "elite",
+        "role": "stacker",
+        "note": "3阶获得时自身所属盟约+6（无需激活），站铃兰身前每回合白嫖稳定叙拉古层数"
+      },
+      {
+        "charId": "char_4179_monstr",
+        "preferRank": "elite",
+        "role": "cap_mult",
+        "note": "周围八格叠层上限+30%/精锐+60%，配叙拉古正装转职后可同时吃满荒芜拉普兰德群叠特质"
+      }
+    ],
+    "positionTopology": [
+      {
+        "fromCharId": "char_358_lisa",
+        "toCharId": "char_4026_vulpis",
+        "relation": "front_of"
+      },
+      {
+        "fromCharId": "char_4179_monstr",
+        "toCharId": "char_1038_whitw2",
+        "relation": "around_8"
+      }
+    ]
+  },
+  "transferAndRetrieval": {
+    "transfers": [
+      {
+        "carrierCharId": "char_4179_monstr",
+        "equipId": "chess_item_3_01_e_a",
+        "targetBondId": "siracusaShip"
+      }
+    ],
+    "retrievalChains": [
+      {
+        "anchorCharId": "char_140_whitew",
+        "tool": "pager_module",
+        "targetLevelL": 6,
+        "targetCharIds": [
+          "char_1038_whitw2",
+          "char_358_lisa"
+        ],
+        "note": "拉普兰德第一盟约为叙拉古，6本寻呼模块高效捞荒芜拉普兰德与铃兰"
+      },
+      {
+        "anchorCharId": "char_427_vigil",
+        "tool": "comm_device",
+        "targetLevelL": 5,
+        "targetCharIds": [
+          "char_358_lisa",
+          "char_4037_demetr"
+        ],
+        "note": "伺夜第一盟约为叙拉古，5本简易通讯机定向找铃兰与贝洛内"
+      }
+    ],
+    "keyFusions": [
+      "chess_item_6_03_e_a",
+      "chess_item_6_10_e_a"
+    ]
+  },
+  "terminalCarries": {
+    "mainCarries": [
+      "char_1038_whitw2",
+      "char_4037_demetr"
+    ],
+    "subCarries": [
+      "char_427_vigil",
+      "char_4065_judge"
+    ],
+    "substitutes": {
+      "char_4037_demetr": [
+        "char_4065_judge",
+        "char_427_vigil"
+      ]
+    },
+    "requires9PopDoc": false
+  },
+  "pitfallsAndCounters": {
+    "pitfalls": [
+      "荒芜拉普兰德仅在晋升【精锐】后才会将叠层特质扩散给全体【叙拉古】干员（仅过滤 siracusaShip，不会发给仅共享奥术的非叙拉古干员），必须优先凑齐 3 张合精锐。",
+      "铃兰仅触发身前一格的“获得时”效果，切勿把需要击倒触发的伺夜放错位置，应把忍冬或拉普兰德放铃兰身前。",
+      "标准模拟（mode_multi_funny）中叙拉古完全存活且无灵巧竞争，是新手高胜率首选骨架。"
+    ],
+    "bossCounters": [
+      {
+        "tip": "伺夜自带弱点伤害且贝洛内/斥罪按叙拉古总层数线性加攻，后期配合汲取者之镰与荒芜拉普兰德全图清杂即可碾压高难波次。"
+      }
+    ]
+  },
+  "sources": [
+    {
+      "platform": "prts",
+      "author": "Stronghold Truth Audit",
+      "title": "卫戍协议·规程 V3_1_1 荒芜拉普兰德精锐群叠机制（garrison_79_b -> garrison_145_a）核验",
+      "url": "https://prts.wiki/w/卫戍协议·规程",
+      "publishedAt": "2026-12-03T18:00:00+08:00"
+    }
+  ]
+}

@@ -1,0 +1,209 @@
+{
+  "archetypeId": "siheyuan_sargon_skillful",
+  "title": "四合院灵巧萨尔贡叠层流",
+  "origin": "manual",
+  "verificationStatus": "verified",
+  "relatedArchetypeIds": [
+    "siracusa_lappland_swarm",
+    "kjerag_swift_snhunt_tocka"
+  ],
+  "meta": {
+    "seasonId": "act3autochess",
+    "patchVersion": "V3_1_1",
+    "patchEffectiveDate": "2026-12-02T16:00:00+08:00",
+    "applicableModes": [
+      "mode_multi_normal",
+      "mode_multi_hard",
+      "mode_multi_abyss"
+    ],
+    "status": "active",
+    "confidence": 0.96,
+    "freshnessWeight": 1.0
+  },
+  "banConstraints": {
+    "mustAliveBonds": [
+      "sargonShip",
+      "skillfulShip",
+      "kjeragShip"
+    ],
+    "mustAliveUnits": [
+      "char_4058_pepe",
+      "char_1045_svash2",
+      "char_171_bldsk",
+      "char_002_amiya"
+    ],
+    "favorableBans": [
+      "iberiaShip",
+      "egirShip",
+      "ursusShip"
+    ],
+    "pivotTargets": [
+      "siracusa_lappland_swarm",
+      "kjerag_swift_snhunt_tocka"
+    ]
+  },
+  "startupAndEconomy": {
+    "recommendedStrategies": [
+      "band_pepe",
+      "band_sargon",
+      "band_damaztic"
+    ],
+    "recommendedDiyUnits": [
+      "char_4058_pepe",
+      "char_1045_svash2"
+    ],
+    "earlyTransition": "1~3阶优先拿萨尔贡（艾丝黛尔/泡泡/莎草/至简）与灵巧（卡达/霜叶/云迹）稳血打工，保留简易通讯机与寻呼模块不乱交。",
+    "levelingRhythm": "4本找白华法琳与异客/森蚺稳场，5本集中搜佩佩+凛御银灰+阿米娅构成四合院闭环，叠层成型后上6本补真言与变形同构体。"
+  },
+  "stackingEngine": {
+    "primaryBonds": [
+      "sargonShip",
+      "skillfulShip"
+    ],
+    "secondaryBonds": [
+      "kjeragShip",
+      "lethaniaShip"
+    ],
+    "coreUnits": [
+      {
+        "charId": "char_4058_pepe",
+        "preferRank": "elite",
+        "role": "stacker",
+        "note": "自身与身后一格双独立叠层特质（白1/9，精锐2/18），吃转职与外挂增幅放大全队叠层"
+      },
+      {
+        "charId": "char_1045_svash2",
+        "preferRank": "elite",
+        "role": "cap_mult",
+        "note": "V3_1_1热修后自身及身前一格【谢拉格】【灵巧】上限+75%/精锐+150%，站佩佩身后兼吃佩佩回叠"
+      },
+      {
+        "charId": "char_171_bldsk",
+        "preferRank": "normal",
+        "role": "grant_stacker",
+        "note": "严禁默认合金！搭配双精锐阿米娅与薇薇安娜时，白华法琳(1/7)实测105层高于金华法琳(2/14)的84层（降次净亏21层）"
+      },
+      {
+        "charId": "char_002_amiya",
+        "preferRank": "elite",
+        "role": "extra_pierce",
+        "note": "身前一格触发次数+1/精锐+2且突破上限，推荐双精锐阿米娅朝向佩佩"
+      },
+      {
+        "charId": "char_4098_vvana",
+        "preferRank": "elite",
+        "role": "cap_add",
+        "note": "可选外挂：佩佩转职莱塔尼亚后全图同盟约上限+7/精锐+14，显著抬高白华法琳结算基数"
+      }
+    ],
+    "positionTopology": [
+      {
+        "fromCharId": "char_1045_svash2",
+        "toCharId": "char_4058_pepe",
+        "relation": "front_of"
+      },
+      {
+        "fromCharId": "char_4058_pepe",
+        "toCharId": "char_1045_svash2",
+        "relation": "back_of"
+      },
+      {
+        "fromCharId": "char_171_bldsk",
+        "toCharId": "char_4058_pepe",
+        "relation": "front_of"
+      },
+      {
+        "fromCharId": "char_002_amiya",
+        "toCharId": "char_4058_pepe",
+        "relation": "front_of"
+      }
+    ]
+  },
+  "transferAndRetrieval": {
+    "transfers": [
+      {
+        "carrierCharId": "char_4058_pepe",
+        "equipId": "chess_item_4_09_e_a",
+        "targetBondId": "lethaniaShip"
+      },
+      {
+        "carrierCharId": "char_1045_svash2",
+        "equipId": "chess_item_2_04_e_a",
+        "targetBondId": "sargonShip"
+      }
+    ],
+    "retrievalChains": [
+      {
+        "anchorCharId": "char_127_estell",
+        "tool": "pager_module",
+        "targetLevelL": 5,
+        "targetCharIds": [
+          "char_4058_pepe"
+        ],
+        "note": "艾丝黛尔第一盟约为萨尔贡，5本寻呼定向捞佩佩"
+      },
+      {
+        "anchorCharId": "char_193_frostl",
+        "tool": "comm_device",
+        "targetLevelL": 5,
+        "targetCharIds": [
+          "char_171_bldsk",
+          "char_4058_pepe",
+          "char_1045_svash2"
+        ],
+        "note": "霜叶第一盟约为灵巧，5本通讯机同步检索华法琳/佩佩/凛御银灰"
+      },
+      {
+        "anchorCharId": "char_4134_cetsyr",
+        "tool": "comm_device",
+        "targetLevelL": 6,
+        "targetCharIds": [
+          "char_4134_cetsyr"
+        ],
+        "note": "6本魔王空集自检索100%必出自身，用于高上限局快速合精锐魔王补全核心层数"
+      }
+    ],
+    "keyFusions": [
+      "chess_item_6_03_e_a",
+      "chess_item_6_08_e_a"
+    ]
+  },
+  "terminalCarries": {
+    "mainCarries": [
+      "char_4058_pepe",
+      "char_4204_mantra"
+    ],
+    "subCarries": [
+      "char_4055_bgsnow",
+      "char_472_pasngr"
+    ],
+    "substitutes": {
+      "char_4204_mantra": [
+        "char_4055_bgsnow",
+        "char_472_pasngr"
+      ]
+    },
+    "requires9PopDoc": false
+  },
+  "pitfallsAndCounters": {
+    "pitfalls": [
+      "严禁默认将华法琳直接合金：在双精锐阿米娅+薇薇安娜组合下，白华法琳叠层上限 105 层高于金华法琳的 84 层（降次净亏 21 层）。",
+      "转职装备（如莱塔尼亚小鼓）不改变干员第一盟约，严禁把转职后的佩佩误当作莱塔尼亚定向检索锚点。",
+      "V3_1_1 热修后凛御银灰上限加成范围已扩展为【自身及身前一格】，保持凛御银灰在佩佩身后即可双向互吃。"
+    ],
+    "bossCounters": [
+      {
+        "tip": "面对高防御终局 Boss 时优先合成动能轰击弩，或依托高额灵巧攻速与萨尔贡叠层快速融化。"
+      }
+    ]
+  },
+  "sources": [
+    {
+      "platform": "prts",
+      "author": "Stronghold Truth Audit",
+      "title": "卫戍协议·规程 V3_1_1 四合院叠层拓扑与白/金华法琳实测核验",
+      "url": "https://prts.wiki/w/卫戍协议·规程",
+      "publishedAt": "2026-12-03T12:00:00+08:00"
+    }
+  ]
+}

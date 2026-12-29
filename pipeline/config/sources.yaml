@@ -1,0 +1,72 @@
+# Community guide collection sources & LLM/VLM extraction defaults.
+# SECURITY RULE: NEVER store API keys, tokens, or cookies in this file.
+# Reference environment variable names only (e.g. DEEPSEEK_API_KEY, BILI_COOKIE, NGA_COOKIE).
+
+bilibili:
+  # Placeholder whitelist: replace mid with real Bilibili UP UID and set enabled: true
+  whitelist_ups:
+    - mid: 0
+      name: "placeholder_up_1"
+      enabled: false
+      note: "Replace with verified Stronghold Protocol guide creator UID and set enabled: true"
+  search_keywords:
+    - "卫戍协议 规程"
+    - "卫戍协议 攻略"
+    - "卫戍协议 四合院"
+    - "卫戍协议 叠层"
+    - "卫戍协议 阵容"
+    - "卫戍协议 盟约"
+  min_duration_seconds: 120
+  min_fav_view_ratio: 0.015
+  min_coin_view_ratio: 0.005
+  min_views: 500
+  min_delay_seconds: 1.5
+  max_delay_seconds: 3.5
+  max_daily_quota: 80
+  cookie_env: "BILI_COOKIE"
+  user_agent: "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36"
+
+nga:
+  # Arknights subforum ("罗德岛战斗情报中心" / main board)
+  fid: -34587507
+  subforum_fids:
+    - -34587507
+  search_keywords:
+    - "卫戍协议"
+    - "规程"
+    - "四合院"
+    - "叠层"
+  output_format: 11
+  mobile_user_agent: "Nga_Official/90400 (Android 14; Mobile)"
+  min_delay_seconds: 2.0
+  max_delay_seconds: 4.5
+  max_daily_quota: 60
+  html_fallback_enabled: true
+  cookie_env: "NGA_COOKIE"
+
+heybox:
+  share_url_patterns:
+    - '^https?://api\.xiaoheihe\.cn/v3/bbs/app/api/web/share\?.*link_id=[\w-]+'
+    - '^https?://(?:www\.)?xiaoheihe\.cn/a/[\w-]+'
+    - '^https?://(?:www\.)?xiaoheihe\.cn/app/bbs/link/[\w-]+'
+  local_inbox_dir: "data/inbox"
+  playwright_enabled: true
+  max_daily_quota: 30
+
+llm:
+  base_url: "https://api.deepseek.com/v1"
+  api_key_env: "DEEPSEEK_API_KEY"
+  l1_model: "deepseek-chat"
+  l2_model: "deepseek-chat"
+  vlm_base_url: "https://api.deepseek.com/v1"
+  vlm_api_key_env: "VLM_API_KEY"
+  vlm_model: "deepseek-chat"
+  timeout_seconds: 60
+  max_retries: 3
+  max_tokens_per_run: 1500000
+  max_cny_budget_per_run: 15.0
+  l1_max_tokens: 512
+  l2_max_tokens: 4096
+  temperature: 0.1
+  input_price_per_1m_cny: 2.0
+  output_price_per_1m_cny: 3.0
