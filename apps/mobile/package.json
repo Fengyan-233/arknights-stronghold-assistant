@@ -1,0 +1,26 @@
+{
+  "name": "@weishu/mobile",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Stronghold Protocol (卫戍协议助手) Capacitor Android (.apk) shell",
+  "scripts": {
+    "typecheck": "node ./scripts/verify-android.mjs",
+    "test": "node ./scripts/verify-android.mjs",
+    "build": "node ./scripts/verify-android.mjs",
+    "sync:web": "node ./scripts/sync-web-assets.mjs",
+    "sync:cap": "cap sync android",
+    "build:apk:debug": "cd android && ./gradlew assembleDebug",
+    "build:apk:release": "cd android && ./gradlew assembleRelease"
+  },
+  "dependencies": {
+    "@capacitor/android": "^6.2.0",
+    "@capacitor/app": "^6.0.2",
+    "@capacitor/clipboard": "^6.0.2",
+    "@capacitor/core": "^6.2.0",
+    "@capacitor/filesystem": "^6.0.2"
+  },
+  "devDependencies": {
+    "@capacitor/cli": "^6.2.0"
+  }
+}

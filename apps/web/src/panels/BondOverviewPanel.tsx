@@ -6,6 +6,7 @@ import type {
 } from '@weishu/shared-types';
 import {
   CheckCircle2,
+  CloudDownload,
   Database,
   FileUp,
   GitBranch,
@@ -34,6 +35,7 @@ export interface BondOverviewPanelProps {
   onToggleWantBond: (bondId: string) => void;
   onImportCustomBundle: (raw: string) => Promise<void>;
   onResetBundleToEmbedded: () => Promise<void>;
+  onOpenDataUpdate?: () => void;
 }
 
 const TIERS: readonly UnitTier[] = [1, 2, 3, 4, 5, 6];
@@ -62,6 +64,7 @@ export function BondOverviewPanel({
   onToggleWantBond,
   onImportCustomBundle,
   onResetBundleToEmbedded,
+  onOpenDataUpdate,
 }: BondOverviewPanelProps) {
   const [importStatus, setImportStatus] = useState<{
     kind: 'idle' | 'loading' | 'success' | 'error';
@@ -294,6 +297,17 @@ export function BondOverviewPanel({
         </div>
 
         <div className="mt-2.5 flex flex-wrap gap-2">
+          {onOpenDataUpdate && (
+            <button
+              type="button"
+              onClick={onOpenDataUpdate}
+              className="inline-flex min-h-[38px] flex-1 items-center justify-center gap-1.5 rounded-lg border border-[#f59e0b]/45 bg-[#f59e0b]/15 px-3 py-1.5 text-xs font-medium text-[#f59e0b] transition hover:bg-[#f59e0b]/25"
+            >
+              <CloudDownload className="h-3.5 w-3.5" />
+              热更新 / 数据管理
+            </button>
+          )}
+
           <button
             type="button"
             disabled={importStatus.kind === 'loading'}

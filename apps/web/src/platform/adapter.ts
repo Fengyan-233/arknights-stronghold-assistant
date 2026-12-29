@@ -1,15 +1,24 @@
 /**
  * Thin cross-platform abstraction layer (WORK_PLAN §2.1).
- * Encapsulates exactly 5 primitives so business logic & engines stay platform-agnostic
- * across Web preview, Tauri 2.0 Windows (.exe), and Capacitor Android (.apk).
+ * Encapsulates 5 core primitives plus optional native capabilities so business
+ * logic & engines stay platform-agnostic across Web preview, Tauri 2.0 Windows
+ * (.exe), and Capacitor Android (.apk).
  */
 
+import { CapacitorPlatformAdapter, isCapacitorRuntime } from './capacitorAdapter';
+import { isTauriRuntime, TauriPlatformAdapter } from './tauriAdapter';
+
+export type PlatformKind = 'web' | 'tauri' | 'capacitor';
+
 export interface PlatformAdapter {
+  readonly platform?: PlatformKind;
   readBundle(): Promise<string | null>;
   writeBundle(json: string): Promise<void>;
   pickLocalFile(accept?: string): Promise<string | null>;
   fetchText(url: string): Promise<string>;
   copyText(text: string): Promise<void>;
+  setAlwaysOnTop?(enabled: boolean): Promise<boolean>;
+  getStoragePath?(): Promise<string | null>;
 }
 
 const IDB_NAME = 'weishu_stronghold_storage';
@@ -68,6 +77,8 @@ async function idbSet(key: string, value: string): Promise<boolean> {
 }
 
 export class WebPlatformAdapter implements PlatformAdapter {
+  readonly platform: PlatformKind = 'web';
+
   async readBundle(): Promise<string | null> {
     const fromIdb = await idbGet(BUNDLE_KEY);
     if (fromIdb) return fromIdb;
@@ -138,6 +149,14 @@ export class WebPlatformAdapter implements PlatformAdapter {
     document.execCommand('copy');
     area.remove();
   }
+
+  async setAlwaysOnTop(_enabled: boolean): Promise<boolean> {
+    return false;
+  }
+
+  async getStoragePath(): Promise<string | null> {
+    return null;
+  }
 }
 
 let activeAdapter: PlatformAdapter = new WebPlatformAdapter();
@@ -148,4 +167,40 @@ export function getPlatformAdapter(): PlatformAdapter {
 
 export function setPlatformAdapter(adapter: PlatformAdapter): void {
   activeAdapter = adapter;
+}
+
+/**
+ * Detects the active runtime environment without relying on static native imports.
+ */
+export function detectPlatformKind(): PlatformKind {
+  if (isTauriRuntime()) {
+    return 'tauri';
+  }
+  if (isCapacitorRuntime()) {
+    return 'capacitor';
+  }
+  return 'web';
+}
+
+/**
+ * Detects the active platform runtime, instantiates the matching PlatformAdapter,
+ * installs it as the active singleton adapter, and returns it.
+ */
+export function detectAndInitPlatformAdapter(): PlatformAdapter {
+  const kind = detectPlatformKind();
+  let adapter: PlatformAdapter;
+  switch (kind) {
+    case 'tauri':
+      adapter = new TauriPlatformAdapter();
+      break;
+    case 'capacitor':
+      adapter = new CapacitorPlatformAdapter();
+      break;
+    case 'web':
+    default:
+      adapter = new WebPlatformAdapter();
+      break;
+  }
+  setPlatformAdapter(adapter);
+  return adapter;
 }

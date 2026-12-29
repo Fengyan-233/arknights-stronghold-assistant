@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react';
 import { AiSettingsModal } from './components/AiSettingsModal';
 import { BanTopBar } from './components/BanTopBar';
+import { DataUpdateModal } from './components/DataUpdateModal';
 import { ResponsivePanelShell } from './components/ResponsivePanelShell';
 import { StrongholdCanvas } from './graph';
 import { BondOverviewPanel } from './panels/BondOverviewPanel';
@@ -8,13 +9,21 @@ import { DpsCalculatorPanel } from './panels/DpsCalculatorPanel';
 import { RecommendPanel } from './panels/RecommendPanel';
 import { RetrievalPanel } from './panels/RetrievalPanel';
 import { StackingCalculatorPanel } from './panels/StackingCalculatorPanel';
+import {
+  detectAndInitPlatformAdapter,
+  detectPlatformKind,
+  getPlatformAdapter,
+} from './platform';
 import { useStrongholdStore } from './store/useStrongholdStore';
 
 export function App() {
   const [aiModalOpen, setAiModalOpen] = useState(false);
+  const [dataModalOpen, setDataModalOpen] = useState(false);
+  const [alwaysOnTop, setAlwaysOnTop] = useState(false);
 
   const bundle = useStrongholdStore((s) => s.bundle);
   const bundleSource = useStrongholdStore((s) => s.bundleSource);
+  const platformKind = useStrongholdStore((s) => s.platformKind);
   const selectedModeId = useStrongholdStore((s) => s.selectedModeId);
   const dynamicBannedBondIds = useStrongholdStore((s) => s.dynamicBannedBondIds);
   const lockedWantBondIds = useStrongholdStore((s) => s.lockedWantBondIds);
@@ -59,14 +68,33 @@ export function App() {
   const importDpsPreset = useStrongholdStore((s) => s.importDpsPreset);
   const setSharedBondStacks = useStrongholdStore((s) => s.setSharedBondStacks);
   const setAiConfig = useStrongholdStore((s) => s.setAiConfig);
+  const setPlatformKind = useStrongholdStore((s) => s.setPlatformKind);
+  const applyHotUpdatedBundle = useStrongholdStore((s) => s.applyHotUpdatedBundle);
   const importCustomBundle = useStrongholdStore((s) => s.importCustomBundle);
   const hydratePersistedBundle = useStrongholdStore((s) => s.hydratePersistedBundle);
   const resetBundleToEmbedded = useStrongholdStore((s) => s.resetBundleToEmbedded);
 
-  // Hydrate any locally imported offline bundle on startup (zero external network requests)
+  // Initialize runtime PlatformAdapter BEFORE hydrating any persisted offline bundle
+  // (strictly zero external network requests on startup)
   useEffect(() => {
+    const adapter = detectAndInitPlatformAdapter();
+    const detected = adapter.platform ?? detectPlatformKind();
+    setPlatformKind(detected);
     void hydratePersistedBundle();
-  }, [hydratePersistedBundle]);
+
+    // Register offline-first PWA Service Worker ONLY in production Web builds
+    if (
+      import.meta.env.PROD &&
+      detected === 'web' &&
+      typeof navigator !== 'undefined' &&
+      'serviceWorker' in navigator &&
+      (window.location.protocol === 'https:' || window.location.hostname === 'localhost')
+    ) {
+      void navigator.serviceWorker.register('./sw.js').catch(() => {
+        // Ignore Service Worker registration failures in restricted contexts
+      });
+    }
+  }, [hydratePersistedBundle, setPlatformKind]);
 
   // PC tactical keyboard shortcuts: 1=Network, 2=Mindmap, H=Hide Banned, Esc=Close/Clear
   useEffect(() => {
@@ -89,7 +117,9 @@ export function App() {
       } else if (e.key === 'h' || e.key === 'H') {
         setHideBannedNodes(!useStrongholdStore.getState().hideBannedNodes);
       } else if (e.key === 'Escape') {
-        if (aiModalOpen) {
+        if (dataModalOpen) {
+          setDataModalOpen(false);
+        } else if (aiModalOpen) {
           setAiModalOpen(false);
         } else {
           selectEntity(null);
@@ -100,7 +130,28 @@ export function App() {
 
     window.addEventListener('keydown', onKeyDown);
     return () => window.removeEventListener('keydown', onKeyDown);
-  }, [aiModalOpen, selectEntity, setGraphMode, setHideBannedNodes, setHighlightedRetrievalPath]);
+  }, [
+    aiModalOpen,
+    dataModalOpen,
+    selectEntity,
+    setGraphMode,
+    setHideBannedNodes,
+    setHighlightedRetrievalPath,
+  ]);
+
+  const handleToggleAlwaysOnTop = async () => {
+    const adapter = getPlatformAdapter();
+    if (!adapter.setAlwaysOnTop) return;
+    const next = !alwaysOnTop;
+    try {
+      const ok = await adapter.setAlwaysOnTop(next);
+      if (ok) {
+        setAlwaysOnTop(next);
+      }
+    } catch {
+      // Ignore native window pin errors
+    }
+  };
 
   const handleSelectUnitById = (unitId: string) => {
     selectEntity({ kind: 'unit', id: unitId });
@@ -137,6 +188,9 @@ export function App() {
         forwardRadar={forwardRadar}
         drawerOpen={drawerOpen}
         aiConfig={aiConfig}
+        bundleSource={bundleSource}
+        platformKind={platformKind}
+        alwaysOnTop={alwaysOnTop}
         onSelectMode={setMode}
         onToggleBanBond={toggleBanBond}
         onToggleWantBond={toggleWantBond}
@@ -144,6 +198,8 @@ export function App() {
         onChangeShopLevelL={setShopLevelL}
         onToggleDrawer={() => setDrawerOpen(!drawerOpen)}
         onOpenAiSettings={() => setAiModalOpen(true)}
+        onOpenDataUpdate={() => setDataModalOpen(true)}
+        onToggleAlwaysOnTop={() => void handleToggleAlwaysOnTop()}
       />
 
       <main className="relative flex min-h-0 flex-1 overflow-hidden">
@@ -201,6 +257,7 @@ export function App() {
               onToggleWantBond={toggleWantBond}
               onImportCustomBundle={importCustomBundle}
               onResetBundleToEmbedded={resetBundleToEmbedded}
+              onOpenDataUpdate={() => setDataModalOpen(true)}
             />
           )}
 
@@ -260,6 +317,17 @@ export function App() {
         aiConfig={aiConfig}
         onSave={setAiConfig}
         onClose={() => setAiModalOpen(false)}
+      />
+
+      <DataUpdateModal
+        open={dataModalOpen}
+        bundle={bundle}
+        bundleSource={bundleSource}
+        platformKind={platformKind}
+        onApplyHotUpdatedBundle={applyHotUpdatedBundle}
+        onImportCustomBundle={importCustomBundle}
+        onResetBundleToEmbedded={resetBundleToEmbedded}
+        onClose={() => setDataModalOpen(false)}
       />
     </div>
   );

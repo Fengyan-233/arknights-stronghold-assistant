@@ -1,6 +1,6 @@
 # 《卫戍协议》本地开发环境与多通道模型协作手册（DEV_ENVIRONMENT）
 
-> **最后核验时间**：2026-12-29 13:02（M0+M1+M2 全链路实测通过；本地 `allowlist.toml` 已补齐 `tsc_web_check` / `vitest_web` 与低打扰派单准则）
+> **最后核验时间**：2026-12-29 14:36（M0–M4 全链路实测通过：110 Python + 66 Vitest TS + 72 desktop + 136 mobile 全绿；Microsoft JDK 17 / VS Build Tools / WebView2 已核验，GitHub Actions 双端打包 CI 就绪）
 > **工作区路径**：`F:\weishuxieyi`
 > **安全红线**：本文件**严禁写入任何 API Key、Authtoken、Cookie 或完整 `/mcp/<key>` URL**。
 
@@ -14,15 +14,17 @@
 | **Git** | `2.53.0` | 本地 `main` 分支已初始化并追踪私有远端；局部作者配置在 `.git/config` |
 | **Node.js** | `v24.14.1` | 全局已装 `pnpm` 与 `@google/gemini-cli` |
 | **Python** | `3.11.8` | 独立虚拟环境位于 `pipeline\.venv\`，调用 `pipeline\.venv\Scripts\python.exe` / `pytest.exe` |
-| **待 M4 阶段补装** | `cargo` / `rustc`、Android SDK / Gradle | 当前未安装，M2/M3 不依赖；进入 M4 打包 Tauri 2.0 `.exe` / Capacitor `.apk` 时再装 |
+| **M4 双端打包工具链** | **已核验**：Microsoft OpenJDK `17.0.11`、VS MSVC Build Tools、WebView2 `148.0.3967.54`<br>**按需安装**：`rustc`/`cargo`、Android SDK (API 35) | 运行 `pnpm.cmd check:m4-env`（调用 `scripts/install-m4-toolchains.ps1 -CheckOnly`）只读巡检；需本机编译时显式传 `-InstallRust` / `-InstallAndroidSdk`，或直接触发 GitHub Actions `.github/workflows/build-release.yml` 零安装云端产出 `.exe` 与 `.apk`（详见 [M4_BUILD_AND_RELEASE.md](./M4_BUILD_AND_RELEASE.md)） |
 
-### 一键回归验证命令（M0+M1+M2 基线全绿）
+### 一键回归验证命令（M0–M4 基线全绿）
 
 ```powershell
-pipeline\.venv\Scripts\pytest.exe -q pipeline\tests   # 10 passed
-pnpm.cmd typecheck                                     # 0 error
-pnpm.cmd build                                         # 0 error
-pnpm.cmd test                                          # 9 files / 53 passed (core-engine 26 + apps/web 27)
+pipeline\.venv\Scripts\pytest.exe -q pipeline\tests   # 110 passed (7 test files)
+pnpm.cmd typecheck                                     # 0 error (5 workspace packages)
+pnpm.cmd build                                         # 0 error (web + desktop/mobile checks)
+pnpm.cmd test                                          # 10 files / 66 Vitest TS passed (core-engine 26 + web 40) + desktop 72/72 + mobile 136/136
+pnpm.cmd check:m4-env                                  # Read-only M4 toolchain inspection
+pnpm.cmd package:bundle                                # Verify SHA-256 & stage release-out/bundle-latest/
 ```
 
 ---

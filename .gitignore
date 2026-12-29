@@ -33,6 +33,23 @@ cookies/
 *.cookie
 *.key
 secret.key
+*.keystore
+*.jks
+
+# M4 Tauri 2.0 desktop build artifacts
+apps/desktop/src-tauri/target/
+apps/desktop/src-tauri/gen/
+
+# M4 Capacitor Android build & synced web assets
+apps/mobile/android/build/
+apps/mobile/android/app/build/
+apps/mobile/android/.gradle/
+apps/mobile/android/local.properties
+apps/mobile/android/app/src/main/assets/public/*
+!apps/mobile/android/app/src/main/assets/public/.gitkeep
+
+# Local release packaging output
+release-out/
 
 # Local AI / MCP runtime tools & GemLatch sandbox artifacts (never commit)
 .tools/

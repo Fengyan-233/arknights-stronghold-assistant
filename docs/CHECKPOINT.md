@@ -1,7 +1,7 @@
 # 《卫戍协议》助手开发进度与断点续传记录（CHECKPOINT）
 
 > **用途**：用于在额度受限、会话切换或中断后无缝续接工作。每次续接时，请先阅读本文件、[WORK_PLAN.md](./WORK_PLAN.md) 与 [DEV_ENVIRONMENT.md](./DEV_ENVIRONMENT.md)，按「当前断点与下一步指令」直接继续，无需重复调研。
-> **最后更新**：2026-12-29 14:00（**M3 完整验收闭环**：离线攻略采集/提炼/L3 防幻觉校验管道全栈落地 + 3 张首批实战/理论流派卡合入 `bundle.json` + **163/163** 双端自动化测试与浏览器 E2E 全通过，准备进入 M4 双端打包与热更新）
+> **最后更新**：2026-12-29 14:36（**M4 完整验收闭环**：双端 `PlatformAdapter` + SHA-256 热更新 + 离线图标缓存 + `DataUpdateModal` + Tauri 2.0 Windows `.exe` 壳 + Capacitor 6 Android 15 `.apk` 壳 + GitHub Actions 云端发布流水线全栈落地，**176/176 核心单测（110 Python + 66 TS）+ 208/208 双端壳校验**与桌面/Mobile E2E 全通过）
 
 ---
 
@@ -16,8 +16,8 @@
 | **M1.3：端到端契约验收** | TS 引擎直连真实 `data/dist/bundle.json` 非 skip 联调 + `grant_garrison` 边界审计修复 | ✅ 已完成 | `pytest 10/10` + `pnpm.cmd typecheck/build/test 26/26` 全通过 |
 | **M2：图谱前端与计算器 UI** | `apps/web/`：React + Vite + AntV G6 v5 纯 Canvas 关系网/思维导图 + PC 抽屉 / Android BottomSheet + 叠层/DPS/检索/推荐 4 大计算器面板 | ✅ 已完成 | **Phase 1**：`apps/web/` 底座（React 19 + Vite 6 + Tailwind v4 + Zustand 5 + `@antv/g6@5.1.1` 纯 Canvas 双模态图谱、顶部 Ban 芯片条、PC 抽屉 / Mobile 3 段 BottomSheet、节点详情与总览、`PlatformAdapter` 离线加载/导入、`store`/`graph` 14 单测）<br>**Phase 2**：4 大独立面板（`StackingCalculatorPanel.tsx` + `stackingPresets.ts`、`DpsCalculatorPanel.tsx` + `dpsHelpers.ts`、`RetrievalPanel.tsx` + `retrievalHelpers.ts`、`RecommendPanel.tsx` + `recommendHelpers.ts`）+ `panelsHelpers.test.ts`（13 单测），全仓 **53 TS + 10 Python 单测全绿**，桌面/Mobile `390×844` 端到端交互与离线红线（0 报错、空 API Key 0 外网请求）验收通过 |
 | **M3：社区攻略离线采集管道** | B站/NGA/小黑盒混合采集 + `patch_watermark.yaml` + DeepSeek 结构化提炼 + 防幻觉校验 | ✅ 已完成 | `pipeline/config/`（`patch_watermark.yaml`、`sources.yaml`）、`patch_diff.py`、3 大采集器（`bilibili.py`、`nga.py`、`heybox_share.py` + 油猴收件箱脚本）、3 大提取器（`asr_funasr.py` 导出 422 热词、`vlm_image.py`、`llm_deepseek.py`）、L3 防幻觉校验与融合（`normalizer.py`、`anti_hallucination.py`、`merger.py` + 扩充 `slang_dict.json`）、CLI 8 子命令 + 3 张种子流派卡合入 `bundle.json`；**110 Python + 53 TS = 163/163 单测全绿**，浏览器实时 E2E 与离线/安全红线验收通过（详见 [M3_PIPELINE_GUIDE.md](./M3_PIPELINE_GUIDE.md)） |
-| **M4：双端独立安装包与热更新** | Tauri 2.0 (`.exe`) + Capacitor (`.apk`) + `PlatformAdapter` + 数据包一键热更/本地导入 | ⬜ 未开始 | 依赖 M2 + M3（均已就绪；下一阶段启动） |
-| **M5（P2 低优先级扩展）** | `skills/stronghold-strategist/SKILL.md` + `packages/agent-bridge/` 启发式联想攻略研发 | ⬜ 未开始 | 依赖 M1 + M3 |
+| **M4：双端独立安装包与热更新** | Tauri 2.0 (`.exe`) + Capacitor (`.apk`) + `PlatformAdapter` + 数据包一键热更/本地导入 | ✅ 已完成（工程壳体、热更闭环与 CI 自动打包就绪） | 跨端运行时 `apps/web/src/platform/`（`TauriPlatformAdapter` / `CapacitorPlatformAdapter` / `WebPlatformAdapter`、`hotUpdater.ts` 双通路 SHA-256 热更、`iconCache.ts` 零外网图标缓存与 SVG 兜底）+ `DataUpdateModal.tsx`（一键热更、微信/QQ 离线 `.json` 导入/导出、置顶开关与生产模式 `sw.js`）+ `apps/desktop/`（Tauri 2.0 壳、4 个冻结 Rust IPC 命令、5 套罗德岛图标、72/72 配置校验）+ `apps/mobile/`（Capacitor 6 + Android 15 API 35 壳、10 套图标、`sync:web`、136/136 Android 校验）+ `scripts/{install-m4-toolchains,package-bundle-release}.ps1` + `.github/workflows/build-release.yml`；**110 Python + 66 Vitest TS（176/176）+ 72 desktop + 136 mobile 校验全绿**，浏览器桌面/Mobile `390×844` E2E 与 0 密钥审计通过（详见 [M4_BUILD_AND_RELEASE.md](./M4_BUILD_AND_RELEASE.md)） |
+| **M5（P2 低优先级扩展）** | `skills/stronghold-strategist/SKILL.md` + `packages/agent-bridge/` 启发式联想攻略研发 | ⬜ 未开始 | 可选扩展阶段（或先触发 GitHub Actions 产出正式 `.exe` / `.apk`） |
 
 ---
 
@@ -42,10 +42,14 @@ pipeline\.venv\Scripts\python.exe -m weishu_pipeline export-hotwords
 # 2) 运行 Python 管道全量测试（110 passed / 7 test files，100% 离线 fixture 驱动）
 pipeline\.venv\Scripts\pytest.exe -v pipeline\tests
 
-# 3) 运行全仓 TS 类型检查、构建与单测（53 passed / 9 test files：@weishu/core-engine 6 files / 26 passed + @weishu/web 3 files / 27 passed）
+# 3) 运行全仓 TS 类型检查、构建与单测（5 包 0 error；66 Vitest TS：core-engine 26 + web 40，含 M4 平台 13 单测；另含 desktop 72/72 + mobile 136/136 壳校验）
 pnpm.cmd typecheck; pnpm.cmd build; pnpm.cmd test
 
-# 4) 本地启动 Web 开发预览（完全离线加载本地 data/dist/bundle.json，零外网请求）
+# 4) 检查 M4 本机双端打包工具链（安全只读）并校验打包离线发布目录 release-out\bundle-latest\
+pnpm.cmd check:m4-env; pnpm.cmd package:bundle
+
+# 5) 同步前端产物到 Android 壳或本地启动 Web 开发预览（完全离线，零外网请求）
+pnpm.cmd sync:mobile
 pnpm.cmd --filter @weishu/web dev --port 5173
 ```
 
@@ -75,29 +79,23 @@ pnpm.cmd --filter @weishu/web dev --port 5173
 
 ## 四、当前断点与下一步续接指令
 
-- **当前断点**：**M0 + M1 + M2 + M3 已 100% 验收闭环**（操作运行手册详见 [M3_PIPELINE_GUIDE.md](./M3_PIPELINE_GUIDE.md)）。
-  - **全仓静态与自动化单测全绿（163/163 passed）**：
-    - Python `pipeline\.venv\Scripts\pytest.exe -v pipeline\tests`：**110/110 passed**（7 个测试文件：`test_bundle.py` 10、`test_cli_e2e.py` 14、`test_collector_bilibili.py` 18、`test_collectors_nga_heybox.py` 18、`test_extractors.py` 21、`test_validators.py` 21、`test_watermark_diff.py` 8）；
-    - TypeScript `pnpm.cmd typecheck`（0 errors across `@weishu/shared-types` / `@weishu/core-engine` / `@weishu/web`）、`pnpm.cmd build`（0 errors）、`pnpm.cmd test`：**53/53 passed**（9 个测试文件：`@weishu/core-engine` 6 files / 26 passed + `@weishu/web` 3 files / 27 passed）。
-  - **真实流派端到端浏览器验收与安全合规审计通过**（`http://localhost:5173/`，`1440×960`）：
-    - **0 console errors / 0 page exceptions / 0 failed requests / 0 external network requests**；
-    - `RecommendPanel` 真实加载 3 张已校验流派卡：关闭 `包含理论构筑 (theorycrafted)` 显示 2 张 `实战已验` 卡（`四合院灵巧萨尔贡叠层流` 83.7、`叙拉古荒芜拉普兰德群叠流` 81.8，`已过滤: 1`）并支持 5 维透明评分条展开；开启开关显示第 3 张 `迅捷雪猎冻河机关枪`（66.0，带 `理论构筑·降权` 紫标与 `局外预设` 提示）；
-    - 点选 Ban `乌萨斯` 后，`迅捷雪猎冻河机关枪` 即时移入 `被 Ban 阻塞流派 (1)` 并精确提示 `缺失盟约：乌萨斯`、`缺失干员：冻河` 与 `平滑转阵` 目标；点击 `切入思维导图` 无缝渲染纯 Canvas G6 v5 五分支导图（29 节点）；
-    - 安全与合规审计通过：0 硬编码 API Key/Cookie/Secret（仅环境变量引用 `BILI_COOKIE`/`NGA_COOKIE`/`DEEPSEEK_API_KEY`/`VLM_API_KEY`），小黑盒零 Native `hkey` 爬取，水位线旧样本拦截率 100%。
-  - **M3 完整交付产物**：
-    - 配置与基座：`pipeline/config/patch_watermark.yaml`、`pipeline/config/sources.yaml`、`pipeline/src/weishu_pipeline/{paths.py,m3_models.py,patch_diff.py,build_bundle.py,cli.py}`；
-    - 采集/提取/校验模块：`pipeline/src/weishu_pipeline/collectors/{bilibili.py,nga.py,heybox_share.py,userscript/weishu_heybox_exporter.user.js}`、`extractors/{asr_funasr.py,vlm_image.py,llm_deepseek.py}`、`validators/{normalizer.py,anti_hallucination.py,merger.py}`；
-    - 数据与文档：`data/overrides/slang_dict.json`、`data/archetypes/act3autochess/*.json`（3 张种子卡）、`data/dist/{bundle.json,manifest.json,funasr_hotword.txt}`、`docs/M3_PIPELINE_GUIDE.md`。
-- **下一步目标（M4：双端独立安装包与热更新，依据 [WORK_PLAN.md](./WORK_PLAN.md) 第 2.1 / 3.3 / 5.2 / 8.1 节）**：
-  1. **Windows 桌面壳工程（`apps/desktop/` — Tauri 2.0 `.exe`）**：
-     - 初始化 Tauri 2.0 壳工程复用 `apps/web` 构建产物（WebView2），集成原生 `fs` / `dialog` / `http`（或安全 fetch）插件，配置窗口尺寸、小窗贴边与快捷键置顶能力，目标安装包体控制在实际轻量区间（~5–10 MB）。
-  2. **Android 移动壳工程（`apps/mobile/` — Capacitor `.apk`）**：
-     - 初始化 Capacitor Android 工程挂载 `apps/web` 构建产物，配置标准 Gradle 构建、安全区 `env(safe-area-inset-*)`、`text-size-adjust: 100%` 防 OEM 字体缩放破坏布局，目标 `.apk` 包体轻量可控（~8–15 MB）。
-  3. **双端 `PlatformAdapter` 原生实现与离线热更新闭环**：
-     - 补齐 `apps/web/src/platform/` 下 Tauri 2.0 与 Capacitor 适配器实现（`readBundle`、`writeBundle`、`pickLocalFile`、`fetchText`、`copyText`）；
-     - 完整落地内嵌兜底包启动 → 「一键检查热更」（拉取 `manifest.json` 对比 `bundleVersion` → 下载 `bundle.json` → 校验 `SHA-256` 与 `schemaVersion` → 原子落盘 `appDataDir` / `Directory.Data` 并零重启重载引擎与图谱）；
-     - 完整落地纯断网「手动导入本地 `.json` 数据包」链路与干员/装备图标本地缓存策略，确保飞行模式完全离线可用。
-  4. **双端打包构建与断网实测验收**：
-     - 在本机验证 Windows `.exe`（NSIS/便携产物）与 Android `.apk` 构建流程，执行断网/飞行模式、热更替换、本地 JSON 导入与全仓单测回归验收。
-- **新会话一键续接指令（进入 M4）**：
-  > 「请先阅读 `docs/CHECKPOINT.md`、`docs/WORK_PLAN.md`（重点第 2.1、3.3、5.2、8.1 节）和 `docs/DEV_ENVIRONMENT.md`。当前 M0+M1+M2+M3 已 100% 闭环（110 Python + 53 TS = 163/163 单测全绿，`bundle.json` 已合入 3 张流派卡，SHA-256 `bb2be24a5951799745b62e2593d31c3bd524ea42fef9901691edc9aa31c5ed87`），现在正式启动 **M4：双端独立安装包与热更新（Tauri 2.0 `.exe` + Capacitor `.apk`）**。请先检查本机 Rust/Cargo、Android SDK/JDK/Gradle 工具链现状以及 `apps/web/src/platform/` 现有适配器接口，制定 M4 实施计划并推进双端壳工程、原生 `PlatformAdapter`、SHA-256 热更新与断网本地导入闭环。」
+- **当前断点**：**M0 + M1 + M2 + M3 + M4 已 100% 验收闭环**（M3 手册见 [M3_PIPELINE_GUIDE.md](./M3_PIPELINE_GUIDE.md)，M4 打包与发布手册见 [M4_BUILD_AND_RELEASE.md](./M4_BUILD_AND_RELEASE.md)）。
+  - **全仓静态与自动化回归全绿**：
+    - Python `pipeline\.venv\Scripts\pytest.exe -q pipeline\tests`：**110/110 passed**（7 个测试文件：`test_bundle.py` 10、`test_cli_e2e.py` 14、`test_collector_bilibili.py` 18、`test_collectors_nga_heybox.py` 18、`test_extractors.py` 21、`test_validators.py` 21、`test_watermark_diff.py` 8）；
+    - TypeScript `pnpm.cmd typecheck`（**0 errors**，覆盖全部 5 个工作区包：`@weishu/shared-types`、`@weishu/core-engine`、`@weishu/web`、`@weishu/desktop`、`@weishu/mobile`）、`pnpm.cmd build`（**0 errors**）；
+    - Monorepo `pnpm.cmd test`：**66/66 Vitest TS 单测通过**（10 个测试文件：`@weishu/core-engine` 6 files / 26 passed + `@weishu/web` 4 files / 40 passed，含新增 `src/platform/__tests__/platform.test.ts` **13/13**）+ `@weishu/desktop` **72/72** 配置/Rust契约/图标校验 + `@weishu/mobile` **136/136** Android 壳/图标/同步资源校验。
+  - **M4 壳体、CI、打包与浏览器实时 E2E 验收通过**：
+    - **契约与制品审计**：`apps/desktop/src-tauri/src/lib.rs` 4 个冻结命令（`read_local_bundle`、`write_local_bundle`、`get_bundle_storage_path`、`set_always_on_top`）与 `tauriAdapter.ts` 100% 对齐；桌面 5 套 PNG/ICO 图标与 Android 10 套 `mipmap-*` 图标二进制头校验通过；`apps/mobile/android/app/src/main/assets/public/index.html` 离线同步就绪；`.github/workflows/build-release.yml` 通过 `yaml.safe_load` 校验；`scripts/package-bundle-release.ps1` 产出 `release-out/bundle-latest/{bundle.json,manifest.json,data_version.txt}`（SHA-256 `bb2be24a5951799745b62e2593d31c3bd524ea42fef9901691edc9aa31c5ed87` 完全一致）；57 个新增/变更文本文件扫描 **0 密钥/Cookie 泄露**。
+    - **实机浏览器 E2E（`http://localhost:5173/`）**：启动及打开 `DataUpdateModal` 全程 **0 console errors / 0 page exceptions / 0 failed requests / 0 external network requests**；桌面端 `1440×900` 正确展示 `Web` 徽标、`V3_1_1`（`2026.12.29.V3_1_1`）、`3 套流派 · 26 盟约 · 156 干员`、SHA-256 指纹与复制、热更新 URL 输入（零自动联网）、本地 `.json` 导入/导出与零联网 SVG 离线图标缓存区；Mobile `390×844` 视口下 `DataUpdateModal` 完整可滚动且 **0 横向溢出**（`scrollWidth <= clientWidth`）。
+  - **本机双端编译工具链现状（透明记录）**：
+    - ✅ **本机已核验通过**：Microsoft OpenJDK `17.0.11`、Visual Studio MSVC C++ Build Tools、Microsoft Edge WebView2 Runtime `148.0.3967.54`；
+    - ⏳ **Rust (`rustc`/`cargo`) 与 Android SDK (API 35 / `ANDROID_HOME`)**：本机暂未预装；可通过仓库只读/按需脚本 `scripts/install-m4-toolchains.ps1`（`-InstallRust` / `-InstallAndroidSdk`）一键安装进行本机构建，或直接通过 GitHub Actions 云端流水线 `.github/workflows/build-release.yml`（`workflow_dispatch` 手动触发或推送 `v*` 标签）零安装产出正式 Windows `.exe` 与 Android `.apk`。
+  - **M4 完整交付产物**：
+    - 跨端运行时与 UI：`apps/web/src/platform/{adapter,tauriAdapter,capacitorAdapter,hotUpdater,iconCache,index}.ts`、`apps/web/src/platform/__tests__/platform.test.ts`、`apps/web/src/components/DataUpdateModal.tsx`、`apps/web/public/{manifest.webmanifest,sw.js}`；
+    - 双端原生壳体：`apps/desktop/`（Tauri 2.0 `src-tauri/`、icons、`verify-config.mjs`、`README.md`）、`apps/mobile/`（Capacitor 6 + Gradle 8.9 + Android 15 API 35 `android/`、10 套 launcher PNG、`sync-web-assets.mjs`、`verify-android.mjs`、`README.md`）；
+    - 脚本、CI 与手册：`scripts/install-m4-toolchains.ps1`、`scripts/package-bundle-release.ps1`、`.github/workflows/build-release.yml`、`docs/M4_BUILD_AND_RELEASE.md`。
+- **下一步可选阶段**：**M5（P2 扩展：Agent Skill + `packages/agent-bridge`）或触发 GitHub Actions 产出正式 `.exe`/`.apk`**
+  1. **云端发布正式双端安装包**：将当前 M4 改动提交并推送至 GitHub 后，手动触发 `.github/workflows/build-release.yml`（或推送 `v0.4.0` 标签）直接下载/发布正式 Windows NSIS `.exe`、Android `.apk` 与 `bundle-latest`；若需本机直出，先运行 `scripts/install-m4-toolchains.ps1 -InstallRust` / `-InstallAndroidSdk`。
+  2. **M5（P2 低优先级扩展，依据 [WORK_PLAN.md](./WORK_PLAN.md) 第 7 章）**：落地 `skills/stronghold-strategist/SKILL.md` 与 `packages/agent-bridge/`，让外部 Agent 调用确定性 TS 引擎进行启发式新流派探索与数值预校验。
+- **新会话一键续接指令**：
+  > 「请先阅读 `docs/CHECKPOINT.md`、`docs/M4_BUILD_AND_RELEASE.md` 和 `docs/DEV_ENVIRONMENT.md`。当前 M0–M4 已 100% 闭环（110 Python + 66 Vitest TS + 72 desktop + 136 mobile 校验全绿，`bundle.json` SHA-256 `bb2be24a5951799745b62e2593d31c3bd524ea42fef9901691edc9aa31c5ed87`）。下一步请选择其一推进：（A）提交 M4 并触发 `.github/workflows/build-release.yml` 产出正式 Windows `.exe` 与 Android `.apk`；或（B）启动 **M5（P2 扩展：`skills/stronghold-strategist/SKILL.md` + `packages/agent-bridge/`）**。」

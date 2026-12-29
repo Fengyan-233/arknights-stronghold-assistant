@@ -1,0 +1,1 @@
+# Keeps assets/public directory tracked while synced web build outputs are generated via `pnpm --filter @weishu/mobile sync:web`

@@ -6,7 +6,13 @@
   "scripts": {
     "typecheck": "pnpm -r run typecheck",
     "test": "pnpm -r run test",
-    "build": "pnpm -r run build"
+    "build": "pnpm -r run build",
+    "dev:web": "pnpm --filter @weishu/web dev",
+    "build:web": "pnpm --filter @weishu/web build",
+    "build:desktop": "pnpm --filter @weishu/desktop build:exe",
+    "sync:mobile": "pnpm --filter @weishu/mobile sync:web",
+    "package:bundle": "powershell -ExecutionPolicy Bypass -File scripts/package-bundle-release.ps1",
+    "check:m4-env": "powershell -ExecutionPolicy Bypass -File scripts/install-m4-toolchains.ps1 -CheckOnly"
   },
   "devDependencies": {
     "typescript": "^5.8.2"

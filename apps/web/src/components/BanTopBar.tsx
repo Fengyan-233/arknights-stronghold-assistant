@@ -10,6 +10,7 @@ import {
   Ban,
   ChevronDown,
   ChevronUp,
+  Database,
   Lock,
   PanelRightClose,
   PanelRightOpen,
@@ -20,7 +21,8 @@ import {
   SlidersHorizontal,
   X,
 } from 'lucide-react';
-import type { AiConfig } from '../panels/contracts';
+import type { AiConfig, BundleSource } from '../panels/contracts';
+import type { PlatformKind } from '../platform';
 import {
   selectBanHeaderSummary,
   selectCoreBonds,
@@ -38,6 +40,9 @@ export interface BanTopBarProps {
   forwardRadar: ForwardRadarResult;
   drawerOpen: boolean;
   aiConfig: AiConfig;
+  bundleSource?: BundleSource;
+  platformKind?: PlatformKind;
+  alwaysOnTop?: boolean;
   onSelectMode: (modeId: string) => void;
   onToggleBanBond: (bondId: string) => void;
   onToggleWantBond: (bondId: string) => void;
@@ -45,6 +50,8 @@ export interface BanTopBarProps {
   onChangeShopLevelL: (level: UnitTier) => void;
   onToggleDrawer: () => void;
   onOpenAiSettings: () => void;
+  onOpenDataUpdate?: () => void;
+  onToggleAlwaysOnTop?: () => void;
 }
 
 const LEVELS: readonly UnitTier[] = [1, 2, 3, 4, 5, 6];
@@ -59,6 +66,9 @@ export function BanTopBar({
   forwardRadar,
   drawerOpen,
   aiConfig,
+  bundleSource = 'embedded',
+  platformKind = 'web',
+  alwaysOnTop = false,
   onSelectMode,
   onToggleBanBond,
   onToggleWantBond,
@@ -66,6 +76,8 @@ export function BanTopBar({
   onChangeShopLevelL,
   onToggleDrawer,
   onOpenAiSettings,
+  onOpenDataUpdate,
+  onToggleAlwaysOnTop,
 }: BanTopBarProps) {
   const [pcChipsExpanded, setPcChipsExpanded] = useState(true);
   const [mobileOverlayOpen, setMobileOverlayOpen] = useState(false);
@@ -205,9 +217,14 @@ export function BanTopBar({
                     <span className="text-sm font-bold tracking-wide text-slate-100">
                       卫戍协议·规程
                     </span>
-                    <span className="rounded bg-[#f59e0b]/15 px-1.5 py-0.5 font-mono text-[10px] font-semibold text-[#f59e0b]">
+                    <button
+                      type="button"
+                      onClick={() => onOpenDataUpdate?.()}
+                      title={`当前数据包 ${bundle.manifest.bundleVersion}（点击管理数据包与热更新）`}
+                      className="rounded border border-[#f59e0b]/35 bg-[#f59e0b]/15 px-1.5 py-0.5 font-mono text-[10px] font-semibold text-[#f59e0b] transition hover:border-[#f59e0b] hover:bg-[#f59e0b]/25"
+                    >
                       {bundle.manifest.patchVersion}
-                    </span>
+                    </button>
                   </div>
                 </div>
               </div>
@@ -310,6 +327,38 @@ export function BanTopBar({
                 )}
               </button>
 
+              {platformKind === 'tauri' && (
+                <button
+                  type="button"
+                  onClick={() => onToggleAlwaysOnTop?.()}
+                  aria-pressed={alwaysOnTop}
+                  title={alwaysOnTop ? '取消窗口置顶' : '窗口置顶（Always-on-Top）'}
+                  className={`inline-flex items-center gap-1 rounded-md border px-2.5 py-1 text-xs transition ${
+                    alwaysOnTop
+                      ? 'border-amber-400/70 bg-amber-500/20 text-amber-200 hover:bg-amber-500/30'
+                      : 'border-[#243247] bg-[#161f2e] text-slate-200 hover:border-[#38bdf8]/60'
+                  }`}
+                >
+                  <Pin className="h-3.5 w-3.5" />
+                  <span>置顶</span>
+                </button>
+              )}
+
+              <button
+                type="button"
+                onClick={() => onOpenDataUpdate?.()}
+                title={`数据包管理与免重装热更新（当前：${bundle.manifest.bundleVersion}）`}
+                className="relative inline-flex items-center gap-1 rounded-md border border-[#243247] bg-[#161f2e] px-2.5 py-1 text-xs text-slate-200 transition hover:border-[#38bdf8]/60"
+              >
+                <Database className="h-3.5 w-3.5 text-[#38bdf8]" />
+                <span>数据包</span>
+                <span
+                  className={`h-2 w-2 rounded-full ${
+                    bundleSource === 'imported' ? 'bg-amber-400' : 'bg-emerald-400'
+                  }`}
+                />
+              </button>
+
               <button
                 type="button"
                 onClick={onOpenAiSettings}
@@ -369,25 +418,35 @@ export function BanTopBar({
         </div>
 
         {/* ================= MOBILE COMPACT HEADER (< 768px) ================= */}
-        <div className="flex items-center justify-between gap-2 px-3 py-1.5 md:hidden">
-          <div className="flex min-w-0 items-center gap-2">
-            <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-md border border-[#38bdf8]/40 bg-[#38bdf8]/15 text-[#38bdf8]">
-              <Shield className="h-4 w-4" />
+        <div className="flex items-center justify-between gap-1.5 px-2.5 py-1.5 md:hidden">
+          <div className="flex min-w-0 flex-1 items-center gap-1.5">
+            <div className="flex h-7 w-7 shrink-0 items-center justify-center rounded-md border border-[#38bdf8]/40 bg-[#38bdf8]/15 text-[#38bdf8]">
+              <Shield className="h-3.5 w-3.5" />
             </div>
             <div className="min-w-0 leading-tight">
-              <div className="truncate text-xs font-bold text-slate-100">卫戍协议·规程</div>
-              <div className="font-mono text-[10px] text-slate-400">
+              <div className="flex items-center gap-1">
+                <span className="truncate text-xs font-bold text-slate-100">卫戍协议·规程</span>
+                <button
+                  type="button"
+                  onClick={() => onOpenDataUpdate?.()}
+                  aria-label="打开数据包管理"
+                  className="shrink-0 rounded bg-[#f59e0b]/15 px-1 py-0.5 font-mono text-[9px] font-semibold text-[#f59e0b]"
+                >
+                  {bundle.manifest.patchVersion}
+                </button>
+              </div>
+              <div className="truncate font-mono text-[10px] text-slate-400">
                 L{shopLevelL} · 存活 {summary.aliveVisibleUnits}/{summary.totalVisibleUnits} · 必出{' '}
                 {summary.guaranteedHitCount}
               </div>
             </div>
           </div>
 
-          <div className="flex items-center gap-1.5">
+          <div className="flex shrink-0 items-center gap-1">
             <button
               type="button"
               onClick={() => setMobileOverlayOpen(true)}
-              className={`inline-flex min-h-[44px] items-center gap-1.5 rounded-lg border px-3 text-xs font-semibold transition active:scale-[0.98] ${
+              className={`inline-flex min-h-[44px] items-center gap-1 rounded-lg border px-2.5 text-xs font-semibold transition active:scale-[0.98] ${
                 summary.totalEffectiveBans > 0
                   ? 'border-[#ef4444]/70 bg-[#ef4444]/20 text-red-100'
                   : 'border-[#38bdf8]/50 bg-[#161f2e] text-slate-100'
@@ -399,13 +458,28 @@ export function BanTopBar({
 
             <button
               type="button"
+              onClick={() => onOpenDataUpdate?.()}
+              aria-label="数据包与热更新"
+              className="relative inline-flex min-h-[44px] items-center gap-1 rounded-lg border border-[#243247] bg-[#161f2e] px-2 text-xs font-medium text-slate-200 transition active:scale-[0.98]"
+            >
+              <Database className="h-3.5 w-3.5 text-[#38bdf8]" />
+              <span>数据包</span>
+              <span
+                className={`h-1.5 w-1.5 rounded-full ${
+                  bundleSource === 'imported' ? 'bg-amber-400' : 'bg-emerald-400'
+                }`}
+              />
+            </button>
+
+            <button
+              type="button"
               onClick={onOpenAiSettings}
               aria-label="AI 设置"
-              className="relative flex min-h-[44px] min-w-[44px] items-center justify-center rounded-lg border border-[#243247] bg-[#161f2e] text-slate-200"
+              className="relative flex min-h-[44px] min-w-[40px] items-center justify-center rounded-lg border border-[#243247] bg-[#161f2e] text-slate-200"
             >
               <Settings className="h-4 w-4" />
               <span
-                className={`absolute right-2 top-2 h-2 w-2 rounded-full ${
+                className={`absolute right-1.5 top-2 h-2 w-2 rounded-full ${
                   aiConfigured ? 'bg-amber-400' : 'bg-emerald-400'
                 }`}
               />

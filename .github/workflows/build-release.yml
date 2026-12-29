@@ -1,0 +1,290 @@
+name: Build and Release (M4 Dual-Platform)
+
+on:
+  workflow_dispatch:
+    inputs:
+      release_tag:
+        description: "Optional version label for manual dispatch artifacts (e.g. v0.4.0-rc1)"
+        required: false
+        default: ""
+        type: string
+  push:
+    tags:
+      - "v*"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  ci-verify:
+    name: Verify Python Pipeline & Monorepo
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Python 3.11
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: "pip"
+          cache-dependency-path: "pipeline/requirements.txt"
+
+      - name: Install Python pipeline dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install -e "./pipeline[dev]"
+
+      - name: Run Python pipeline unit tests
+        run: pytest -q pipeline/tests
+
+      - name: Setup pnpm
+        uses: pnpm/action-setup@v4
+        with:
+          version: 12
+
+      - name: Setup Node.js 24
+        uses: actions/setup-node@v4
+        with:
+          node-version: "24"
+          cache: "pnpm"
+
+      - name: Install workspace dependencies
+        run: pnpm install --frozen-lockfile
+
+      - name: Run monorepo typecheck
+        run: pnpm typecheck
+
+      - name: Run monorepo build
+        run: pnpm build
+
+      - name: Run monorepo tests
+        run: pnpm test
+
+  publish-bundle:
+    name: Build & Publish Offline Data Bundle
+    runs-on: ubuntu-latest
+    needs: ci-verify
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Python 3.11
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: "pip"
+          cache-dependency-path: "pipeline/requirements.txt"
+
+      - name: Install Python pipeline
+        run: |
+          python -m pip install --upgrade pip
+          pip install -e "./pipeline"
+
+      - name: Build static data bundle
+        run: python -m weishu_pipeline build
+
+      - name: Verify SHA-256 and generate data_version.txt
+        shell: bash
+        run: |
+          python - <<'PY'
+          import hashlib
+          import json
+          import shutil
+          from pathlib import Path
+
+          dist_dir = Path("data/dist")
+          out_dir = Path("release-out/bundle-latest")
+          out_dir.mkdir(parents=True, exist_ok=True)
+
+          bundle_path = dist_dir / "bundle.json"
+          manifest_path = dist_dir / "manifest.json"
+
+          manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
+          actual_sha = hashlib.sha256(bundle_path.read_bytes()).hexdigest().lower()
+          expected_sha = str(manifest["sha256"]).lower()
+          if actual_sha != expected_sha:
+              raise SystemExit(
+                  f"SHA-256 mismatch: manifest={expected_sha} actual={actual_sha}"
+              )
+
+          shutil.copy2(bundle_path, out_dir / "bundle.json")
+          shutil.copy2(manifest_path, out_dir / "manifest.json")
+
+          version_lines = [
+              f"bundleVersion={manifest['bundleVersion']}",
+              f"patchVersion={manifest['patchVersion']}",
+              f"gameDataVersion={manifest['gameDataVersion']}",
+              f"seasonId={manifest['seasonId']}",
+              f"schemaVersion={manifest['schemaVersion']}",
+              f"sha256={actual_sha}",
+          ]
+          (out_dir / "data_version.txt").write_text(
+              "\n".join(version_lines) + "\n", encoding="utf-8"
+          )
+          print(f"Verified bundle {manifest['bundleVersion']} ({actual_sha[:16]}...)")
+          PY
+
+      - name: Upload bundle artifacts
+        uses: actions/upload-artifact@v4
+        with:
+          name: stronghold-bundle-latest
+          path: |
+            release-out/bundle-latest/bundle.json
+            release-out/bundle-latest/manifest.json
+            release-out/bundle-latest/data_version.txt
+          if-no-files-found: error
+
+      - name: Attach bundle files to GitHub Release
+        if: startsWith(github.ref, 'refs/tags/v')
+        uses: softprops/action-gh-release@v2
+        with:
+          files: |
+            release-out/bundle-latest/bundle.json
+            release-out/bundle-latest/manifest.json
+            release-out/bundle-latest/data_version.txt
+          fail_on_unmatched_files: true
+
+  build-windows-exe:
+    name: Build Windows Tauri 2.0 Installer (.exe)
+    runs-on: windows-latest
+    needs: ci-verify
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup pnpm
+        uses: pnpm/action-setup@v4
+        with:
+          version: 12
+
+      - name: Setup Node.js 24
+        uses: actions/setup-node@v4
+        with:
+          node-version: "24"
+          cache: "pnpm"
+
+      - name: Setup Rust stable toolchain
+        uses: dtolnay/rust-toolchain@stable
+
+      - name: Cache Rust build artifacts
+        uses: swatinem/rust-cache@v2
+        with:
+          workspaces: "apps/desktop/src-tauri -> target"
+
+      - name: Install workspace dependencies
+        run: pnpm install --frozen-lockfile
+
+      - name: Build web frontend bundle
+        run: pnpm --filter @weishu/web build
+
+      - name: Run Tauri Rust unit tests
+        working-directory: apps/desktop/src-tauri
+        run: cargo test
+
+      - name: Build Windows NSIS installer (.exe)
+        run: pnpm --filter @weishu/desktop build:exe
+
+      - name: Upload Windows .exe installer artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: stronghold-windows-exe
+          path: apps/desktop/src-tauri/target/release/bundle/nsis/*.exe
+          if-no-files-found: error
+
+      - name: Attach Windows .exe installer to GitHub Release
+        if: startsWith(github.ref, 'refs/tags/v')
+        uses: softprops/action-gh-release@v2
+        with:
+          files: apps/desktop/src-tauri/target/release/bundle/nsis/*.exe
+          fail_on_unmatched_files: true
+
+  build-android-apk:
+    name: Build Android Capacitor APK (.apk)
+    runs-on: ubuntu-latest
+    needs: ci-verify
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup pnpm
+        uses: pnpm/action-setup@v4
+        with:
+          version: 12
+
+      - name: Setup Node.js 24
+        uses: actions/setup-node@v4
+        with:
+          node-version: "24"
+          cache: "pnpm"
+
+      - name: Setup JDK 17
+        uses: actions/setup-java@v4
+        with:
+          distribution: "temurin"
+          java-version: "17"
+
+      - name: Setup Android SDK
+        uses: android-actions/setup-android@v3
+
+      - name: Install Android SDK 35 platform and build-tools
+        run: sdkmanager "platforms;android-35" "build-tools;35.0.0"
+
+      - name: Setup Gradle
+        uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: "8.9"
+
+      - name: Install workspace dependencies
+        run: pnpm install --frozen-lockfile
+
+      - name: Build web frontend bundle
+        run: pnpm --filter @weishu/web build
+
+      - name: Sync offline web assets to Capacitor shell
+        run: pnpm --filter @weishu/mobile sync:web
+
+      - name: Run Capacitor Android sync
+        working-directory: apps/mobile
+        run: npx cap sync android
+
+      - name: Build Android APK (Release if keystore configured, else Debug)
+        working-directory: apps/mobile/android
+        env:
+          ANDROID_KEYSTORE_BASE64: ${{ secrets.ANDROID_KEYSTORE_BASE64 }}
+          WEISHU_KEYSTORE_PASSWORD: ${{ secrets.ANDROID_KEYSTORE_PASSWORD }}
+          WEISHU_KEY_ALIAS: ${{ secrets.ANDROID_KEY_ALIAS }}
+          WEISHU_KEY_PASSWORD: ${{ secrets.ANDROID_KEY_PASSWORD }}
+        run: |
+          if [ -f ./gradlew ]; then
+            chmod +x ./gradlew
+            GRADLE_CMD="./gradlew"
+          else
+            GRADLE_CMD="gradle"
+          fi
+
+          if [ -n "$ANDROID_KEYSTORE_BASE64" ] && [ -n "$WEISHU_KEYSTORE_PASSWORD" ] && [ -n "$WEISHU_KEY_ALIAS" ] && [ -n "$WEISHU_KEY_PASSWORD" ]; then
+            export WEISHU_KEYSTORE_PATH="$(pwd)/app/release.keystore"
+            echo "$ANDROID_KEYSTORE_BASE64" | base64 --decode > "$WEISHU_KEYSTORE_PATH"
+            $GRADLE_CMD assembleRelease --no-daemon
+          else
+            $GRADLE_CMD assembleDebug --no-daemon
+          fi
+
+      - name: Upload Android APK artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: stronghold-android-apk
+          path: apps/mobile/android/app/build/outputs/apk/**/*.apk
+          if-no-files-found: error
+
+      - name: Attach Android APK to GitHub Release
+        if: startsWith(github.ref, 'refs/tags/v')
+        uses: softprops/action-gh-release@v2
+        with:
+          files: apps/mobile/android/app/build/outputs/apk/**/*.apk
+          fail_on_unmatched_files: true

@@ -1,0 +1,20 @@
+{
+  "name": "卫戍协议·规程 战术助手",
+  "short_name": "卫戍协议助手",
+  "description": "明日方舟《卫戍协议·规程》全离线策略图谱、叠层/DPS计算与免重装热更工作台",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#0b0f17",
+  "theme_color": "#0b0f17",
+  "lang": "zh-CN",
+  "icons": [
+    {
+      "src": "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%230b0f17'/%3E%3Cpolygon points='32,8 54,20 54,44 32,56 10,44 10,20' fill='%23161f2e' stroke='%2338bdf8' stroke-width='3'/%3E%3Cpolygon points='32,18 44,25 44,39 32,46 20,39 20,25' fill='%23f59e0b'/%3E%3C/svg%3E",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}

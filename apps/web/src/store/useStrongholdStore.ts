@@ -26,11 +26,13 @@ import type {
   SelectedEntity,
 } from '../panels/contracts';
 import {
+  detectPlatformKind,
   getEmbeddedBundle,
   loadInitialBundle,
+  type PlatformKind,
   resetToEmbeddedBundle,
   saveImportedBundle,
-} from '../platform/bundleLoader';
+} from '../platform';
 
 const AI_CONFIG_STORAGE_KEY = 'weishu_ai_config_v1';
 
@@ -51,6 +53,7 @@ export interface StrongholdState {
   // Core bundle & match configuration
   bundle: StrongholdBundle;
   bundleSource: BundleSource;
+  platformKind: PlatformKind;
   selectedModeId: string;
   dynamicBannedBondIds: string[];
   lockedWantBondIds: string[];
@@ -101,6 +104,8 @@ export interface StrongholdState {
   importDpsPreset: (charId: string) => void;
   setSharedBondStacks: (bondStacks: Record<string, number>) => void;
   setAiConfig: (partial: Partial<AiConfig>) => void;
+  setPlatformKind: (kind: PlatformKind) => void;
+  applyHotUpdatedBundle: (nextBundle: StrongholdBundle, source?: BundleSource) => void;
   importCustomBundle: (rawOrJson: string | StrongholdBundle) => Promise<void>;
   hydratePersistedBundle: () => Promise<void>;
   resetBundleToEmbedded: () => Promise<void>;
@@ -220,6 +225,7 @@ function buildStrongholdStateCreator(initialBundle: StrongholdBundle) {
   ): StrongholdState => ({
     bundle: initialBundle,
     bundleSource: 'embedded',
+    platformKind: detectPlatformKind(),
     selectedModeId: initialModeId,
     dynamicBannedBondIds: [],
     lockedWantBondIds: [],
@@ -466,6 +472,34 @@ function buildStrongholdStateCreator(initialBundle: StrongholdBundle) {
         persistAiConfig(next);
         return { aiConfig: next };
       }),
+
+    setPlatformKind: (kind) => set({ platformKind: kind }),
+
+    applyHotUpdatedBundle: (nextBundle, source = 'imported') => {
+      const state = get();
+      const keepMode = nextBundle.modes.some((m) => m.modeId === state.selectedModeId);
+      const nextModeId = keepMode ? state.selectedModeId : resolveDefaultModeId(nextBundle);
+
+      const computed = computeEngineOutputs({
+        bundle: nextBundle,
+        selectedModeId: nextModeId,
+        dynamicBannedBondIds: [],
+        shopLevelL: state.shopLevelL,
+        includeTheorycrafted: state.includeTheorycrafted,
+      });
+
+      set({
+        bundle: nextBundle,
+        bundleSource: source,
+        selectedModeId: nextModeId,
+        dynamicBannedBondIds: [],
+        lockedWantBondIds: [],
+        selectedEntity: null,
+        mindmapFocusId: null,
+        highlightedRetrievalPath: null,
+        ...computed,
+      });
+    },
 
     importCustomBundle: async (rawOrJson) => {
       const state = get();
