@@ -1,0 +1,31 @@
+{
+  "activityId": "act3autochess",
+  "versionId": "V3_1_1",
+  "containerKey": "AUTOCHESS",
+  "seasonName": "规程",
+  "enrollId": "act3autochess_hotfix1",
+  "sortId": 2,
+  "startTime": 1796166000,
+  "endTime": 4092580799,
+  "gameDataVersion": "VersionControl:80.4.0",
+  "change": "130719 on 2026/12/08",
+  "stream": "Stream://torappu-data/v080/rel80.0",
+  "dataVersionRaw": "Stream://torappu-data/v080/rel80.0\nChange:130719 on 2026/12/08\nVersionControl:80.4.0",
+  "sourceUrls": {
+    "data_version.txt": "https://torappu.prts.wiki/gamedata/latest/excel/data_version.txt",
+    "activity_table.json": "local_cache",
+    "character_table.json": "local_cache"
+  },
+  "syncedAt": "2026-12-28T10:21:46.415615+00:00",
+  "counts": {
+    "bonds": 26,
+    "shopChars": 156,
+    "charChess": 312,
+    "garrisons": 345,
+    "shopTraps": 70,
+    "trapChess": 116,
+    "modes": 26,
+    "strategies": 61,
+    "charactersSubset": 227
+  }
+}

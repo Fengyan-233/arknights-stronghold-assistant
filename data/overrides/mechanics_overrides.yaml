@@ -1,0 +1,100 @@
+# PRTS 机制勘误补丁与 docs/WORK_PLAN.md §8.2 待实测边界机制开关默认值
+
+schema_version: "1.0.0"
+
+# 版本热修水位线元数据（随热修推进更新）
+patch_meta:
+  act3autochess:
+    V3_1_1:
+      patchEffectiveDate: "2026-12-02T16:00:00+08:00"
+      changelogSummary:
+        - "当前常驻赛季为《卫戍协议·规程》(act3autochess V3_1_1)，拉特兰轮换出池，新增乌萨斯/伊比利亚/莱塔尼亚。"
+        - "2026-12-02 热修：5阶【凛御银灰】(char_1045_svash2)叠层上限加成范围由仅身前一格加强为【自身及身前一格】。"
+        - "4阶【华法琳】白/金特质(garrison_143_a/b)与5阶【阿米娅】(extra_cnt)存在触发次数差异（105层 vs 84层）。"
+        - "6阶【魔王】第一盟约为调和，简易通讯机候选集为空时100%回退同名卡。"
+
+# docs/WORK_PLAN.md §8.2 待实测边界机制默认开关
+mechanics_config:
+  # 8.2.4 多乘算上限（如凛御银灰 + Mon3tr）叠加方式：additive_in_bucket | multiplicative_chain
+  multiCapMultMode: "additive_in_bucket"
+  # 8.2.5 触顶残留截断模式：truncate_to_cap | allow_overflow | strict_floor
+  capRemainderMode: "truncate_to_cap"
+  # 8.2.3 金(143_b)与白(143_a)华法琳同时朝向同一干员是否共享上限
+  warfarinMixedCapShared: false
+  # 8.2.5 佩佩 garrison_237 吃朝向谁的阿米娅：pepe | back_unit
+  pepeBackAmiyaTarget: "pepe"
+  # 8.2.2 检索候选池抽样权重：uniform | remaining_copies
+  retrievalSamplingWeight: "uniform"
+
+# PRTS 人工机制勘误记录（合入 descRendered 或供引擎与校验器引用）
+prts_errata:
+  - id: "errata_true_damage_hp_loss"
+    scope: "global"
+    note: "PRTS 勘误：部分装备/盟约文案中‘流失生命值’在游戏内结算实为真实伤害或固定扣血，不吃物法减伤。"
+  - id: "errata_transfer_keeps_first_bond"
+    scope: "equip:chess_item_6_03_e_a"
+    note: "变形同构体配合带 giveBondId 装备为携带者新增盟约，不会覆盖原盟约，亦不改变第一盟约（bondIds[0]）。"
+  - id: "errata_comm_device_empty_fallback"
+    scope: "equip:chess_item_2_06_e_a"
+    note: "官方隐藏空集规则：使用简易通讯机时若候选集 C 为空（排除策略特殊干员及自身后无匹配第一盟约干员），100% 返回锚点干员的同名卡（如魔王）。"
+  - id: "errata_tocka_kill_count"
+    scope: "unit:char_4244_tocka"
+    note: "待局内复核：冻河 garrison_190/246 底层 blackboard 含 kill_count=2，文案描述为‘每有一名敌人被击倒’，需实测确认触发步长。"
+  - id: "errata_svash2_v311_range"
+    scope: "unit:char_1045_svash2"
+    note: "V3_1_1 热修已将凛御银灰叠层上限范围由身前一格调整为自身及身前一格（range_id=1-1）。"
+
+# 策略（StrategyDef）PRTS 乘算/加算勘误备注
+strategy_mechanics_notes:
+  band_amiya: "【众志合一】为直接乘算攻击力/生命上限加成（+20%/30%/40%）。"
+  band_pepe: "独立于商店5阶干员【佩佩】，策略侧重萨尔贡定向产出。"
+  band_warfarin: "独立于商店4阶干员【华法琳】，注意避免与干员特质概念混淆。"
+
+# 定向检索装备结构化规则覆写（匹配 EquipSearchRule Schema）
+equip_search_rules:
+  简易通讯机:
+    retrievalKind: "comm_device"
+    searchRule:
+      kind: "comm_device"
+      emptySetFallbackToSelf: true
+      choiceCount: 1
+      sameTierOnly: false
+      usesFirstBond: true
+      note: "销毁锚点干员，随机得1名（进阶2名）拥有其第一盟约且 tier<=L 的干员；候选集为空时100%回退返回锚点同名干员（如魔王）。"
+  寻呼模块:
+    retrievalKind: "pager_module"
+    searchRule:
+      kind: "pager_module"
+      emptySetFallbackToSelf: false
+      choiceCount: 3
+      sameTierOnly: false
+      usesFirstBond: true
+      note: "展示至多3名不重复、拥有锚点第一盟约且 tier<=L 的干员，免费3选1；当 |C|<=3 时100%必出目标。"
+  人事部记录:
+    retrievalKind: "hr_record"
+    searchRule:
+      kind: "hr_record"
+      emptySetFallbackToSelf: false
+      choiceCount: 1
+      sameTierOnly: false
+      usesFirstBond: true
+      note: "立即特殊刷新1次调度中心，优先出现拥有锚点第一盟约且 tier<=L 的干员。"
+  信标:
+    retrievalKind: "beacon"
+    searchRule:
+      kind: "beacon"
+      emptySetFallbackToSelf: false
+      choiceCount: 2
+      sameTierOnly: true
+      usesFirstBond: false
+      note: "销毁目标干员，展示2名同等阶干员2选1；同盟模拟中下回合向对应盟约人数最多队友发送1个原干员。"
+  拟态物质:
+    retrievalKind: "mimic"
+    searchRule:
+      kind: "mimic"
+      emptySetFallbackToSelf: false
+      choiceCount: 1
+      minOwnedCopiesForGuaranteedCopy: 2
+      sameTierOnly: true
+      usesFirstBond: false
+      note: "已拥有>=2名该初始干员时100%再获得1名同名初始干员（直合精锐）；否则随机获得1名同阶干员。"

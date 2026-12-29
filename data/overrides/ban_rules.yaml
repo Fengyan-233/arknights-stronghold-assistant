@@ -1,0 +1,70 @@
+# Ban 位分组、模式默认 Ban 配额与免疫 Ban 规则配置（act3autochess 卫戍协议·规程）
+# 与 docs/WORK_PLAN.md §3.1 / §4.1 保持一致
+
+season_id: "act3autochess"
+
+# 主/副/特殊盟约显式分组（当官方新增盟约时，build_bundle 会按 identifier / activeType / noStack 自动兜底归类）
+bond_groups:
+  core:
+    - yanShip        # 炎
+    - sargonShip     # 萨尔贡
+    - victoriaShip   # 维多利亚
+    - kjeragShip     # 谢拉格
+    - egirShip       # 阿戈尔
+    - siracusaShip   # 叙拉古
+    - kazimierzShip  # 卡西米尔
+    - ursusShip      # 乌萨斯
+    - iberiaShip     # 伊比利亚
+    - lethaniaShip   # 莱塔尼亚
+  sub_combat:
+    - preciShip      # 精准
+    - swiftShip      # 迅捷
+    - skillfulShip   # 灵巧
+    - steadShip      # 坚守
+    - deputShip      # 助力
+    - raidShip       # 突袭
+    - indomShip      # 不屈
+    - docShip        # 聚合
+    - arcaneShip     # 奥术
+  sub_bench:
+    - visiShip       # 远见（整备区可激活）
+    - miraShip       # 奇迹（整备区可激活）
+    - investShip     # 投资人（整备区可激活）
+  special:
+    - maniShip       # 调和（不可叠层，核心激活数 +1）
+    - emptyShip      # 协防干员（fallback 盟约，不可叠层）
+    - soloShip       # 独行（仅 1 人在场生效，不可叠层）
+    - suntShip       # 绝技（noSelect=true，不可叠层）
+
+# 免疫 Ban 盟约列表：协防干员 / 独行 / 绝技 / 常规模式下的调和
+immune_to_ban:
+  - emptyShip        # 协防干员
+  - soloShip         # 独行
+  - suntShip         # 绝技
+  - maniShip         # 调和
+
+# 策略专属特殊干员（简易通讯机等第一盟约检索候选池排除对象）
+special_policy_unit_char_ids:
+  - char_616_pithst  # 盟约·辅助干员（isHidden=true，调和）
+  - char_618_acrbot  # “暴躁铁皮”（isHidden=true，协防干员）
+
+# 各模式默认开局随机 Ban 配额（待 8.2.1 局内实测细化，当前提供常用参考默认）
+mode_default_ban_quotas:
+  mode_multi_funny:
+    coreBanCount: 0
+    subBanCount: 0
+  mode_multi_normal:
+    coreBanCount: 4
+    subBanCount: 4
+  mode_multi_hard:
+    coreBanCount: 5
+    subBanCount: 4
+  mode_multi_abyss:
+    coreBanCount: 5
+    subBanCount: 5
+  mode_single_funny:
+    coreBanCount: 0
+    subBanCount: 0
+  default_high_difficulty:
+    coreBanCount: 5
+    subBanCount: 4

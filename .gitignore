@@ -1,0 +1,48 @@
+# Dependencies
+node_modules/
+.pnpm-store/
+
+# Build outputs
+dist/
+build/
+out/
+*.tsbuildinfo
+coverage/
+
+# Python virtual environments & caches
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# Raw data cache (10MB+ official tables, never commit)
+data/raw_cache/
+
+# Secrets, local env & browser cookies
+.env
+.env.*
+*.local
+cookies/
+*cookies*.json
+*cookies*.txt
+*.cookie
+*.key
+secret.key
+
+# Local AI / MCP runtime tools & GemLatch sandbox artifacts (never commit)
+.tools/
+.runtime/
+.mcp-trash/
+.gemlatch/
+
+# Logs & OS files
+*.log
+npm-debug.log*
+pnpm-debug.log*
+.DS_Store
+Thumbs.db
