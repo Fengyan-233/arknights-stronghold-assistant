@@ -9,6 +9,7 @@ description = "Offline Arknights Stronghold Protocol gamedata sync and static bu
 requires-python = ">=3.11"
 dependencies = [
   "httpx>=0.27.0",
+  "Pillow>=10.0.0",
   "PyYAML>=6.0.1",
 ]
 
