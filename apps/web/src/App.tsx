@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react';
 import { AiSettingsModal } from './components/AiSettingsModal';
 import { BanTopBar } from './components/BanTopBar';
 import { DataUpdateModal } from './components/DataUpdateModal';
+import { HeuristicsDrawer } from './components/HeuristicsDrawer';
 import { ResponsivePanelShell } from './components/ResponsivePanelShell';
 import { StrongholdCanvas } from './graph';
 import { BondOverviewPanel } from './panels/BondOverviewPanel';
@@ -15,10 +16,13 @@ import {
   getPlatformAdapter,
 } from './platform';
 import { useStrongholdStore } from './store/useStrongholdStore';
+import { ArchetypeGuideView } from './views/ArchetypeGuideView';
+import { BondMatrixView } from './views/BondMatrixView';
 
 export function App() {
   const [aiModalOpen, setAiModalOpen] = useState(false);
   const [dataModalOpen, setDataModalOpen] = useState(false);
+  const [heuristicsDrawerOpen, setHeuristicsDrawerOpen] = useState(false);
   const [alwaysOnTop, setAlwaysOnTop] = useState(false);
 
   const bundle = useStrongholdStore((s) => s.bundle);
@@ -32,6 +36,8 @@ export function App() {
   const graphMode = useStrongholdStore((s) => s.graphMode);
   const networkLayout = useStrongholdStore((s) => s.networkLayout);
   const hideBannedNodes = useStrongholdStore((s) => s.hideBannedNodes);
+  const showCoreHubs = useStrongholdStore((s) => s.showCoreHubs);
+  const coreFilterBondId = useStrongholdStore((s) => s.coreFilterBondId);
   const edgeToggles = useStrongholdStore((s) => s.edgeToggles);
   const selectedEntity = useStrongholdStore((s) => s.selectedEntity);
   const mindmapFocusId = useStrongholdStore((s) => s.mindmapFocusId);
@@ -41,6 +47,8 @@ export function App() {
   const drawerOpen = useStrongholdStore((s) => s.drawerOpen);
   const mobileSheetDetent = useStrongholdStore((s) => s.mobileSheetDetent);
   const includeTheorycrafted = useStrongholdStore((s) => s.includeTheorycrafted);
+  const recommendSortBy = useStrongholdStore((s) => s.recommendSortBy);
+  const userHeuristics = useStrongholdStore((s) => s.userHeuristics);
   const aiConfig = useStrongholdStore((s) => s.aiConfig);
   const stackingPresetUnitIds = useStrongholdStore((s) => s.stackingPresetUnitIds);
   const dpsPresetCharId = useStrongholdStore((s) => s.dpsPresetCharId);
@@ -57,13 +65,21 @@ export function App() {
   const setShopLevelL = useStrongholdStore((s) => s.setShopLevelL);
   const setGraphMode = useStrongholdStore((s) => s.setGraphMode);
   const setHideBannedNodes = useStrongholdStore((s) => s.setHideBannedNodes);
+  const setShowCoreHubs = useStrongholdStore((s) => s.setShowCoreHubs);
+  const setCoreFilterBondId = useStrongholdStore((s) => s.setCoreFilterBondId);
   const selectEntity = useStrongholdStore((s) => s.selectEntity);
   const openMindmapFor = useStrongholdStore((s) => s.openMindmapFor);
+  const openGuideFor = useStrongholdStore((s) => s.openGuideFor);
   const setHighlightedRetrievalPath = useStrongholdStore((s) => s.setHighlightedRetrievalPath);
   const setActivePanelTab = useStrongholdStore((s) => s.setActivePanelTab);
   const setDrawerOpen = useStrongholdStore((s) => s.setDrawerOpen);
   const setMobileSheetDetent = useStrongholdStore((s) => s.setMobileSheetDetent);
   const setIncludeTheorycrafted = useStrongholdStore((s) => s.setIncludeTheorycrafted);
+  const setRecommendSortBy = useStrongholdStore((s) => s.setRecommendSortBy);
+  const addUserHeuristic = useStrongholdStore((s) => s.addUserHeuristic);
+  const updateUserHeuristic = useStrongholdStore((s) => s.updateUserHeuristic);
+  const deleteUserHeuristic = useStrongholdStore((s) => s.deleteUserHeuristic);
+  const importUserHeuristics = useStrongholdStore((s) => s.importUserHeuristics);
   const importStackingPreset = useStrongholdStore((s) => s.importStackingPreset);
   const importDpsPreset = useStrongholdStore((s) => s.importDpsPreset);
   const setSharedBondStacks = useStrongholdStore((s) => s.setSharedBondStacks);
@@ -96,7 +112,7 @@ export function App() {
     }
   }, [hydratePersistedBundle, setPlatformKind]);
 
-  // PC tactical keyboard shortcuts: 1=Network, 2=Mindmap, H=Hide Banned, Esc=Close/Clear
+  // PC tactical keyboard shortcuts: 1=Network, 2=Matrix, 3=Guide, H=Hide Banned, Esc=Close/Clear
   useEffect(() => {
     const onKeyDown = (e: KeyboardEvent) => {
       const target = e.target as HTMLElement | null;
@@ -113,11 +129,15 @@ export function App() {
       if (e.key === '1') {
         setGraphMode('network');
       } else if (e.key === '2') {
-        setGraphMode('mindmap');
+        setGraphMode('matrix');
+      } else if (e.key === '3') {
+        setGraphMode('guide');
       } else if (e.key === 'h' || e.key === 'H') {
         setHideBannedNodes(!useStrongholdStore.getState().hideBannedNodes);
       } else if (e.key === 'Escape') {
-        if (dataModalOpen) {
+        if (heuristicsDrawerOpen) {
+          setHeuristicsDrawerOpen(false);
+        } else if (dataModalOpen) {
           setDataModalOpen(false);
         } else if (aiModalOpen) {
           setAiModalOpen(false);
@@ -133,6 +153,7 @@ export function App() {
   }, [
     aiModalOpen,
     dataModalOpen,
+    heuristicsDrawerOpen,
     selectEntity,
     setGraphMode,
     setHideBannedNodes,
@@ -203,30 +224,70 @@ export function App() {
       />
 
       <main className="relative flex min-h-0 flex-1 overflow-hidden">
-        {/* Primary Pure-Canvas G6 v5 Graph & Mindmap Viewport */}
+        {/* Primary Viewport: Network Canvas / Bond Matrix Table / Illustrated Archetype Guide */}
         <div className="relative h-full min-w-0 flex-1 pb-[86px] md:pb-0">
-          <StrongholdCanvas
-            bundle={bundle}
-            banResult={banResult}
-            forwardRadar={forwardRadar}
-            recommendResult={recommendResult}
-            graphMode={graphMode}
-            networkLayout={networkLayout}
-            hideBannedNodes={hideBannedNodes}
-            edgeToggles={edgeToggles}
-            selectedEntity={selectedEntity}
-            lockedWantBondIds={lockedWantBondIds}
-            mindmapFocusId={mindmapFocusId}
-            highlightedRetrievalPath={highlightedRetrievalPath}
-            shopLevelL={shopLevelL}
-            onSelectEntity={selectEntity}
-            onToggleBanBond={toggleBanBond}
-            onToggleWantBond={toggleWantBond}
-            onOpenMindmapFor={openMindmapFor}
-            onImportStackingPreset={importStackingPreset}
-            onImportDpsPreset={importDpsPreset}
-            className="h-full w-full"
-          />
+          {graphMode === 'network' && (
+            <StrongholdCanvas
+              bundle={bundle}
+              banResult={banResult}
+              forwardRadar={forwardRadar}
+              recommendResult={recommendResult}
+              graphMode={graphMode}
+              networkLayout={networkLayout}
+              hideBannedNodes={hideBannedNodes}
+              edgeToggles={edgeToggles}
+              selectedEntity={selectedEntity}
+              lockedWantBondIds={lockedWantBondIds}
+              mindmapFocusId={mindmapFocusId}
+              highlightedRetrievalPath={highlightedRetrievalPath}
+              shopLevelL={shopLevelL}
+              showCoreHubs={showCoreHubs}
+              coreFilterBondId={coreFilterBondId}
+              onToggleShowCoreHubs={() => setShowCoreHubs(!showCoreHubs)}
+              onChangeCoreFilterBondId={setCoreFilterBondId}
+              onChangeGraphMode={setGraphMode}
+              onSelectEntity={selectEntity}
+              onToggleBanBond={toggleBanBond}
+              onToggleWantBond={toggleWantBond}
+              onOpenMindmapFor={openGuideFor}
+              onImportStackingPreset={importStackingPreset}
+              onImportDpsPreset={importDpsPreset}
+              className="h-full w-full"
+            />
+          )}
+
+          {graphMode === 'matrix' && (
+            <BondMatrixView
+              bundle={bundle}
+              banResult={banResult}
+              hideBannedNodes={hideBannedNodes}
+              selectedEntity={selectedEntity}
+              lockedWantBondIds={lockedWantBondIds}
+              onSelectEntity={selectEntity}
+              onToggleBanBond={toggleBanBond}
+              onToggleWantBond={toggleWantBond}
+              onChangeGraphMode={setGraphMode}
+            />
+          )}
+
+          {graphMode === 'guide' && (
+            <ArchetypeGuideView
+              bundle={bundle}
+              banResult={banResult}
+              recommendResult={recommendResult}
+              focusId={mindmapFocusId}
+              userHeuristics={userHeuristics}
+              aiConfig={aiConfig}
+              onChangeGraphMode={setGraphMode}
+              onSelectFocus={openGuideFor}
+              onSelectEntity={selectEntity}
+              onImportStackingPreset={importStackingPreset}
+              onImportDpsPreset={importDpsPreset}
+              onOpenHeuristicsDrawer={() => setHeuristicsDrawerOpen(true)}
+              onAddUserHeuristic={addUserHeuristic}
+              onOpenAiSettings={() => setAiModalOpen(true)}
+            />
+          )}
         </div>
 
         {/* Responsive PC Right Drawer / Mobile 3-Detent BottomSheet */}
@@ -267,8 +328,14 @@ export function App() {
               banResult={banResult}
               recommendResult={recommendResult}
               includeTheorycrafted={includeTheorycrafted}
+              sortBy={recommendSortBy}
+              userHeuristics={userHeuristics}
               aiConfig={aiConfig}
               onToggleIncludeTheorycrafted={setIncludeTheorycrafted}
+              onChangeSortBy={setRecommendSortBy}
+              onAddUserHeuristic={addUserHeuristic}
+              onOpenHeuristicsDrawer={() => setHeuristicsDrawerOpen(true)}
+              onOpenGuide={openGuideFor}
               onOpenMindmap={openMindmapFor}
               onImportStacking={importStackingPreset}
               onImportDps={importDpsPreset}
@@ -328,6 +395,20 @@ export function App() {
         onImportCustomBundle={importCustomBundle}
         onResetBundleToEmbedded={resetBundleToEmbedded}
         onClose={() => setDataModalOpen(false)}
+      />
+
+      <HeuristicsDrawer
+        open={heuristicsDrawerOpen}
+        bundle={bundle}
+        banResult={banResult}
+        userHeuristics={userHeuristics}
+        focusArchetypeId={mindmapFocusId}
+        onAdd={addUserHeuristic}
+        onUpdate={updateUserHeuristic}
+        onDelete={deleteUserHeuristic}
+        onImport={importUserHeuristics}
+        onSelectEntity={selectEntity}
+        onClose={() => setHeuristicsDrawerOpen(false)}
       />
     </div>
   );

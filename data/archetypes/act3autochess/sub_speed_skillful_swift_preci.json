@@ -1,6 +1,6 @@
 {
   "archetypeId": "sub_speed_skillful_swift_preci",
-  "title": "灵巧+迅捷+精准 跨阵营极速高频连发流",
+  "title": "灵巧 · 迅捷 · 精准",
   "origin": "community_extracted",
   "verificationStatus": "verified",
   "relatedArchetypeIds": [
@@ -316,5 +316,291 @@
         "03:10"
       ]
     }
-  ]
+  ],
+  "practicalEval": {
+    "economy": {
+      "nativeEconUnits": [],
+      "nativeEconBonds": [],
+      "econDescription": "",
+      "econSlotFlexibility": "medium",
+      "recommendedEconPlugins": []
+    },
+    "ceiling": {
+      "universalStackers": [],
+      "supportAmplifiers": [],
+      "nativeStackingPower": "medium",
+      "nativeStackingNote": ""
+    }
+  },
+  "levelingGuide": [
+    {
+      "targetLevel": 2,
+      "timing": "1~2本",
+      "upgradeCondition": "",
+      "holdOrRollCondition": ""
+    },
+    {
+      "targetLevel": 4,
+      "timing": "3~4本",
+      "upgradeCondition": "",
+      "holdOrRollCondition": ""
+    },
+    {
+      "targetLevel": 5,
+      "timing": "5本",
+      "upgradeCondition": "",
+      "holdOrRollCondition": ""
+    },
+    {
+      "targetLevel": 6,
+      "timing": "6本",
+      "upgradeCondition": "",
+      "holdOrRollCondition": ""
+    }
+  ],
+  "stageDrafting": {
+    "midGame": {
+      "summary": "3~4本凑齐3精准2灵巧2迅捷，陨星W双叠，空弦华法琳连发。",
+      "onBoard": [
+        {
+          "charId": "char_219_meteo",
+          "note": "迅捷+灵巧双栖，开技双叠，低费保底。",
+          "preferRank": "elite"
+        },
+        {
+          "charId": "char_113_cqbw",
+          "note": "纯迅捷引擎，休整结束+12/24，冲40层。",
+          "preferRank": "elite"
+        },
+        {
+          "charId": "char_332_archet",
+          "note": "精准+远见，休整期自身及前一格+3。",
+          "preferRank": "elite"
+        },
+        {
+          "charId": "char_171_bldsk",
+          "note": "灵巧发动机，战斗开始赋予前一格开技叠层。",
+          "preferRank": "normal"
+        },
+        {
+          "charId": "char_488_buildr",
+          "note": "坚守+迅捷，休整期自身及后一格+3。",
+          "preferRank": "normal"
+        }
+      ],
+      "onBench": [
+        {
+          "charId": "char_193_frostl",
+          "note": "灵巧胚子，凑2灵巧，可留可合。",
+          "preferRank": "normal"
+        },
+        {
+          "charId": "char_367_swllow",
+          "note": "精准胚子，凑3精准，过渡用。",
+          "preferRank": "normal"
+        },
+        {
+          "charId": "char_1027_greyy2",
+          "note": "精准+灵巧，获得时白嫖涡轮手套或狙击镜。",
+          "preferRank": "normal"
+        }
+      ],
+      "keyEquips": [
+        "chess_item_2_10_e_a",
+        "chess_item_3_02_e_a",
+        "chess_item_3_04_e_a"
+      ]
+    },
+    "lateGame": {
+      "summary": "5~6本补迷迭香帕拉斯蕾缪安，三线检索成型高频连发。",
+      "onBoard": [
+        {
+          "charId": "char_4193_lemuen",
+          "note": "精准+迅捷终端大C，每5层攻击力+1%/2%。",
+          "preferRank": "elite"
+        },
+        {
+          "charId": "char_485_pallas",
+          "note": "灵巧+助力，休整结束自身及前一格+9/18。",
+          "preferRank": "elite"
+        },
+        {
+          "charId": "char_391_rosmon",
+          "note": "精准+助力，休整结束精准/助力各+10/20。",
+          "preferRank": "elite"
+        },
+        {
+          "charId": "char_113_cqbw",
+          "note": "迅捷稳态引擎，冲40层全员回15SP。",
+          "preferRank": "elite"
+        },
+        {
+          "charId": "char_171_bldsk",
+          "note": "灵巧发动机，朝向空弦或蕾缪安叠层。",
+          "preferRank": "normal"
+        }
+      ],
+      "onBench": [
+        {
+          "charId": "char_4146_nymph",
+          "note": "迅捷+远见，高频恐惧控场，可替换空弦。",
+          "preferRank": "elite"
+        },
+        {
+          "charId": "char_4010_etlchi",
+          "note": "灵巧+不屈，休整结束自身盟约+12，可替换帕拉斯。",
+          "preferRank": "elite"
+        },
+        {
+          "charId": "char_332_archet",
+          "note": "精准+远见，休整期叠层，可轮换上场。",
+          "preferRank": "elite"
+        }
+      ],
+      "keyEquips": [
+        "chess_item_2_10_e_a",
+        "chess_item_3_02_e_a",
+        "chess_item_4_01_e_a"
+      ]
+    },
+    "bossFight": {
+      "summary": "蕾缪安帕拉斯双核吃满层数，妮芙控场，精准双穿爆发。",
+      "onBoard": [
+        {
+          "charId": "char_4193_lemuen",
+          "note": "主C，吃满3精准30%双穿与40层灵巧攻速。",
+          "preferRank": "elite"
+        },
+        {
+          "charId": "char_485_pallas",
+          "note": "副C兼拐，站蕾缪安前一格同步叠层。",
+          "preferRank": "elite"
+        },
+        {
+          "charId": "char_4146_nymph",
+          "note": "高频恐惧控场，拖住冲阵精英。",
+          "preferRank": "elite"
+        },
+        {
+          "charId": "char_391_rosmon",
+          "note": "精准助力引擎，抬高精准层数。",
+          "preferRank": "elite"
+        },
+        {
+          "charId": "char_113_cqbw",
+          "note": "迅捷引擎，确保40层回SP质变。",
+          "preferRank": "elite"
+        }
+      ],
+      "onBench": [
+        {
+          "charId": "char_171_bldsk",
+          "note": "灵巧发动机，可替换迷迭香上场叠层。",
+          "preferRank": "normal"
+        },
+        {
+          "charId": "char_332_archet",
+          "note": "精准远见，休整期叠层，可轮换。",
+          "preferRank": "elite"
+        },
+        {
+          "charId": "char_4010_etlchi",
+          "note": "灵巧替补，休整结束+12，可换帕拉斯。",
+          "preferRank": "elite"
+        }
+      ],
+      "keyEquips": [
+        "chess_item_2_10_e_a",
+        "chess_item_3_02_e_a",
+        "chess_item_6_07_e_a"
+      ]
+    }
+  },
+  "stackingBreakdown": {
+    "nativeStackers": [
+      {
+        "charId": "char_219_meteo",
+        "mechanism": "",
+        "note": "1阶迅捷+灵巧双栖，开技双叠（白1/2，金2/4），低费保底兼检索锚点。"
+      },
+      {
+        "charId": "char_113_cqbw",
+        "mechanism": "",
+        "note": "4阶纯迅捷稳态引擎，休整结束固定+12/24，最快冲40层。"
+      },
+      {
+        "charId": "char_391_rosmon",
+        "mechanism": "",
+        "note": "5阶精准+助力引擎，休整结束精准/助力各+10/20。"
+      }
+    ],
+    "supportAmplifiers": [
+      {
+        "charId": "char_485_pallas",
+        "mechanism": "",
+        "note": "6阶灵巧+助力，休整结束自身及身前一格盟约+9/18，朝向蕾缪安或空弦。"
+      },
+      {
+        "charId": "char_171_bldsk",
+        "mechanism": "",
+        "note": "4阶灵巧发动机，战斗开始赋予身前一格开技叠层特质（白1/7，金2/14）。"
+      },
+      {
+        "charId": "char_332_archet",
+        "mechanism": "",
+        "note": "3阶精准+远见，进入休整期自身及身前一格盟约+3。"
+      },
+      {
+        "charId": "char_488_buildr",
+        "mechanism": "",
+        "note": "3阶坚守+迅捷，进入休整期自身及身后一格盟约+3。"
+      }
+    ],
+    "borrowedStackers": [
+      {
+        "charId": "char_4146_nymph",
+        "mechanism": "",
+        "borrowWindow": "6本后",
+        "replaceNote": "妮芙高频恐惧控场并叠迅捷，可替换空弦或迷迭香补控。"
+      },
+      {
+        "charId": "char_4010_etlchi",
+        "mechanism": "",
+        "borrowWindow": "5本后",
+        "replaceNote": "隐德来希休整结束自身盟约+12，可替换帕拉斯或W补灵巧。"
+      }
+    ]
+  },
+  "terminalBreakdown": {
+    "nativeTerminals": [
+      {
+        "charId": "char_4193_lemuen",
+        "note": "6阶精准+迅捷双栖终端大C，每5层攻击力+1%/2%，吃满3精准30%双穿。"
+      },
+      {
+        "charId": "char_485_pallas",
+        "note": "6阶灵巧+助力回合结束核心，单回合同步猛抬精准+迅捷+灵巧。"
+      },
+      {
+        "charId": "char_4146_nymph",
+        "note": "6阶迅捷+远见，高频恐惧控场并叠迅捷，拖住冲阵精英。"
+      }
+    ],
+    "transferTerminals": [
+      {
+        "charId": "char_4193_lemuen",
+        "equipId": "chess_item_2_10_e_a",
+        "targetBondId": "skillfulShip",
+        "requiresIsomer": true,
+        "note": "蕾缪安转灵巧，吃满40层灵巧周围8格攻速。"
+      },
+      {
+        "charId": "char_485_pallas",
+        "equipId": "chess_item_3_02_e_a",
+        "targetBondId": "preciShip",
+        "requiresIsomer": true,
+        "note": "帕拉斯转精准，休整结束同步叠精准喂蕾缪安。"
+      }
+    ]
+  }
 }

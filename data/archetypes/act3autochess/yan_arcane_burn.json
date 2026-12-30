@@ -1,6 +1,6 @@
 {
   "archetypeId": "yan_arcane_burn",
-  "title": "炎奥灼燃稳血叠层流",
+  "title": "炎 · 奥术",
   "origin": "community_extracted",
   "verificationStatus": "verified",
   "relatedArchetypeIds": [
@@ -276,5 +276,297 @@
         "06:28"
       ]
     }
-  ]
+  ],
+  "practicalEval": {
+    "economy": {
+      "nativeEconUnits": [],
+      "nativeEconBonds": [],
+      "econDescription": "",
+      "econSlotFlexibility": "medium",
+      "recommendedEconPlugins": []
+    },
+    "ceiling": {
+      "universalStackers": [],
+      "supportAmplifiers": [],
+      "nativeStackingPower": "medium",
+      "nativeStackingNote": ""
+    }
+  },
+  "levelingGuide": [
+    {
+      "targetLevel": 2,
+      "timing": "第3回合",
+      "upgradeCondition": "",
+      "holdOrRollCondition": ""
+    },
+    {
+      "targetLevel": 3,
+      "timing": "第4回合",
+      "upgradeCondition": "",
+      "holdOrRollCondition": ""
+    },
+    {
+      "targetLevel": 4,
+      "timing": "第5~7回合",
+      "upgradeCondition": "",
+      "holdOrRollCondition": ""
+    },
+    {
+      "targetLevel": 5,
+      "timing": "第8~9回合",
+      "upgradeCondition": "",
+      "holdOrRollCondition": ""
+    },
+    {
+      "targetLevel": 6,
+      "timing": "第11~12回合",
+      "upgradeCondition": "",
+      "holdOrRollCondition": ""
+    }
+  ],
+  "stageDrafting": {
+    "midGame": {
+      "summary": "3本上风絮启动休整期叠炎，4本抓余与仇白补战力，塞雷娅复制特质翻倍叠层。",
+      "onBoard": [
+        {
+          "charId": "char_4222_taraxa",
+          "note": "炎核心叠层引擎，休整期结束按获得干员数叠炎与聚合，优先升金。",
+          "preferRank": "elite"
+        },
+        {
+          "charId": "char_2026_yu",
+          "note": "4阶炎元素爆发引擎，周围八格触发元素损伤叠盟约，6炎开场附伤拉满。",
+          "preferRank": "elite"
+        },
+        {
+          "charId": "char_4082_qiubai",
+          "note": "4阶炎战力补充，配合铃兰触发获得时效果，过渡期主力输出。",
+          "preferRank": "normal"
+        },
+        {
+          "charId": "char_202_demkni",
+          "note": "5阶特质复制器，站风絮身后复制休整期叠层特质，让单回合层数翻倍。",
+          "preferRank": "either"
+        },
+        {
+          "charId": "char_1047_halo2",
+          "note": "5阶奥术+迅捷叠层手，休整期每消耗3资金叠奥术，买人刷牌无痛拉高奥术。",
+          "preferRank": "elite"
+        }
+      ],
+      "onBench": [
+        {
+          "charId": "char_308_swire",
+          "note": "诗怀雅提供额外盟约之币，场下产钱支撑刷新找本家。",
+          "preferRank": "normal"
+        },
+        {
+          "charId": "char_355_ethan",
+          "note": "伊桑可买来卖掉白嫖炎干员，顺手凑对子不占场。",
+          "preferRank": "normal"
+        },
+        {
+          "charId": "char_325_bison",
+          "note": "拜松前期稳血凑对子，后期可作炎盟约挂件留场下。",
+          "preferRank": "normal"
+        }
+      ],
+      "keyEquips": [
+        "chess_item_3_03_e_a",
+        "chess_item_3_07_e_a",
+        "chess_item_2_10_e_a"
+      ]
+    },
+    "lateGame": {
+      "summary": "5本找塞雷娅、黍与溯光星源，6本搜夕与逻各斯，双核叠层成型。",
+      "onBoard": [
+        {
+          "charId": "char_2015_dusk",
+          "note": "6阶炎奥双栖终局叠层核心，休整期结束按获得干员数同步叠炎与奥术。",
+          "preferRank": "elite"
+        },
+        {
+          "charId": "char_4133_logos",
+          "note": "6阶奥术终局主C，获得时奥术+10/20、远见+5/10，转炎吃满6炎加成。",
+          "preferRank": "elite"
+        },
+        {
+          "charId": "char_4222_taraxa",
+          "note": "炎核心叠层引擎，持续按获得干员数叠炎与聚合，塞雷娅复制对象。",
+          "preferRank": "elite"
+        },
+        {
+          "charId": "char_2026_yu",
+          "note": "炎元素爆发引擎，周围八格触发元素损伤叠盟约，配合逻各斯收割。",
+          "preferRank": "elite"
+        },
+        {
+          "charId": "char_202_demkni",
+          "note": "站夕或风絮身后复制休整期叠层特质，让单回合炎/奥术层数翻倍。",
+          "preferRank": "either"
+        }
+      ],
+      "onBench": [
+        {
+          "charId": "char_2025_shu",
+          "note": "黍提供炎+远见盟约，场下整备可作替补与盟约挂件。",
+          "preferRank": "normal"
+        },
+        {
+          "charId": "char_1047_halo2",
+          "note": "溯光星源休整期消耗资金叠奥术，场下整备持续拉高奥术层数。",
+          "preferRank": "elite"
+        },
+        {
+          "charId": "char_358_lisa",
+          "note": "备选留胚（须部署上场面向仇白/黍方可触发<获得时>效果，放整备区不生效；精锐触发前两格）。",
+          "preferRank": "normal"
+        }
+      ],
+      "keyEquips": [
+        "chess_item_3_03_e_a",
+        "chess_item_3_07_e_a",
+        "chess_item_4_05_e_a"
+      ]
+    },
+    "bossFight": {
+      "summary": "逻各斯转炎主C，夕与烛煌元素爆发收割，塞雷娅复制特质保叠层上限。",
+      "onBoard": [
+        {
+          "charId": "char_4133_logos",
+          "note": "6阶奥术主C，转炎后吃满6炎高额攻击力与元素损伤，Boss战核心输出。",
+          "preferRank": "elite"
+        },
+        {
+          "charId": "char_2015_dusk",
+          "note": "6阶炎奥双栖终局叠层核心，提供高额炎/奥术层数与元素损伤。",
+          "preferRank": "elite"
+        },
+        {
+          "charId": "char_1040_blaze2",
+          "note": "6阶炎/维多利亚/迅捷，元素爆发收割Boss，副C补足伤害。",
+          "preferRank": "elite"
+        },
+        {
+          "charId": "char_2026_yu",
+          "note": "炎元素爆发引擎，周围八格触发元素损伤爆发，配合主C快速削血。",
+          "preferRank": "elite"
+        },
+        {
+          "charId": "char_202_demkni",
+          "note": "站夕或风絮身后复制休整期叠层特质，确保Boss战前层数拉满。",
+          "preferRank": "either"
+        }
+      ],
+      "onBench": [
+        {
+          "charId": "char_2025_shu",
+          "note": "黍提供炎+远见盟约，场下整备可替换上场补盟约与治疗。",
+          "preferRank": "normal"
+        },
+        {
+          "charId": "char_1047_halo2",
+          "note": "溯光星源休整期消耗资金叠奥术，场下整备持续拉高奥术层数。",
+          "preferRank": "elite"
+        },
+        {
+          "charId": "char_4179_monstr",
+          "note": "Mon3tr周围八格叠层上限+30%，场下整备免疫Ban并放大叠层收益。",
+          "preferRank": "normal"
+        }
+      ],
+      "keyEquips": [
+        "chess_item_3_03_e_a",
+        "chess_item_3_07_e_a",
+        "chess_item_6_09_e_a"
+      ]
+    }
+  },
+  "stackingBreakdown": {
+    "nativeStackers": [
+      {
+        "charId": "char_4222_taraxa",
+        "mechanism": "",
+        "note": "休整期结束按本回合获得干员数叠炎/聚合"
+      },
+      {
+        "charId": "char_2015_dusk",
+        "mechanism": "",
+        "note": "休整期结束按获得干员数同步叠炎/奥术"
+      },
+      {
+        "charId": "char_2026_yu",
+        "mechanism": "",
+        "note": "周围八格元素爆发叠已激活盟约"
+      }
+    ],
+    "supportAmplifiers": [
+      {
+        "charId": "char_358_lisa",
+        "mechanism": "",
+        "note": "跨阵营对准仇白/黍，触发其获得时效果"
+      },
+      {
+        "charId": "char_202_demkni",
+        "mechanism": "",
+        "note": "站风絮/夕身后复制休整期叠层特质"
+      },
+      {
+        "charId": "char_002_amiya",
+        "mechanism": "",
+        "note": "站主叠层手身后，每次叠层额外+1"
+      },
+      {
+        "charId": "char_4179_monstr",
+        "mechanism": "",
+        "note": "周围八格叠层上限+30%，免疫Ban"
+      }
+    ],
+    "borrowedStackers": [
+      {
+        "charId": "char_4058_pepe",
+        "mechanism": "",
+        "borrowWindow": "中期4~5本",
+        "replaceNote": "借佩佩周围八格沉睡/眩晕叠层，后期换夕"
+      },
+      {
+        "charId": "char_1045_svash2",
+        "mechanism": "",
+        "borrowWindow": "中期4~5本",
+        "replaceNote": "须对准佩佩（仇白站佩佩身后）或带华法琳特质的仇白叠层，后期换逻各斯"
+      }
+    ]
+  },
+  "terminalBreakdown": {
+    "nativeTerminals": [
+      {
+        "charId": "char_4133_logos",
+        "note": "6阶奥术主C，转炎吃满6炎攻击与元素损伤"
+      },
+      {
+        "charId": "char_2015_dusk",
+        "note": "6阶炎奥双栖终局叠层核心"
+      },
+      {
+        "charId": "char_1040_blaze2",
+        "note": "6阶炎/维多利亚/迅捷，元素爆发收割"
+      }
+    ],
+    "transferTerminals": [
+      {
+        "charId": "char_4133_logos",
+        "equipId": "chess_item_3_03_e_a",
+        "targetBondId": "yanShip",
+        "requiresIsomer": true,
+        "note": "炎国短刀转炎，吃6炎加成"
+      },
+      {
+        "charId": "char_2026_yu",
+        "equipId": "chess_item_3_07_e_a",
+        "targetBondId": "arcaneShip",
+        "requiresIsomer": true,
+        "note": "奥术法阵转奥术，补3奥术反隐"
+      }
+    ]
+  }
 }

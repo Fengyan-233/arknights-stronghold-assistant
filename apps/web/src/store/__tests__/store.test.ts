@@ -28,6 +28,15 @@ describe('Stronghold Store (M2 Stage-1 Foundation)', () => {
     expect(state.shopLevelL).toBe(5);
     expect(state.graphMode).toBe('network');
     expect(state.networkLayout).toBe('force');
+    expect(state.showCoreHubs).toBe(false);
+    expect(state.coreFilterBondId).toBeNull();
+    expect(state.recommendSortBy).toBe('balanced');
+    expect(state.edgeToggles).toEqual({
+      membership: true,
+      transfer: false,
+      retrieval: false,
+      synergy: false,
+    });
     expect(state.aiConfig.apiKey).toBe('');
     expect(state.aiConfig.baseUrl).toBe(DEFAULT_AI_CONFIG.baseUrl);
     expect(state.forwardRadar.totalScannedEvaluations).toBeGreaterThan(0);
@@ -117,15 +126,74 @@ describe('Stronghold Store (M2 Stage-1 Foundation)', () => {
     expect(store.getState().hideBannedNodes).toBe(true);
 
     store.getState().toggleEdgeLayer('transfer');
-    expect(store.getState().edgeToggles.transfer).toBe(false);
+    expect(store.getState().edgeToggles.transfer).toBe(true);
 
+    store.getState().setShowCoreHubs(true);
+    expect(store.getState().showCoreHubs).toBe(true);
+
+    store.getState().setCoreFilterBondId('yanShip');
+    expect(store.getState().coreFilterBondId).toBe('yanShip');
+
+    store.getState().setGraphMode('matrix');
+    expect(store.getState().graphMode).toBe('matrix');
+
+    store.getState().setMobileSheetDetent('high');
     store.getState().openMindmapFor('kjeragShip');
-    expect(store.getState().graphMode).toBe('mindmap');
+    expect(store.getState().graphMode).toBe('guide');
     expect(store.getState().mindmapFocusId).toBe('kjeragShip');
+    expect(store.getState().mobileSheetDetent).toBe('low');
 
-    store.getState().openMindmapFor(null);
+    store.getState().openGuideFor(null);
     expect(store.getState().graphMode).toBe('network');
     expect(store.getState().mindmapFocusId).toBeNull();
+
+    // 2-Axis recommendation sorting updates recommendSortBy & recomputes recommendResult
+    store.getState().setRecommendSortBy('formation');
+    expect(store.getState().recommendSortBy).toBe('formation');
+    store.getState().setRecommendSortBy('ceiling');
+    expect(store.getState().recommendSortBy).toBe('ceiling');
+
+    // User heuristics CRUD + merge import
+    store.getState().addUserHeuristic({
+      id: 'user_test_1',
+      category: 'borrowed_stacker',
+      title: '测试本地经验',
+      summary: '测试摘要',
+      detail: '测试详情',
+      requiredAliveUnits: [],
+      requiredAliveBonds: [],
+      relatedUnitIds: [],
+      relatedBondIds: [],
+      applicableArchetypeIds: [],
+      stage: 'mid',
+      origin: 'manual',
+      verified: false,
+    });
+    expect(store.getState().userHeuristics.some((h) => h.id === 'user_test_1')).toBe(true);
+    store.getState().updateUserHeuristic('user_test_1', { title: '测试本地经验已改' });
+    expect(
+      store.getState().userHeuristics.find((h) => h.id === 'user_test_1')?.title,
+    ).toBe('测试本地经验已改');
+    store.getState().importUserHeuristics([
+      {
+        id: 'user_test_2',
+        category: 'economy_plugin',
+        title: '导入测试经验',
+        summary: '导入摘要',
+        detail: '导入详情',
+        requiredAliveUnits: [],
+        requiredAliveBonds: [],
+        relatedUnitIds: [],
+        relatedBondIds: [],
+        applicableArchetypeIds: [],
+        stage: 'early',
+        origin: 'manual',
+        verified: false,
+      },
+    ]);
+    expect(store.getState().userHeuristics.length).toBeGreaterThanOrEqual(2);
+    store.getState().deleteUserHeuristic('user_test_1');
+    expect(store.getState().userHeuristics.some((h) => h.id === 'user_test_1')).toBe(false);
 
     store.getState().importStackingPreset(['char_4058_pepe', 'char_1045_svash2']);
     expect(store.getState().activePanelTab).toBe('stacking');

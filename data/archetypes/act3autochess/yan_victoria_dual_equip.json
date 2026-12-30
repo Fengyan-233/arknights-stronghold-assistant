@@ -1,6 +1,6 @@
 {
   "archetypeId": "yan_victoria_dual_equip",
-  "title": "炎维双户口装备灼燃流",
+  "title": "炎 · 维多利亚",
   "origin": "community_extracted",
   "verificationStatus": "verified",
   "relatedArchetypeIds": [
@@ -283,5 +283,297 @@
         "07:32"
       ]
     }
-  ]
+  ],
+  "practicalEval": {
+    "economy": {
+      "nativeEconUnits": [],
+      "nativeEconBonds": [],
+      "econDescription": "",
+      "econSlotFlexibility": "medium",
+      "recommendedEconPlugins": []
+    },
+    "ceiling": {
+      "universalStackers": [],
+      "supportAmplifiers": [],
+      "nativeStackingPower": "medium",
+      "nativeStackingNote": ""
+    }
+  },
+  "levelingGuide": [
+    {
+      "targetLevel": 2,
+      "timing": "第3回合",
+      "upgradeCondition": "",
+      "holdOrRollCondition": ""
+    },
+    {
+      "targetLevel": 3,
+      "timing": "第4回合",
+      "upgradeCondition": "",
+      "holdOrRollCondition": ""
+    },
+    {
+      "targetLevel": 4,
+      "timing": "第5~7回合",
+      "upgradeCondition": "",
+      "holdOrRollCondition": ""
+    },
+    {
+      "targetLevel": 5,
+      "timing": "第8~9回合",
+      "upgradeCondition": "",
+      "holdOrRollCondition": ""
+    },
+    {
+      "targetLevel": 6,
+      "timing": "第11~12回合",
+      "upgradeCondition": "",
+      "holdOrRollCondition": ""
+    }
+  ],
+  "stageDrafting": {
+    "midGame": {
+      "summary": "4本搜齐余、涤火杰西卡与白铁，炎维双核启动叠层。",
+      "onBoard": [
+        {
+          "charId": "char_1034_jesca2",
+          "note": "维多利亚叠层核心，全员持装拉高层数并反哺重锤。",
+          "preferRank": "elite"
+        },
+        {
+          "charId": "char_2026_yu",
+          "note": "炎元素爆发叠层，与烛煌共享爆条节奏。",
+          "preferRank": "elite"
+        },
+        {
+          "charId": "char_4072_ironmn",
+          "note": "装备升金器，点金灼燃重锤与炎国短刀。",
+          "preferRank": "either"
+        },
+        {
+          "charId": "char_325_bison",
+          "note": "炎+坚守过渡前排，激活坚守防线。",
+          "preferRank": "normal"
+        },
+        {
+          "charId": "char_4222_taraxa",
+          "note": "炎国医疗，提供续航与炎层过渡。",
+          "preferRank": "normal"
+        }
+      ],
+      "onBench": [
+        {
+          "charId": "char_185_frncat",
+          "note": "维多利亚低费胚子，积攒免费维式重锤。",
+          "preferRank": "normal"
+        },
+        {
+          "charId": "char_4198_christ",
+          "note": "维多利亚+奥术，留胚等升金或转职。",
+          "preferRank": "normal"
+        },
+        {
+          "charId": "char_4162_cathy",
+          "note": "维多利亚产钱/整备，休整期补经济。",
+          "preferRank": "normal"
+        }
+      ],
+      "keyEquips": [
+        "chess_item_4_05_e_a",
+        "chess_item_3_03_e_a",
+        "chess_item_1_01_e_a"
+      ]
+    },
+    "lateGame": {
+      "summary": "5本找塞雷娅与维娜，6本碰精锐烛煌、夕完成双6终局。",
+      "onBoard": [
+        {
+          "charId": "char_1040_blaze2",
+          "note": "炎维双户口主C，元素爆发同步叠层。",
+          "preferRank": "elite"
+        },
+        {
+          "charId": "char_2015_dusk",
+          "note": "炎+奥术副C，灼燃重锤高频引爆。",
+          "preferRank": "elite"
+        },
+        {
+          "charId": "char_1034_jesca2",
+          "note": "维多利亚叠层核心，持续反哺重锤。",
+          "preferRank": "elite"
+        },
+        {
+          "charId": "char_2026_yu",
+          "note": "炎叠层核心，与烛煌共享爆条。",
+          "preferRank": "elite"
+        },
+        {
+          "charId": "char_1019_siege2",
+          "note": "维多利亚终局增伤副C，按维干员数叠层。",
+          "preferRank": "elite"
+        }
+      ],
+      "onBench": [
+        {
+          "charId": "char_202_demkni",
+          "note": "备选留胚（须部署上场站涤火杰西卡/风絮身后方可复制<休整期结束时>特质，整备区不生效）。",
+          "preferRank": "either"
+        },
+        {
+          "charId": "char_4072_ironmn",
+          "note": "装备升金，拉满爆发系数。",
+          "preferRank": "either"
+        },
+        {
+          "charId": "char_358_lisa",
+          "note": "备选留胚（须部署上场面向仇白/黍方可触发<获得时>效果，精锐触发前两格，整备区不生效）。",
+          "preferRank": "normal"
+        }
+      ],
+      "keyEquips": [
+        "chess_item_4_05_e_a",
+        "chess_item_6_11_e_a",
+        "chess_item_3_03_e_a"
+      ]
+    },
+    "bossFight": {
+      "summary": "烛煌夕双C携灼燃重锤爆发，塞雷娅复制叠层，维娜增伤。",
+      "onBoard": [
+        {
+          "charId": "char_1040_blaze2",
+          "note": "终局主C，灼燃爆发同步叠炎维。",
+          "preferRank": "elite"
+        },
+        {
+          "charId": "char_2015_dusk",
+          "note": "终局副C，灼燃重锤高频引爆。",
+          "preferRank": "elite"
+        },
+        {
+          "charId": "char_1019_siege2",
+          "note": "维多利亚增伤副C，放大全队输出。",
+          "preferRank": "elite"
+        },
+        {
+          "charId": "char_1034_jesca2",
+          "note": "维多利亚叠层核心，保障层数上限。",
+          "preferRank": "elite"
+        },
+        {
+          "charId": "char_2026_yu",
+          "note": "炎叠层核心，配合烛煌爆条。",
+          "preferRank": "elite"
+        }
+      ],
+      "onBench": [
+        {
+          "charId": "char_202_demkni",
+          "note": "备选留胚（须部署上场站涤火杰西卡/风絮身后方可复制<休整期结束时>特质，整备区不生效）。",
+          "preferRank": "either"
+        },
+        {
+          "charId": "char_4072_ironmn",
+          "note": "装备升金，确保重锤满级。",
+          "preferRank": "either"
+        },
+        {
+          "charId": "char_358_lisa",
+          "note": "备选留胚（须部署上场面向仇白/黍方可触发<获得时>效果，精锐触发前两格，整备区不生效）。",
+          "preferRank": "normal"
+        }
+      ],
+      "keyEquips": [
+        "chess_item_4_05_e_a",
+        "chess_item_6_11_e_a",
+        "chess_item_3_03_e_a"
+      ]
+    }
+  },
+  "stackingBreakdown": {
+    "nativeStackers": [
+      {
+        "charId": "char_1040_blaze2",
+        "mechanism": "",
+        "note": "炎+维多利亚双户口，元素爆发同步叠层"
+      },
+      {
+        "charId": "char_1034_jesca2",
+        "mechanism": "",
+        "note": "维多利亚全员持装叠层，每25层反哺重锤"
+      },
+      {
+        "charId": "char_2026_yu",
+        "mechanism": "",
+        "note": "炎元素爆发叠层，转维后双叠"
+      }
+    ],
+    "supportAmplifiers": [
+      {
+        "charId": "char_358_lisa",
+        "mechanism": "",
+        "note": "跨阵营对准仇白/黍，触发获得时效果"
+      },
+      {
+        "charId": "char_202_demkni",
+        "mechanism": "",
+        "note": "站风絮/夕身后复制休整期叠层"
+      },
+      {
+        "charId": "char_4072_ironmn",
+        "mechanism": "",
+        "note": "装备升金，拉满爆发系数"
+      },
+      {
+        "charId": "char_1019_siege2",
+        "mechanism": "",
+        "note": "按不同阶维干员数叠维多利亚"
+      }
+    ],
+    "borrowedStackers": [
+      {
+        "charId": "char_4058_pepe",
+        "mechanism": "",
+        "borrowWindow": "中期4~5本过渡",
+        "replaceNote": "后期替换为烛煌/夕"
+      },
+      {
+        "charId": "char_1045_svash2",
+        "mechanism": "",
+        "borrowWindow": "中期4~5本过渡",
+        "replaceNote": "配仇白叠层，后期替换为塞雷娅"
+      }
+    ]
+  },
+  "terminalBreakdown": {
+    "nativeTerminals": [
+      {
+        "charId": "char_1040_blaze2",
+        "note": "炎维双户口终局主C，灼燃爆发"
+      },
+      {
+        "charId": "char_2015_dusk",
+        "note": "炎+奥术副C，灼燃重锤高频引爆"
+      },
+      {
+        "charId": "char_1019_siege2",
+        "note": "维多利亚终局增伤副C"
+      }
+    ],
+    "transferTerminals": [
+      {
+        "charId": "char_2015_dusk",
+        "equipId": "chess_item_4_05_e_a",
+        "targetBondId": "victoriaShip",
+        "requiresIsomer": true,
+        "note": "夕转维多利亚，灼燃重锤双叠"
+      },
+      {
+        "charId": "char_1034_jesca2",
+        "equipId": "chess_item_3_03_e_a",
+        "targetBondId": "yanShip",
+        "requiresIsomer": true,
+        "note": "涤火杰西卡转炎，炎国短刀补炎层"
+      }
+    ]
+  }
 }

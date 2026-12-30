@@ -1,6 +1,6 @@
 {
   "archetypeId": "egir_iberia_deepsea_dual",
-  "title": "阿伊深海逐浪双核联动流",
+  "title": "阿戈尔 · 伊比利亚",
   "origin": "community_extracted",
   "verificationStatus": "verified",
   "relatedArchetypeIds": [
@@ -232,5 +232,291 @@
         "06:04"
       ]
     }
-  ]
+  ],
+  "practicalEval": {
+    "economy": {
+      "nativeEconUnits": [],
+      "nativeEconBonds": [],
+      "econDescription": "",
+      "econSlotFlexibility": "medium",
+      "recommendedEconPlugins": []
+    },
+    "ceiling": {
+      "universalStackers": [],
+      "supportAmplifiers": [],
+      "nativeStackingPower": "medium",
+      "nativeStackingNote": ""
+    }
+  },
+  "levelingGuide": [
+    {
+      "targetLevel": 2,
+      "timing": "1~2回合",
+      "upgradeCondition": "",
+      "holdOrRollCondition": ""
+    },
+    {
+      "targetLevel": 4,
+      "timing": "5~7回合",
+      "upgradeCondition": "",
+      "holdOrRollCondition": ""
+    },
+    {
+      "targetLevel": 5,
+      "timing": "8~9回合",
+      "upgradeCondition": "",
+      "holdOrRollCondition": ""
+    },
+    {
+      "targetLevel": 6,
+      "timing": "10回合后",
+      "upgradeCondition": "",
+      "holdOrRollCondition": ""
+    }
+  ],
+  "stageDrafting": {
+    "midGame": {
+      "summary": "4本抓流明双叠，旅骨站海沫身后叠层，海沫自涨售出价，凑伊比利亚与聚合。",
+      "onBoard": [
+        {
+          "charId": "char_4042_lumen",
+          "note": "4阶伊比利亚+聚合双叠核心，战斗结束按存活人数叠层",
+          "preferRank": "elite"
+        },
+        {
+          "charId": "char_4232_hbound",
+          "note": "站海沫身后，按售出价叠伊比利亚",
+          "preferRank": "elite"
+        },
+        {
+          "charId": "char_4066_highmo",
+          "note": "伊比利亚+灵巧，休整自涨售出价喂旅骨",
+          "preferRank": "elite"
+        },
+        {
+          "charId": "char_1012_skadi2",
+          "note": "阿戈尔核心，攻击范围部署友方叠阿戈尔",
+          "preferRank": "elite"
+        },
+        {
+          "charId": "char_4163_rosesa",
+          "note": "伊比利亚+聚合，与流明凑聚合",
+          "preferRank": "either"
+        }
+      ],
+      "onBench": [
+        {
+          "charId": "char_469_indigo",
+          "note": "低费伊比利亚叠层，休整结束+3",
+          "preferRank": "either"
+        },
+        {
+          "charId": "char_4165_ctrail",
+          "note": "过渡叠层，开技能叠自身盟约，后期换引星棘刺",
+          "preferRank": "either"
+        },
+        {
+          "charId": "char_4222_taraxa",
+          "note": "缺叠层时用，休整按获得干员数叠层，后期换流明",
+          "preferRank": "either"
+        }
+      ],
+      "keyEquips": [
+        "chess_item_3_14_e_a",
+        "chess_item_2_09_e_a",
+        "chess_item_3_06_e_a"
+      ]
+    },
+    "lateGame": {
+      "summary": "6本双核成型，浊心斯卡蒂转伊比利亚，引星棘刺转阿戈尔，双乘区质变。",
+      "onBoard": [
+        {
+          "charId": "char_1012_skadi2",
+          "note": "转职伊比利亚，吃6伊比利亚乘区，万攻辐射灌注",
+          "preferRank": "elite"
+        },
+        {
+          "charId": "char_1039_thorn2",
+          "note": "转职阿戈尔，吃阿戈尔攻击辐射，炼金单元高频触发",
+          "preferRank": "elite"
+        },
+        {
+          "charId": "char_4231_clemnt",
+          "note": "阿戈尔终局核心，按层数加速侵蚀损伤爆发",
+          "preferRank": "elite"
+        },
+        {
+          "charId": "char_4042_lumen",
+          "note": "双叠核心，维持伊比利亚与聚合层数",
+          "preferRank": "elite"
+        },
+        {
+          "charId": "char_4066_highmo",
+          "note": "灵巧攻速池，与旅骨联动叠层",
+          "preferRank": "elite"
+        }
+      ],
+      "onBench": [
+        {
+          "charId": "char_4232_hbound",
+          "note": "站海沫身后持续叠伊比利亚",
+          "preferRank": "elite"
+        },
+        {
+          "charId": "char_4163_rosesa",
+          "note": "凑3聚合庇护，与流明/浊心联动",
+          "preferRank": "either"
+        },
+        {
+          "charId": "char_469_indigo",
+          "note": "低费稳定叠伊比利亚",
+          "preferRank": "either"
+        }
+      ],
+      "keyEquips": [
+        "chess_item_3_14_e_a",
+        "chess_item_3_06_e_a",
+        "chess_item_5_04_e_a"
+      ]
+    },
+    "bossFight": {
+      "summary": "双核终端全开，克莱门莎侵蚀爆发配合引星棘刺弹射清场，浊心斯卡蒂辐射灌注。",
+      "onBoard": [
+        {
+          "charId": "char_4231_clemnt",
+          "note": "主C，按阿戈尔层数加速侵蚀损伤爆发",
+          "preferRank": "elite"
+        },
+        {
+          "charId": "char_1039_thorn2",
+          "note": "主C，6伊比利亚80%减速+300%弹射法伤",
+          "preferRank": "elite"
+        },
+        {
+          "charId": "char_1012_skadi2",
+          "note": "副C，万攻辐射灌注伊比利亚法伤与弹射",
+          "preferRank": "elite"
+        },
+        {
+          "charId": "char_4009_irene",
+          "note": "副C，补充爆发与控场",
+          "preferRank": "elite"
+        },
+        {
+          "charId": "char_4042_lumen",
+          "note": "维持聚合庇护与伊比利亚层数",
+          "preferRank": "elite"
+        }
+      ],
+      "onBench": [
+        {
+          "charId": "char_4232_hbound",
+          "note": "场下叠层工具人，站海沫身后",
+          "preferRank": "elite"
+        },
+        {
+          "charId": "char_4066_highmo",
+          "note": "灵巧攻速池，提供攻速支持",
+          "preferRank": "elite"
+        },
+        {
+          "charId": "char_4163_rosesa",
+          "note": "凑3聚合庇护，增强生存",
+          "preferRank": "either"
+        }
+      ],
+      "keyEquips": [
+        "chess_item_3_14_e_a",
+        "chess_item_3_06_e_a",
+        "chess_item_6_07_e_a"
+      ]
+    }
+  },
+  "stackingBreakdown": {
+    "nativeStackers": [
+      {
+        "charId": "char_1012_skadi2",
+        "mechanism": "",
+        "note": "攻击范围部署友方叠+2/20阿戈尔，精锐+4/40"
+      },
+      {
+        "charId": "char_4042_lumen",
+        "mechanism": "",
+        "note": "战斗结束每存活友方双叠伊比利亚+聚合+1/精锐+2"
+      },
+      {
+        "charId": "char_1039_thorn2",
+        "mechanism": "",
+        "note": "休整结束伊比利亚+16/精锐+32，炼金单元高频触发"
+      }
+    ],
+    "supportAmplifiers": [
+      {
+        "charId": "char_4232_hbound",
+        "mechanism": "",
+        "note": "站海沫身后，按售出价1倍/精锐2倍叠伊比利亚"
+      },
+      {
+        "charId": "char_4066_highmo",
+        "mechanism": "",
+        "note": "休整自涨售出价至4块，喂旅骨并凑2灵巧"
+      },
+      {
+        "charId": "char_4163_rosesa",
+        "mechanism": "",
+        "note": "伊比利亚+聚合双栖，与流明/浊心凑3聚合"
+      },
+      {
+        "charId": "char_469_indigo",
+        "mechanism": "",
+        "note": "休整结束伊比利亚+3，低费稳定叠层"
+      }
+    ],
+    "borrowedStackers": [
+      {
+        "charId": "char_4165_ctrail",
+        "mechanism": "",
+        "borrowWindow": "4~5本过渡期",
+        "replaceNote": "云迹开技能叠自身盟约，后期换引星棘刺"
+      },
+      {
+        "charId": "char_4222_taraxa",
+        "mechanism": "",
+        "borrowWindow": "4本缺叠层时",
+        "replaceNote": "风絮休整期按获得干员数叠层，后期换流明"
+      }
+    ]
+  },
+  "terminalBreakdown": {
+    "nativeTerminals": [
+      {
+        "charId": "char_4231_clemnt",
+        "note": "按阿戈尔层数加速侵蚀损伤爆发，双混伤终端"
+      },
+      {
+        "charId": "char_1039_thorn2",
+        "note": "6伊比利亚80%减速+300%弹射法伤清场"
+      },
+      {
+        "charId": "char_1012_skadi2",
+        "note": "万攻辐射灌注伊比利亚法伤与弹射"
+      }
+    ],
+    "transferTerminals": [
+      {
+        "charId": "char_1012_skadi2",
+        "equipId": "chess_item_3_14_e_a",
+        "targetBondId": "iberiaShip",
+        "requiresIsomer": true,
+        "note": "转职伊比利亚，使浊心斯卡蒂吃6伊比利亚乘区"
+      },
+      {
+        "charId": "char_1039_thorn2",
+        "equipId": "chess_item_3_06_e_a",
+        "targetBondId": "egirShip",
+        "requiresIsomer": true,
+        "note": "转职阿戈尔，引星棘刺吃阿戈尔攻击辐射"
+      }
+    ]
+  }
 }

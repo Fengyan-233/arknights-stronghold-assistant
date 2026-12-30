@@ -1,6 +1,6 @@
 {
   "archetypeId": "kazimierz_raid_skillful",
-  "title": "卡西米尔突袭灵巧机动轮椅流",
+  "title": "卡西米尔 · 突袭 · 灵巧",
   "origin": "community_extracted",
   "verificationStatus": "verified",
   "relatedArchetypeIds": [
@@ -107,13 +107,18 @@
     ],
     "positionTopology": [
       {
-        "fromCharId": "char_423_blemsh",
+        "fromCharId": "char_485_pallas",
         "toCharId": "char_4064_mlynar",
         "relation": "front_of"
       },
       {
         "fromCharId": "char_485_pallas",
-        "toCharId": "char_4064_mlynar",
+        "toCharId": "char_423_blemsh",
+        "relation": "front_of"
+      },
+      {
+        "fromCharId": "char_202_demkni",
+        "toCharId": "char_4010_etlchi",
         "relation": "front_of"
       }
     ]
@@ -231,5 +236,291 @@
         "35:42"
       ]
     }
-  ]
+  ],
+  "practicalEval": {
+    "economy": {
+      "nativeEconUnits": [],
+      "nativeEconBonds": [],
+      "econDescription": "",
+      "econSlotFlexibility": "medium",
+      "recommendedEconPlugins": []
+    },
+    "ceiling": {
+      "universalStackers": [],
+      "supportAmplifiers": [],
+      "nativeStackingPower": "medium",
+      "nativeStackingNote": ""
+    }
+  },
+  "levelingGuide": [
+    {
+      "targetLevel": 2,
+      "timing": "",
+      "upgradeCondition": "",
+      "holdOrRollCondition": ""
+    },
+    {
+      "targetLevel": 4,
+      "timing": "",
+      "upgradeCondition": "",
+      "holdOrRollCondition": ""
+    },
+    {
+      "targetLevel": 5,
+      "timing": "",
+      "upgradeCondition": "",
+      "holdOrRollCondition": ""
+    },
+    {
+      "targetLevel": 6,
+      "timing": "",
+      "upgradeCondition": "",
+      "holdOrRollCondition": ""
+    }
+  ],
+  "stageDrafting": {
+    "midGame": {
+      "summary": "速上4本找玛恩纳稳血，同步叠卡西米尔与突袭层数，灵巧攻速初步成型。",
+      "onBoard": [
+        {
+          "charId": "char_4064_mlynar",
+          "note": "核心输出，每5层卡西米尔提供不稀释攻击力，优先精锐",
+          "preferRank": "elite"
+        },
+        {
+          "charId": "char_423_blemsh",
+          "note": "卡西米尔+突袭双叠，部署即叠层，站玛恩纳身前阻挡",
+          "preferRank": "elite"
+        },
+        {
+          "charId": "char_4010_etlchi",
+          "note": "灵巧+不屈叠层主力，休整期快速冲灵巧层数",
+          "preferRank": "elite"
+        },
+        {
+          "charId": "char_420_flamtl",
+          "note": "整备区每干员休整期叠卡西米尔，契合轮换体系",
+          "preferRank": "elite"
+        },
+        {
+          "charId": "char_1036_fang2",
+          "note": "减再部署并自动拉人入场，加速部署叠层循环",
+          "preferRank": "normal"
+        }
+      ],
+      "onBench": [
+        {
+          "charId": "char_496_wildmn",
+          "note": "低本卡西米尔+突袭胚子，前期叠层过渡",
+          "preferRank": "normal"
+        },
+        {
+          "charId": "char_237_gravel",
+          "note": "部署叠卡西米尔+不屈，低费灵活轮换",
+          "preferRank": "normal"
+        },
+        {
+          "charId": "char_193_frostl",
+          "note": "灵巧攻速胚子，铺场提升全队攻速",
+          "preferRank": "normal"
+        }
+      ],
+      "keyEquips": [
+        "chess_item_2_10_e_a",
+        "chess_item_4_04_e_a",
+        "chess_item_3_10_e_a"
+      ]
+    },
+    "lateGame": {
+      "summary": "5本抓隐德来希与焰尾，6本补耀骑士临光与帕拉斯，凑6卡西米尔真伤轮椅。",
+      "onBoard": [
+        {
+          "charId": "char_4064_mlynar",
+          "note": "主C，吃满灵巧攻速与6卡55%真伤，横扫战场",
+          "preferRank": "elite"
+        },
+        {
+          "charId": "char_1014_nearl2",
+          "note": "副C兼召唤，倒地拉整备区卡西米尔/突袭干员续场",
+          "preferRank": "elite"
+        },
+        {
+          "charId": "char_423_blemsh",
+          "note": "转灵巧实现三叠，站玛恩纳身前承担阻挡",
+          "preferRank": "elite"
+        },
+        {
+          "charId": "char_4010_etlchi",
+          "note": "灵巧层数保障，休整期+12/24快速冲200+",
+          "preferRank": "elite"
+        },
+        {
+          "charId": "char_485_pallas",
+          "note": "站玛恩纳身后休整期给双方+9/18盟约层数，抬升上限",
+          "preferRank": "elite"
+        }
+      ],
+      "onBench": [
+        {
+          "charId": "char_420_flamtl",
+          "note": "满整备区休整叠卡西米尔，轮换核心",
+          "preferRank": "elite"
+        },
+        {
+          "charId": "char_1036_fang2",
+          "note": "减再部署加速叠层循环，灵活替换上场",
+          "preferRank": "normal"
+        },
+        {
+          "charId": "char_350_surtr",
+          "note": "突袭未满50层时借用叠层，满后换下",
+          "preferRank": "normal"
+        }
+      ],
+      "keyEquips": [
+        "chess_item_2_10_e_a",
+        "chess_item_4_04_e_a",
+        "chess_item_5_05_e_a"
+      ]
+    },
+    "bossFight": {
+      "summary": "6卡西米尔55%真伤配合200+灵巧攻速，玛恩纳与耀骑士临光双核收割Boss。",
+      "onBoard": [
+        {
+          "charId": "char_4064_mlynar",
+          "note": "主C，吃满灵巧攻速与6卡真伤，对Boss核心输出",
+          "preferRank": "elite"
+        },
+        {
+          "charId": "char_1014_nearl2",
+          "note": "副C兼召唤，倒地拉人续场并叠盟约层数",
+          "preferRank": "elite"
+        },
+        {
+          "charId": "char_423_blemsh",
+          "note": "三叠枢纽，站玛恩纳身前阻挡并叠层",
+          "preferRank": "elite"
+        },
+        {
+          "charId": "char_4010_etlchi",
+          "note": "灵巧层数保障，提升全队攻速",
+          "preferRank": "elite"
+        },
+        {
+          "charId": "char_485_pallas",
+          "note": "站玛恩纳身后休整期叠盟约，终局上限",
+          "preferRank": "elite"
+        }
+      ],
+      "onBench": [
+        {
+          "charId": "char_420_flamtl",
+          "note": "整备区叠卡西米尔，轮换补层",
+          "preferRank": "elite"
+        },
+        {
+          "charId": "char_1036_fang2",
+          "note": "减再部署加速循环，灵活替换",
+          "preferRank": "normal"
+        },
+        {
+          "charId": "char_4116_blkkgt",
+          "note": "缺耀骑士临光时替补，可转卡西米尔补层",
+          "preferRank": "normal"
+        }
+      ],
+      "keyEquips": [
+        "chess_item_2_10_e_a",
+        "chess_item_4_04_e_a",
+        "chess_item_6_01_e_a"
+      ]
+    }
+  },
+  "stackingBreakdown": {
+    "nativeStackers": [
+      {
+        "charId": "char_4064_mlynar",
+        "mechanism": "",
+        "note": "每5层卡西米尔+10/20基础攻击力，核心输出"
+      },
+      {
+        "charId": "char_423_blemsh",
+        "mechanism": "",
+        "note": "部署叠卡西米尔+突袭，转灵巧可三叠"
+      },
+      {
+        "charId": "char_4010_etlchi",
+        "mechanism": "",
+        "note": "休整期+12/24灵巧，快速冲200+"
+      }
+    ],
+    "supportAmplifiers": [
+      {
+        "charId": "char_420_flamtl",
+        "mechanism": "",
+        "note": "整备区每干员+2/4卡西米尔，契合轮换"
+      },
+      {
+        "charId": "char_485_pallas",
+        "mechanism": "",
+        "note": "休整期给自身及身前+9/18盟约层数"
+      },
+      {
+        "charId": "char_1014_nearl2",
+        "mechanism": "",
+        "note": "倒地召唤并给双方+6/12盟约层数"
+      },
+      {
+        "charId": "char_1036_fang2",
+        "mechanism": "",
+        "note": "减再部署30%，加速部署叠层循环"
+      }
+    ],
+    "borrowedStackers": [
+      {
+        "charId": "char_350_surtr",
+        "mechanism": "",
+        "borrowWindow": "中期突袭未满50层时",
+        "replaceNote": "突袭满50层后换下，腾位给灵巧/卡西米尔核心"
+      },
+      {
+        "charId": "char_4116_blkkgt",
+        "mechanism": "",
+        "borrowWindow": "6本缺耀骑士临光时",
+        "replaceNote": "耀骑士临光到位后替换，锏可转卡西米尔补层"
+      }
+    ]
+  },
+  "terminalBreakdown": {
+    "nativeTerminals": [
+      {
+        "charId": "char_4064_mlynar",
+        "note": "主C，吃满灵巧攻速与6卡55%真伤"
+      },
+      {
+        "charId": "char_1014_nearl2",
+        "note": "副C兼召唤，倒地拉人续场"
+      },
+      {
+        "charId": "char_4010_etlchi",
+        "note": "灵巧层数保障，提升全队攻速"
+      }
+    ],
+    "transferTerminals": [
+      {
+        "charId": "char_423_blemsh",
+        "equipId": "chess_item_2_10_e_a",
+        "targetBondId": "skillfulShip",
+        "requiresIsomer": true,
+        "note": "转灵巧实现卡西米尔+突袭+灵巧三叠"
+      },
+      {
+        "charId": "char_4010_etlchi",
+        "equipId": "chess_item_4_04_e_a",
+        "targetBondId": "kazimierzShip",
+        "requiresIsomer": true,
+        "note": "转卡西米尔补足6卡，同时保留灵巧叠层"
+      }
+    ]
+  }
 }

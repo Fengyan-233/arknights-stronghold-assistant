@@ -1,6 +1,6 @@
 {
   "archetypeId": "siheyuan_sargon_skillful",
-  "title": "四合院灵巧萨尔贡叠层流",
+  "title": "萨尔贡 · 灵巧 · 谢拉格",
   "origin": "manual",
   "verificationStatus": "verified",
   "relatedArchetypeIds": [
@@ -205,5 +205,402 @@
       "url": "https://prts.wiki/w/卫戍协议·规程",
       "publishedAt": "2026-12-03T12:00:00+08:00"
     }
-  ]
+  ],
+  "practicalEval": {
+    "economy": {
+      "nativeEconUnits": [
+        "char_472_pasngr",
+        "char_4054_malist"
+      ],
+      "nativeEconBonds": [
+        "visiShip",
+        "miraShip"
+      ],
+      "econDescription": "异客休整期产装备与盟约之币，至简1费打工，配合远见/奇迹外挂可稳定滚经济；但本流派核心经济依赖外挂，原生经济位仅作过渡。",
+      "econSlotFlexibility": "medium",
+      "recommendedEconPlugins": [
+        "visiShip",
+        "miraShip",
+        "investShip"
+      ]
+    },
+    "ceiling": {
+      "universalStackers": [
+        {
+          "charId": "char_4058_pepe",
+          "utilization": "full",
+          "note": "自身与身后一格双独立叠层，吃转职与增幅后上限极高"
+        },
+        {
+          "charId": "char_1045_svash2",
+          "utilization": "full",
+          "note": "自身及身前一格谢拉格/灵巧上限+75%/150%，站佩佩身后双向互吃"
+        },
+        {
+          "charId": "char_171_bldsk",
+          "utilization": "full",
+          "note": "白华法琳(1/7)配双精锐阿米娅+薇薇安娜实测105层，严禁默认合金"
+        },
+        {
+          "charId": "char_002_amiya",
+          "utilization": "full",
+          "note": "身前一格触发次数+1/+2且突破上限，双精锐阿米娅朝向佩佩"
+        },
+        {
+          "charId": "char_4098_vvana",
+          "utilization": "partial",
+          "note": "佩佩转莱塔尼亚后全图同盟约上限+7/+14，显著抬高结算基数"
+        }
+      ],
+      "supportAmplifiers": [
+        {
+          "charId": "char_1045_svash2",
+          "note": "站佩佩身后，提供谢拉格/灵巧上限+75%/150%",
+          "targetCharId": "char_4058_pepe"
+        },
+        {
+          "charId": "char_171_bldsk",
+          "note": "白华法琳给佩佩挂开启技能叠层特质，每回合至多7层",
+          "targetCharId": "char_4058_pepe"
+        },
+        {
+          "charId": "char_002_amiya",
+          "note": "身前一格佩佩每次叠层额外+1/+2且突破上限",
+          "targetCharId": "char_4058_pepe"
+        },
+        {
+          "charId": "char_4098_vvana",
+          "note": "佩佩转莱塔尼亚后全图同盟约上限+7/+14",
+          "targetCharId": "char_4058_pepe"
+        }
+      ],
+      "nativeStackingPower": "high",
+      "nativeStackingNote": "佩佩双轴叠层+凛御银灰上限放大+白华法琳/阿米娅增幅，原生上限极高；但依赖5本核心齐备，成型前需外借过渡。"
+    }
+  },
+  "levelingGuide": [
+    {
+      "targetLevel": 4,
+      "timing": "第5~6回合",
+      "upgradeCondition": "血量健康且场上有2~3个萨尔贡/灵巧打工单位，优先升4本找白华法琳与异客/森蚺稳场",
+      "holdOrRollCondition": "若血量低于40或核心打工卡未齐，先小刷稳血再升"
+    },
+    {
+      "targetLevel": 5,
+      "timing": "第7~9回合",
+      "upgradeCondition": "4本稳场后立即升5本，集中搜佩佩+凛御银灰+阿米娅构成四合院闭环",
+      "holdOrRollCondition": "若经济不足或关键卡差1张，可暂留4本刷一轮再升"
+    },
+    {
+      "targetLevel": 6,
+      "timing": "第10~12回合",
+      "upgradeCondition": "四合院叠层成型且佩佩/凛御银灰至少精锐，升6本补真言与变形同构体",
+      "holdOrRollCondition": "若核心未精锐或血量危险，先5本补强再升6"
+    },
+    {
+      "targetLevel": 6,
+      "timing": "第13回合后",
+      "upgradeCondition": "终局前确保6本搜真言/魔王/变形同构体，完成终局阵容",
+      "holdOrRollCondition": "经济溢出时直接刷新找终局组件，否则存钱吃利息"
+    }
+  ],
+  "stageDrafting": {
+    "midGame": {
+      "summary": "4~5本过渡期，以萨尔贡+灵巧打工稳血，逐步凑齐佩佩+凛御银灰+白华法琳+阿米娅四合院雏形。",
+      "onBoard": [
+        {
+          "charId": "char_4058_pepe",
+          "note": "核心叠层手，优先上场",
+          "preferRank": "normal"
+        },
+        {
+          "charId": "char_1045_svash2",
+          "note": "站佩佩身后提供上限放大",
+          "preferRank": "normal"
+        },
+        {
+          "charId": "char_171_bldsk",
+          "note": "白华法琳给佩佩挂叠层特质",
+          "preferRank": "normal"
+        },
+        {
+          "charId": "char_002_amiya",
+          "note": "朝向佩佩增幅叠层次数",
+          "preferRank": "normal"
+        },
+        {
+          "charId": "char_416_zumama",
+          "note": "森蚺部署叠萨尔贡/不屈稳场",
+          "preferRank": "normal"
+        }
+      ],
+      "onBench": [
+        {
+          "charId": "char_472_pasngr",
+          "note": "休整期产装备/币经济位",
+          "preferRank": "either"
+        },
+        {
+          "charId": "char_127_estell",
+          "note": "萨尔贡锚点，留作寻呼检索佩佩",
+          "preferRank": "either"
+        },
+        {
+          "charId": "char_193_frostl",
+          "note": "灵巧锚点，留作通讯机检索",
+          "preferRank": "either"
+        }
+      ],
+      "keyEquips": [
+        "chess_item_2_06_e_a",
+        "chess_item_4_01_e_a",
+        "chess_item_2_10_e_a"
+      ]
+    },
+    "lateGame": {
+      "summary": "5~6本成型期，四合院闭环运转，补真言/薇薇安娜/魔王提升上限，准备终局。",
+      "onBoard": [
+        {
+          "charId": "char_4058_pepe",
+          "note": "精锐佩佩双轴叠层核心",
+          "preferRank": "elite"
+        },
+        {
+          "charId": "char_1045_svash2",
+          "note": "精锐凛御银灰上限+150%",
+          "preferRank": "elite"
+        },
+        {
+          "charId": "char_171_bldsk",
+          "note": "白华法琳保持1/7不合金",
+          "preferRank": "normal"
+        },
+        {
+          "charId": "char_002_amiya",
+          "note": "双精锐阿米娅突破上限",
+          "preferRank": "elite"
+        },
+        {
+          "charId": "char_4098_vvana",
+          "note": "佩佩转莱塔尼亚后全图上限+14",
+          "preferRank": "elite"
+        },
+        {
+          "charId": "char_4204_mantra",
+          "note": "真言终局主C，萨尔贡每5层加攻",
+          "preferRank": "elite"
+        }
+      ],
+      "onBench": [
+        {
+          "charId": "char_472_pasngr",
+          "note": "经济位产币/装备",
+          "preferRank": "either"
+        },
+        {
+          "charId": "char_4134_cetsyr",
+          "note": "魔王休整期核心盟约+10，可留整备区",
+          "preferRank": "either"
+        },
+        {
+          "charId": "char_127_estell",
+          "note": "萨尔贡锚点备用",
+          "preferRank": "either"
+        }
+      ],
+      "keyEquips": [
+        "chess_item_4_09_e_a",
+        "chess_item_2_04_e_a",
+        "chess_item_6_03_e_a",
+        "chess_item_6_08_e_a"
+      ]
+    },
+    "bossFight": {
+      "summary": "终局Boss战，四合院满层输出，佩佩+真言双C，依托高额灵巧攻速与萨尔贡叠层快速融化。",
+      "onBoard": [
+        {
+          "charId": "char_4058_pepe",
+          "note": "主C叠层输出",
+          "preferRank": "elite"
+        },
+        {
+          "charId": "char_4204_mantra",
+          "note": "真言副C，萨尔贡层数转攻击",
+          "preferRank": "elite"
+        },
+        {
+          "charId": "char_1045_svash2",
+          "note": "站佩佩身后上限放大",
+          "preferRank": "elite"
+        },
+        {
+          "charId": "char_171_bldsk",
+          "note": "白华法琳挂特质",
+          "preferRank": "normal"
+        },
+        {
+          "charId": "char_002_amiya",
+          "note": "朝向佩佩增幅",
+          "preferRank": "elite"
+        },
+        {
+          "charId": "char_4098_vvana",
+          "note": "全图上限+14",
+          "preferRank": "elite"
+        }
+      ],
+      "onBench": [
+        {
+          "charId": "char_472_pasngr",
+          "note": "经济位，Boss战前可换下",
+          "preferRank": "either"
+        },
+        {
+          "charId": "char_4134_cetsyr",
+          "note": "魔王休整期补层",
+          "preferRank": "either"
+        }
+      ],
+      "keyEquips": [
+        "chess_item_6_08_e_a",
+        "chess_item_6_03_e_a",
+        "chess_item_4_09_e_a",
+        "chess_item_2_04_e_a"
+      ]
+    }
+  },
+  "stackingBreakdown": {
+    "nativeStackers": [
+      {
+        "charId": "char_4058_pepe",
+        "mechanism": "周围八格敌人/干员沉睡或眩晕时自身及身后一格盟约层数+1（每回合上限）",
+        "preferRank": "elite",
+        "role": "stacker",
+        "note": "双独立叠层，核心中的核心"
+      },
+      {
+        "charId": "char_1045_svash2",
+        "mechanism": "自身及身前一格谢拉格/灵巧干员每场战斗叠层上限+75%/150%",
+        "preferRank": "elite",
+        "role": "cap_mult",
+        "note": "站佩佩身后双向互吃"
+      },
+      {
+        "charId": "char_171_bldsk",
+        "mechanism": "战斗开始时使身前一格干员获得开启技能叠层+1（每回合至多7层）",
+        "preferRank": "normal",
+        "role": "grant_stacker",
+        "note": "白华法琳1/7优于金华法琳2/14"
+      },
+      {
+        "charId": "char_002_amiya",
+        "mechanism": "身前一格干员提升盟约层数时每次额外+1/+2且突破上限",
+        "preferRank": "elite",
+        "role": "extra_pierce",
+        "note": "双精锐阿米娅朝向佩佩"
+      },
+      {
+        "charId": "char_416_zumama",
+        "mechanism": "部署时使萨尔贡/不屈层数+6（每回合至多12层）",
+        "preferRank": "normal",
+        "role": "stacker",
+        "note": "中期过渡叠层手"
+      }
+    ],
+    "supportAmplifiers": [
+      {
+        "charId": "char_4098_vvana",
+        "mechanism": "场上其他同盟约干员本回合战斗期叠层上限+7/+14",
+        "preferRank": "elite",
+        "role": "cap_add",
+        "note": "佩佩转莱塔尼亚后全图吃加成"
+      },
+      {
+        "charId": "char_4179_monstr",
+        "mechanism": "周围八格干员每场战斗叠层上限+30%",
+        "preferRank": "normal",
+        "role": "cap_mult",
+        "note": "通用上限放大器，注意协防免疫Ban"
+      },
+      {
+        "charId": "char_202_demkni",
+        "mechanism": "身前一格干员若为休整期结束时特质，本干员特质与其相同",
+        "preferRank": "normal",
+        "role": "cap_mult",
+        "note": "可复制休整期叠层特质，注意协防免疫Ban"
+      }
+    ],
+    "borrowedStackers": [
+      {
+        "charId": "char_4027_heyak",
+        "mechanism": "每次开启技能使自身已激活盟约层数+4（每场至多8层）",
+        "preferRank": "either",
+        "role": "borrowed_stacker",
+        "borrowWindow": "4~5本核心未齐时过渡",
+        "replaceNote": "佩佩/凛御银灰到位后替换"
+      },
+      {
+        "charId": "char_485_pallas",
+        "mechanism": "休整期结束时使自身及身前一格盟约层数+9",
+        "preferRank": "either",
+        "role": "borrowed_stacker",
+        "borrowWindow": "5本前过渡叠层",
+        "replaceNote": "四合院成型后替换为白华法琳/阿米娅"
+      },
+      {
+        "charId": "char_332_archet",
+        "mechanism": "进入休整期时使自身及身前一格盟约层数+3",
+        "preferRank": "either",
+        "role": "borrowed_stacker",
+        "borrowWindow": "3~4本过渡",
+        "replaceNote": "核心到位后替换"
+      }
+    ]
+  },
+  "terminalBreakdown": {
+    "nativeTerminals": [
+      {
+        "charId": "char_4058_pepe",
+        "note": "主C，双轴叠层转输出，转莱塔尼亚吃薇薇安娜上限",
+        "preferRank": "elite",
+        "role": "main_carry",
+        "keyEquips": [
+          "chess_item_4_09_e_a",
+          "chess_item_6_08_e_a"
+        ]
+      },
+      {
+        "charId": "char_4204_mantra",
+        "note": "真言，萨尔贡每5层加攻，终局副C",
+        "preferRank": "elite",
+        "role": "sub_carry",
+        "keyEquips": [
+          "chess_item_6_08_e_a"
+        ]
+      },
+      {
+        "charId": "char_4055_bgsnow",
+        "note": "鸿雪，萨尔贡/精准叠层输出，可作替补",
+        "preferRank": "elite",
+        "role": "sub_carry",
+        "keyEquips": [
+          "chess_item_3_02_e_a"
+        ]
+      }
+    ],
+    "transferTerminals": [
+      {
+        "charId": "char_4058_pepe",
+        "equipId": "chess_item_4_09_e_a",
+        "targetBondId": "lethaniaShip",
+        "requiresIsomer": true,
+        "note": "佩佩转莱塔尼亚后全图吃薇薇安娜上限+14，显著抬高终局上限",
+        "preferRank": "elite",
+        "role": "transfer_carry",
+        "keyEquips": [
+          "chess_item_6_08_e_a"
+        ]
+      }
+    ]
+  }
 }

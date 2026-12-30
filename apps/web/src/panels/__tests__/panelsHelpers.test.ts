@@ -6,6 +6,7 @@ import {
   calculateSingleTraitStacking,
   calculateStackingSetup,
   compareRankStacking,
+  evaluateBondAtStacks,
   findReverseRetrievalPaths,
   packDeterministicContext,
   recommendArchetypes,
@@ -33,7 +34,14 @@ import {
 } from '../retrievalHelpers';
 import {
   buildChatCompletionsUrl,
+  createUserHeuristicId,
+  HEURISTIC_CATEGORY_LIST,
   isValidHttpUrl,
+  parseHeuristicsJson,
+  PRACTICAL_TIER_STYLE,
+  QUICK_AI_HEURISTIC_PROMPTS,
+  RECOMMEND_SORT_OPTIONS,
+  serializeHeuristicsToYaml,
   VERIFICATION_BADGE_MAP,
 } from '../recommendHelpers';
 
@@ -351,17 +359,32 @@ describe('M2 Phase 2 Panels — Pure Logic & Engine Integration Tests', () => {
     });
   });
 
-  describe('Task D: RecommendPanel helpers & offline packing', () => {
+  describe('Task D: RecommendPanel helpers, 2-axis practical ratings & heuristics YAML/JSON round-trip', () => {
     it('packs compact deterministic context with zero network calls and normalizes chat URL', () => {
-      const rec = recommendArchetypes({ bundle, banResult: baseBan, includeTheorycrafted: false });
+      const rec = recommendArchetypes({
+        bundle,
+        banResult: baseBan,
+        sortBy: 'formation',
+        includeTheorycrafted: false,
+      });
       const packed = packDeterministicContext({ bundle, recommendations: rec });
       expect(packed).toHaveProperty('patch');
       expect(packed).toHaveProperty('tierCompression');
+      expect(packed).toHaveProperty('tacticalHeuristics');
       expect(JSON.stringify(packed).length).toBeLessThan(8000);
 
       expect(VERIFICATION_BADGE_MAP.verified.label).toBe('实战已验');
       expect(VERIFICATION_BADGE_MAP.needs_review.label).toBe('热修待复核');
       expect(VERIFICATION_BADGE_MAP.theorycrafted.label).toBe('理论构筑·降权');
+
+      expect(RECOMMEND_SORT_OPTIONS.map((o) => o.id)).toEqual([
+        'balanced',
+        'formation',
+        'ceiling',
+      ]);
+      expect(Object.keys(PRACTICAL_TIER_STYLE)).toEqual(['S', 'A', 'B', 'C']);
+      expect(HEURISTIC_CATEGORY_LIST.length).toBe(6);
+      expect(QUICK_AI_HEURISTIC_PROMPTS.length).toBe(2);
 
       expect(buildChatCompletionsUrl('https://api.deepseek.com/v1/')).toBe(
         'https://api.deepseek.com/v1/chat/completions',
@@ -374,6 +397,63 @@ describe('M2 Phase 2 Panels — Pure Logic & Engine Integration Tests', () => {
       expect(isValidHttpUrl('')).toBe(false);
       expect(isValidHttpUrl('/relative/path')).toBe(false);
       expect(isValidHttpUrl('javascript:alert(1)')).toBe(false);
+    });
+
+    it('serializes heuristics to clean YAML and parses/validates imported heuristics JSON', () => {
+      const sample = [
+        {
+          id: createUserHeuristicId('test'),
+          category: 'borrowed_stacker' as const,
+          title: '道中借佩佩叠灵巧',
+          summary: '四本可先借用佩佩配合凛御银灰拉高层数',
+          detail: '第一行细节\n第二行站位：凛御银灰对准佩佩',
+          requiredAliveUnits: ['char_4058_pepe'],
+          requiredAliveBonds: ['skillfulShip'],
+          relatedUnitIds: ['char_4058_pepe', 'char_1045_svash2'],
+          relatedBondIds: ['skillfulShip'],
+          applicableArchetypeIds: [],
+          stage: 'mid' as const,
+          origin: 'manual' as const,
+          verified: false,
+          sourceNote: 'unit-test',
+        },
+      ];
+
+      const yaml = serializeHeuristicsToYaml(sample);
+      expect(yaml).toContain('heuristics:');
+      expect(yaml).toContain('category: borrowed_stacker');
+      expect(yaml).toContain('requiredAliveUnits: ["char_4058_pepe"]');
+      expect(yaml).toContain('detail: |');
+
+      const parsedFromObj = parseHeuristicsJson(JSON.stringify({ heuristics: sample }));
+      expect(parsedFromObj.length).toBe(1);
+      expect(parsedFromObj[0]!.title).toBe('道中借佩佩叠灵巧');
+
+      const parsedFromArr = parseHeuristicsJson(JSON.stringify(sample));
+      expect(parsedFromArr.length).toBe(1);
+
+      expect(() => parseHeuristicsJson('{bad json')).toThrow();
+      expect(() => parseHeuristicsJson('{"heuristics": []}')).toThrow();
+    });
+
+    it('evaluates real bundle bond formulas at custom stack counts including noStack bonds', () => {
+      const swift = bundle.bonds.find((b) => b.bondId === 'swiftShip');
+      expect(swift).toBeDefined();
+      if (swift) {
+        const at0 = evaluateBondAtStacks(swift, 0);
+        const at229 = evaluateBondAtStacks(swift, 229);
+        expect(at0.noStack).toBe(false);
+        expect(at229.stacks).toBe(229);
+        expect(at229.renderedAtStacks.length).toBeGreaterThan(0);
+        expect(at229.renderedAtStacks).not.toBe(at0.renderedAtStacks);
+      }
+
+      const noStackBond = bundle.bonds.find((b) => b.noStack);
+      if (noStackBond) {
+        const fixed = evaluateBondAtStacks(noStackBond, 100);
+        expect(fixed.noStack).toBe(true);
+        expect(fixed.renderedAtStacks.length).toBeGreaterThan(0);
+      }
     });
   });
 });

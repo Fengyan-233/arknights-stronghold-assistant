@@ -1,10 +1,11 @@
-import { useState } from 'react';
+import { useMemo, useState } from 'react';
 import type {
   BanSimulationResult,
   StrongholdBundle,
   UnitTier,
 } from '@weishu/shared-types';
 import {
+  Calculator,
   CheckCircle2,
   CloudDownload,
   Database,
@@ -15,10 +16,17 @@ import {
   Sparkles,
   AlertCircle,
 } from 'lucide-react';
+import { BondFormulaBox } from '../components/BondFormulaBox';
+import { BondIcon } from '../components/EntityIcons';
 import { NodeInspectorCard } from '../components/NodeInspectorCard';
 import type { BundleSource, SelectedEntity } from './contracts';
 import { getPlatformAdapter } from '../platform/adapter';
-import { selectCoreBonds } from '../store/selectors';
+import {
+  selectCoreBonds,
+  selectSpecialBonds,
+  selectSubBenchBonds,
+  selectSubCombatBonds,
+} from '../store/selectors';
 
 export interface BondOverviewPanelProps {
   bundle: StrongholdBundle;
@@ -71,7 +79,65 @@ export function BondOverviewPanel({
     message?: string;
   }>({ kind: 'idle' });
 
-  const coreBonds = selectCoreBonds(bundle);
+  // Bond formula & stack calculator state
+  const [formulaCategory, setFormulaCategory] = useState<'core' | 'sub_combat' | 'bench_special'>(
+    'core',
+  );
+  const [globalStacks, setGlobalStacks] = useState<number>(100);
+  const [globalStacksText, setGlobalStacksText] = useState<string>('100');
+  const [perBondStacks, setPerBondStacks] = useState<Record<string, number>>({});
+  const [hideBannedInFormula, setHideBannedInFormula] = useState<boolean>(false);
+
+  const coreBonds = useMemo(() => selectCoreBonds(bundle), [bundle]);
+  const subCombatBonds = useMemo(() => selectSubCombatBonds(bundle), [bundle]);
+  const benchSpecialBonds = useMemo(
+    () => [...selectSubBenchBonds(bundle), ...selectSpecialBonds(bundle)],
+    [bundle],
+  );
+
+  const displayedFormulaBonds = useMemo(() => {
+    const rawList =
+      formulaCategory === 'core'
+        ? coreBonds
+        : formulaCategory === 'sub_combat'
+          ? subCombatBonds
+          : benchSpecialBonds;
+
+    return rawList
+      .filter((b) => !(hideBannedInFormula && banResult.bondSummaries[b.bondId]?.isBanned))
+      .sort((a, b) => {
+        const aBanned = banResult.bondSummaries[a.bondId]?.isBanned ? 1 : 0;
+        const bBanned = banResult.bondSummaries[b.bondId]?.isBanned ? 1 : 0;
+        if (aBanned !== bBanned) return aBanned - bBanned;
+        return a.identifier - b.identifier;
+      });
+  }, [
+    formulaCategory,
+    coreBonds,
+    subCombatBonds,
+    benchSpecialBonds,
+    hideBannedInFormula,
+    banResult.bondSummaries,
+  ]);
+
+  const handleGlobalStacksChange = (rawText: string) => {
+    setGlobalStacksText(rawText);
+    if (rawText.trim() === '') {
+      setGlobalStacks(0);
+      return;
+    }
+    const num = Number(rawText);
+    if (Number.isFinite(num)) {
+      setGlobalStacks(Math.max(0, Math.min(999, Math.floor(num))));
+    }
+  };
+
+  const applyGlobalPreset = (val: number) => {
+    setGlobalStacks(val);
+    setGlobalStacksText(String(val));
+  };
+
+  const hasPerBondOverrides = Object.keys(perBondStacks).length > 0;
   const aliveStackerUnits = banResult.aliveUnits
     .filter((u) => banResult.unitStatuses[u.chessId]?.isStackerCore && !u.isDiySlot)
     .sort((a, b) => b.tier - a.tier);
@@ -130,6 +196,132 @@ export function BondOverviewPanel({
         onToggleBanBond={onToggleBanBond}
         onToggleWantBond={onToggleWantBond}
       />
+
+      {/* 1.5 Bond Effect Formula & Instant Stack Query */}
+      <section className="rounded-xl border border-[#243247] bg-[#161f2e]/80 p-3.5">
+        <div className="flex flex-wrap items-center justify-between gap-2">
+          <h3 className="flex items-center gap-1.5 text-xs font-bold text-slate-100">
+            <Calculator className="h-3.5 w-3.5 text-[#38bdf8]" />
+            盟约效果公式与层数速查
+          </h3>
+          <label className="inline-flex cursor-pointer items-center gap-1 text-[10px] text-slate-300">
+            <input
+              type="checkbox"
+              checked={hideBannedInFormula}
+              onChange={(e) => setHideBannedInFormula(e.target.checked)}
+              className="accent-[#38bdf8]"
+            />
+            仅看存活
+          </label>
+        </div>
+
+        {/* Category Tabs */}
+        <div className="mt-2.5 grid grid-cols-3 gap-1 rounded-lg border border-[#243247] bg-[#0b0f17] p-0.5 text-[11px]">
+          {(
+            [
+              { id: 'core', label: `核心盟约 (${coreBonds.length})` },
+              { id: 'sub_combat', label: `战斗附加 (${subCombatBonds.length})` },
+              { id: 'bench_special', label: `整备/特殊 (${benchSpecialBonds.length})` },
+            ] as const
+          ).map((tab) => (
+            <button
+              key={tab.id}
+              type="button"
+              onClick={() => setFormulaCategory(tab.id)}
+              className={`min-h-[28px] rounded-md px-1.5 py-1 font-medium transition ${
+                formulaCategory === tab.id
+                  ? 'bg-[#38bdf8] font-semibold text-slate-950'
+                  : 'text-slate-300 hover:bg-slate-800 hover:text-white'
+              }`}
+            >
+              {tab.label}
+            </button>
+          ))}
+        </div>
+
+        {/* Unified Global Stack Input */}
+        <div className="mt-2.5 rounded-lg border border-[#243247] bg-[#0b0f17]/80 p-2.5">
+          <div className="flex flex-wrap items-center justify-between gap-2">
+            <div className="flex items-center gap-1.5">
+              <label
+                htmlFor="global-bond-stacks-input"
+                className="text-[11px] font-medium text-slate-300"
+              >
+                统一试算层数
+              </label>
+              <input
+                id="global-bond-stacks-input"
+                aria-label="统一试算层数"
+                type="number"
+                min={0}
+                max={999}
+                step={1}
+                value={globalStacksText}
+                onChange={(e) => handleGlobalStacksChange(e.target.value)}
+                onBlur={() => setGlobalStacksText(String(globalStacks))}
+                className="w-20 rounded-md border border-[#38bdf8]/50 bg-[#111827] px-2 py-1 font-mono text-xs font-bold text-[#38bdf8] focus:border-[#38bdf8] focus:outline-none"
+              />
+            </div>
+
+            <div className="flex flex-wrap items-center gap-1">
+              {([50, 100, 200, 300, 999] as const).map((preset) => (
+                <button
+                  key={preset}
+                  type="button"
+                  onClick={() => applyGlobalPreset(preset)}
+                  className={`rounded border px-1.5 py-0.5 font-mono text-[10px] transition ${
+                    globalStacks === preset
+                      ? 'border-[#38bdf8]/60 bg-[#38bdf8]/20 font-semibold text-[#38bdf8]'
+                      : 'border-[#243247] bg-[#161f2e] text-slate-400 hover:text-slate-200'
+                  }`}
+                >
+                  {preset}层
+                </button>
+              ))}
+              {hasPerBondOverrides && (
+                <button
+                  type="button"
+                  onClick={() => setPerBondStacks({})}
+                  className="rounded border border-amber-500/40 bg-amber-500/10 px-1.5 py-0.5 text-[10px] text-amber-200 hover:bg-amber-500/20"
+                >
+                  同步全部
+                </button>
+              )}
+            </div>
+          </div>
+          <p className="mt-1 text-[10px] text-slate-500">
+            输入统一层数（0~999 硬上限）可横向对比全部盟约收益，下方任意单个盟约也可独立改层数试算。
+          </p>
+        </div>
+
+        {/* Formula Cards */}
+        <div className="mt-2.5 space-y-2">
+          {displayedFormulaBonds.length === 0 ? (
+            <p className="py-3 text-center text-[11px] text-slate-500">
+              当前分类下暂无符合筛选条件的盟约。
+            </p>
+          ) : (
+            displayedFormulaBonds.map((bond) => {
+              const isBanned = Boolean(banResult.bondSummaries[bond.bondId]?.isBanned);
+              const effectiveStacks = perBondStacks[bond.bondId] ?? globalStacks;
+              return (
+                <BondFormulaBox
+                  key={bond.bondId}
+                  bond={bond}
+                  stacks={effectiveStacks}
+                  onChangeStacks={(val) =>
+                    setPerBondStacks((prev) => ({ ...prev, [bond.bondId]: val }))
+                  }
+                  compact
+                  showHeader
+                  banned={isBanned}
+                  onSelectBond={() => onSelectEntity({ kind: 'bond', id: bond.bondId })}
+                />
+              );
+            })
+          )}
+        </div>
+      </section>
 
       {/* 2. Remaining Pool Compression by Tier 1-6 */}
       <section className="rounded-xl border border-[#243247] bg-[#161f2e]/70 p-3.5">
@@ -211,8 +403,11 @@ export function BondOverviewPanel({
                   onClick={() => onSelectEntity({ kind: 'bond', id: bond.bondId })}
                   className="flex min-w-0 flex-1 items-center justify-between gap-1 text-left"
                 >
-                  <span className={`truncate font-medium ${isBanned ? 'line-through' : ''}`}>
-                    {bond.name}
+                  <span className="inline-flex min-w-0 items-center gap-1.5">
+                    <BondIcon bond={bond} size="xs" banned={isBanned} />
+                    <span className={`truncate font-medium ${isBanned ? 'line-through' : ''}`}>
+                      {bond.name}
+                    </span>
                   </span>
                   <span className="font-mono text-[10px] text-slate-400">
                     {summary?.aliveUnits.length ?? 0}/{summary?.totalUnits ?? 0}
@@ -222,7 +417,7 @@ export function BondOverviewPanel({
                   <button
                     type="button"
                     onClick={() => onOpenMindmapFor(bond.bondId)}
-                    title={`打开 ${bond.name} 思维导图`}
+                    title={`打开 ${bond.name} 玩法攻略`}
                     className="ml-1.5 rounded p-1 text-slate-400 hover:bg-slate-800 hover:text-[#38bdf8]"
                   >
                     <GitBranch className="h-3 w-3" />

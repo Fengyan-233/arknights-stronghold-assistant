@@ -1,6 +1,6 @@
 {
   "archetypeId": "ursus_indom_brawler",
-  "title": "乌萨斯不屈前排搏命稳血流",
+  "title": "乌萨斯 · 不屈",
   "origin": "community_extracted",
   "verificationStatus": "verified",
   "relatedArchetypeIds": [
@@ -224,5 +224,419 @@
         "01:06:53"
       ]
     }
-  ]
+  ],
+  "practicalEval": {
+    "economy": {
+      "nativeEconUnits": [
+        "char_4245_alga",
+        "char_194_leto",
+        "char_4207_branch"
+      ],
+      "nativeEconBonds": [
+        "ursusShip"
+      ],
+      "econDescription": "乌萨斯本家无直接产钱单位，经济依赖奥尔佳获得时白送乌萨斯呼吸器（省去商城购买）、烈夏与折桠作为检索锚点降低搜卡成本；整体经济偏紧，需外挂远见/奇迹/投资人补足刷新与资金。",
+      "econSlotFlexibility": "medium",
+      "recommendedEconPlugins": [
+        "visiShip",
+        "miraShip",
+        "investShip"
+      ]
+    },
+    "ceiling": {
+      "universalStackers": [
+        {
+          "charId": "char_4207_branch",
+          "utilization": "full",
+          "note": "1阶乌萨斯+不屈双栖，休整期转化临时层为固定层，低本启动核心"
+        },
+        {
+          "charId": "char_4224_turdus",
+          "utilization": "full",
+          "note": "3阶乌萨斯+聚合，按场上乌萨斯人数转化临时层，6乌萨斯下每回合固化12+层"
+        },
+        {
+          "charId": "char_4016_kazema",
+          "utilization": "full",
+          "note": "3阶纯不屈叠层主力，击倒/替身替换即叠不屈，拉高瞬活概率"
+        },
+        {
+          "charId": "char_188_helage",
+          "utilization": "full",
+          "note": "4阶乌萨斯+突袭，部署与不屈瞬活重复触发双盟约叠层，契合呼吸器"
+        },
+        {
+          "charId": "char_350_surtr",
+          "utilization": "full",
+          "note": "6阶突袭+不屈收割机，登场与突袭跳飞各吃一次叠层，锁血配合不屈换精英"
+        },
+        {
+          "charId": "char_4247_oxi",
+          "utilization": "full",
+          "note": "6阶终局核心，6乌萨斯精锐下击倒额外提供8层临时层，近战绞肉机"
+        }
+      ],
+      "supportAmplifiers": [
+        {
+          "charId": "char_4179_monstr",
+          "targetCharId": "char_188_helage",
+          "note": "周围八格战斗叠层上限+30%/60%，放大赫拉格与风丸的战斗叠层上限"
+        },
+        {
+          "charId": "char_202_demkni",
+          "targetCharId": "char_4010_etlchi",
+          "note": "须上场复制身前一格<休整期结束时>特质（如外挂隐德来希/帕拉斯），无法复制战斗期触发的风丸"
+        },
+        {
+          "charId": "char_002_amiya",
+          "targetCharId": "char_4016_kazema",
+          "note": "站风丸/赫拉格/史尔特尔等战斗持续叠层手身后，每次战斗叠层额外+1/+2且无视上限"
+        },
+        {
+          "charId": "char_171_bldsk",
+          "targetCharId": "char_188_helage",
+          "note": "白华法琳(1/7)配阿米娅常优于金华法琳(2/14)，给赫拉格或塔露拉赋予开技能战斗叠层特质"
+        }
+      ],
+      "nativeStackingPower": "high",
+      "nativeStackingNote": "乌萨斯+不屈双盟约叠层手密集（折桠/乌啾/风丸/赫拉格/史尔特尔/塔露拉），6乌萨斯+3不屈下每回合可稳定固化20+层，上限极高但依赖前排存活与回复。"
+    }
+  },
+  "levelingGuide": [
+    {
+      "targetLevel": 4,
+      "timing": "第5~6回合",
+      "upgradeCondition": "场上已有3乌萨斯+2不屈且血量健康（≥60%），手头有折桠/乌啾/风丸至少两张核心",
+      "holdOrRollCondition": "若血量低于50%或核心卡未齐，先停留在3本用寻呼模块补齐乌啾与风丸，再升4本"
+    },
+    {
+      "targetLevel": 5,
+      "timing": "第8~9回合",
+      "upgradeCondition": "4本已补到赫拉格且不屈层数≥30，经济允许（≥20资金）",
+      "holdOrRollCondition": "若赫拉格未到或层数不足20，优先在4本刷新找赫拉格与风丸，暂缓升5"
+    },
+    {
+      "targetLevel": 6,
+      "timing": "第11~12回合",
+      "upgradeCondition": "5本已拿到怒潮凛冬或隐德来希，且6乌萨斯框架基本成型（至少5名乌萨斯）",
+      "holdOrRollCondition": "若关键终局卡（塔露拉/史尔特尔）未出且血量危险，先在5本用人事部记录/简易通讯机定向检索，再升6"
+    },
+    {
+      "targetLevel": 6,
+      "timing": "第14回合后（Boss前）",
+      "upgradeCondition": "已凑齐6乌萨斯+3不屈，仅差塔露拉或史尔特尔精锐",
+      "holdOrRollCondition": "若资金不足或Boss即将到来，停止升本，将资金用于刷新找终局卡或购买装备"
+    }
+  ],
+  "stageDrafting": {
+    "midGame": {
+      "summary": "4本阶段以乌啾+风丸+赫拉格为核心，凑3乌萨斯+2不屈稳血，利用奥尔佳白嫖呼吸器，寻呼模块定向补乌啾/赫拉格/奥尔佳。",
+      "onBoard": [
+        {
+          "charId": "char_4207_branch",
+          "note": "乌萨斯+不屈双栖，休整期转化临时层",
+          "preferRank": "elite"
+        },
+        {
+          "charId": "char_4224_turdus",
+          "note": "按乌萨斯人数转化临时层，中期叠层引擎",
+          "preferRank": "elite"
+        },
+        {
+          "charId": "char_4016_kazema",
+          "note": "不屈叠层主力，击倒/替身替换叠层",
+          "preferRank": "elite"
+        },
+        {
+          "charId": "char_188_helage",
+          "note": "乌萨斯+突袭前排，部署叠层并吃呼吸器",
+          "preferRank": "elite"
+        },
+        {
+          "charId": "char_4245_alga",
+          "note": "获得即白送呼吸器，提供乌萨斯人数",
+          "preferRank": "normal"
+        }
+      ],
+      "onBench": [
+        {
+          "charId": "char_194_leto",
+          "note": "乌萨斯检索锚点，留场下吃特质",
+          "preferRank": "either"
+        },
+        {
+          "charId": "char_337_utage",
+          "note": "不屈检索锚点，留场下吃特质",
+          "preferRank": "either"
+        },
+        {
+          "charId": "char_4166_varkis",
+          "note": "获得时+1坚守/不屈，低成本过渡",
+          "preferRank": "either"
+        }
+      ],
+      "keyEquips": [
+        "chess_item_3_12_e_a",
+        "chess_item_4_01_e_a",
+        "chess_item_2_01_e_a"
+      ]
+    },
+    "lateGame": {
+      "summary": "5~6本补怒潮凛冬、隐德来希、史尔特尔与塔露拉，凑6乌萨斯（受击转10秒缓伤+阻挡法伤灼烧）+3不屈（倒地全员+5SP与瞬活），形成肉搏持久战体系。",
+      "onBoard": [
+        {
+          "charId": "char_4247_oxi",
+          "note": "6乌萨斯精锐下击倒额外8层临时层，终局主C",
+          "preferRank": "elite"
+        },
+        {
+          "charId": "char_1051_headb2",
+          "note": "乌萨斯+奇迹，每10层加技力与攻击，副C",
+          "preferRank": "elite"
+        },
+        {
+          "charId": "char_350_surtr",
+          "note": "突袭+不屈收割机，锁血配合不屈换精英",
+          "preferRank": "elite"
+        },
+        {
+          "charId": "char_188_helage",
+          "note": "乌萨斯+突袭前排，持续叠层",
+          "preferRank": "elite"
+        },
+        {
+          "charId": "char_4016_kazema",
+          "note": "不屈叠层与瞬活保障",
+          "preferRank": "elite"
+        },
+        {
+          "charId": "char_4224_turdus",
+          "note": "乌萨斯转化器，维持固定层增长",
+          "preferRank": "elite"
+        }
+      ],
+      "onBench": [
+        {
+          "charId": "char_4010_etlchi",
+          "note": "休整期结束+12层，场下吃特质",
+          "preferRank": "either"
+        },
+        {
+          "charId": "char_194_leto",
+          "note": "检索锚点，留场下",
+          "preferRank": "either"
+        },
+        {
+          "charId": "char_337_utage",
+          "note": "检索锚点，留场下",
+          "preferRank": "either"
+        }
+      ],
+      "keyEquips": [
+        "chess_item_6_06_e_a",
+        "chess_item_6_10_e_a",
+        "chess_item_6_12_e_a"
+      ]
+    },
+    "bossFight": {
+      "summary": "Boss战将不退者卫护系统给主坦前排吸收控制与诱导，靠6乌萨斯阻挡法伤灼烧+3不屈倒地全员+5SP快速打出塔露拉与史尔特尔连续技能斩杀。",
+      "onBoard": [
+        {
+          "charId": "char_4247_oxi",
+          "note": "主C，6乌萨斯精锐下击倒叠层并输出",
+          "preferRank": "elite"
+        },
+        {
+          "charId": "char_1051_headb2",
+          "note": "副C，高技力回复连续技能",
+          "preferRank": "elite"
+        },
+        {
+          "charId": "char_350_surtr",
+          "note": "收割精英，锁血换命",
+          "preferRank": "elite"
+        },
+        {
+          "charId": "char_188_helage",
+          "note": "前排主坦，吃卫护系统",
+          "preferRank": "elite"
+        },
+        {
+          "charId": "char_4016_kazema",
+          "note": "不屈瞬活保障，倒地回SP",
+          "preferRank": "elite"
+        },
+        {
+          "charId": "char_4224_turdus",
+          "note": "维持乌萨斯层数",
+          "preferRank": "elite"
+        }
+      ],
+      "onBench": [
+        {
+          "charId": "char_4010_etlchi",
+          "note": "场下吃特质，提供不屈层数",
+          "preferRank": "either"
+        },
+        {
+          "charId": "char_194_leto",
+          "note": "检索锚点，留场下",
+          "preferRank": "either"
+        }
+      ],
+      "keyEquips": [
+        "chess_item_6_06_e_a",
+        "chess_item_6_10_e_a",
+        "chess_item_6_12_e_a"
+      ]
+    }
+  },
+  "stackingBreakdown": {
+    "nativeStackers": [
+      {
+        "charId": "char_4207_branch",
+        "mechanism": "进入休整期时转化2/4层乌萨斯临时层为固定层",
+        "preferRank": "elite",
+        "role": "stacker",
+        "note": "1阶双栖核心，低本启动基石"
+      },
+      {
+        "charId": "char_4224_turdus",
+        "mechanism": "进入休整期时按场上乌萨斯人数转化1/2层临时层",
+        "preferRank": "elite",
+        "role": "stacker",
+        "note": "6乌萨斯下每回合固化12+层"
+      },
+      {
+        "charId": "char_4016_kazema",
+        "mechanism": "击倒或与傀儡替身替换时+2/10（精锐+4/20）不屈",
+        "preferRank": "elite",
+        "role": "stacker",
+        "note": "纯不屈叠层主力，拉高瞬活概率"
+      },
+      {
+        "charId": "char_188_helage",
+        "mechanism": "部署/不屈瞬活重复触发乌萨斯+突袭+4/12（精锐+8/24）",
+        "preferRank": "elite",
+        "role": "stacker",
+        "note": "契合乌萨斯呼吸器，前排叠层"
+      },
+      {
+        "charId": "char_350_surtr",
+        "mechanism": "登场与突袭跳飞各吃一次叠层（精锐+8/32）",
+        "preferRank": "elite",
+        "role": "stacker",
+        "note": "锁血配合不屈换精英"
+      },
+      {
+        "charId": "char_4247_oxi",
+        "mechanism": "6乌萨斯精锐下击倒额外提供8层临时层",
+        "preferRank": "elite",
+        "role": "grant_stacker",
+        "note": "终局核心，近战绞肉机"
+      }
+    ],
+    "supportAmplifiers": [
+      {
+        "charId": "char_4179_monstr",
+        "mechanism": "周围八格战斗叠层上限+30%/60%",
+        "preferRank": "either",
+        "role": "cap_mult",
+        "note": "站赫拉格/风丸/史尔特尔周围放大上限"
+      },
+      {
+        "charId": "char_202_demkni",
+        "mechanism": "上场复制身前一格<休整期结束时>特质",
+        "preferRank": "either",
+        "role": "copy_trigger",
+        "note": "可复制隐德来希/帕拉斯，无法复制战斗期触发的风丸"
+      },
+      {
+        "charId": "char_002_amiya",
+        "mechanism": "身前一格干员战斗中叠层额外+1/+2且突破上限",
+        "preferRank": "elite",
+        "role": "extra_pierce",
+        "note": "站风丸/赫拉格/史尔特尔（或带华法琳特质的塔露拉）身后"
+      },
+      {
+        "charId": "char_171_bldsk",
+        "mechanism": "战斗开始时使身前一格获得开技能叠层+1/7（精锐+2/14）特质",
+        "preferRank": "normal",
+        "role": "grant_stacker",
+        "note": "白华法琳(1/7)配阿米娅常优于金华法琳(2/14)"
+      }
+    ],
+    "borrowedStackers": [
+      {
+        "charId": "char_4027_heyak",
+        "mechanism": "每次开技能使自身已激活盟约层数+4（每场至多8）",
+        "preferRank": "either",
+        "role": "borrowed_stacker",
+        "borrowWindow": "3~4本过渡期，缺乌萨斯/不屈叠层手时",
+        "replaceNote": "抽到乌啾/风丸后替换下场"
+      },
+      {
+        "charId": "char_485_pallas",
+        "mechanism": "休整期结束使自身及身前一格已激活盟约+9",
+        "preferRank": "either",
+        "role": "borrowed_stacker",
+        "borrowWindow": "4~5本过渡期，缺赫拉格时",
+        "replaceNote": "赫拉格到位后替换"
+      },
+      {
+        "charId": "char_332_archet",
+        "mechanism": "进入休整期时使自身及身前一格已激活盟约+3",
+        "preferRank": "either",
+        "role": "borrowed_stacker",
+        "borrowWindow": "3~4本过渡期，缺折桠/乌啾时",
+        "replaceNote": "乌啾到位后替换"
+      }
+    ]
+  },
+  "terminalBreakdown": {
+    "nativeTerminals": [
+      {
+        "charId": "char_4247_oxi",
+        "note": "6乌萨斯精锐下击倒叠层并输出，终局主C",
+        "preferRank": "elite",
+        "role": "main_carry",
+        "keyEquips": [
+          "chess_item_6_06_e_a",
+          "chess_item_6_10_e_a"
+        ]
+      },
+      {
+        "charId": "char_1051_headb2",
+        "note": "乌萨斯+奇迹，每10层加技力与攻击，副C",
+        "preferRank": "elite",
+        "role": "sub_carry",
+        "keyEquips": [
+          "chess_item_6_12_e_a"
+        ]
+      },
+      {
+        "charId": "char_350_surtr",
+        "note": "突袭+不屈收割机，锁血换精英",
+        "preferRank": "elite",
+        "role": "sub_carry",
+        "keyEquips": [
+          "chess_item_6_10_e_a"
+        ]
+      }
+    ],
+    "transferTerminals": [
+      {
+        "charId": "char_350_surtr",
+        "equipId": "chess_item_3_12_e_a",
+        "targetBondId": "ursusShip",
+        "requiresIsomer": false,
+        "note": "史尔特尔转乌萨斯，补足6乌萨斯人数并吃呼吸器叠层，高上限可选方案",
+        "preferRank": "elite",
+        "role": "transfer_carry",
+        "keyEquips": [
+          "chess_item_6_10_e_a"
+        ]
+      }
+    ]
+  }
 }

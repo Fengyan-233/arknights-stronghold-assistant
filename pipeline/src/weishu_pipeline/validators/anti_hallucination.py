@@ -19,6 +19,11 @@ from datetime import datetime, timezone
 from pathlib import Path
 from typing import Any
 
+from ..mechanics_truth import (
+    audit_archetype_mechanics,
+    audit_heuristic_mechanics,
+    build_unit_mechanics_index,
+)
 from ..m3_models import (
     ValidatedArchetypeResult,
     ValidationIssue,
@@ -43,6 +48,21 @@ SAME_TIER_TOOLS = frozenset({"beacon", "mimic"})
 VALID_SOURCE_PLATFORMS = frozenset(
     {"bilibili", "nga", "heybox", "prts", "agent_synthesis"}
 )
+VALID_ECON_PLUGINS = frozenset({"visiShip", "miraShip", "investShip"})
+VALID_THREE_LEVELS = frozenset({"high", "medium", "low"})
+VALID_UTILIZATIONS = frozenset({"full", "partial"})
+VALID_HEURISTIC_CATEGORIES = frozenset(
+    {
+        "borrowed_stacker",
+        "cross_bond_aim",
+        "economy_plugin",
+        "transfer_terminal",
+        "anti_pitfall",
+        "pivot_rule",
+    }
+)
+VALID_HEURISTIC_STAGES = frozenset({"early", "mid", "late", "boss", "any"})
+VALID_HEURISTIC_ORIGINS = frozenset({"manual", "community_extracted", "ai_discovered"})
 
 _PREFER_RANK_ALIASES: dict[str, str] = {
     "normal": "normal",
@@ -666,6 +686,401 @@ def validate_archetype_draft(
             )
 
     # ------------------------------------------------------------------
+    # 2b. Optional W2/W4 Rich Practical Guide Fields Validation
+    # ------------------------------------------------------------------
+    def _norm_prefer_rank(raw_val: Any, field_path: str) -> str | None:
+        if raw_val is None or not str(raw_val).strip():
+            return None
+        key = str(raw_val).strip().casefold()
+        mapped = _PREFER_RANK_ALIASES.get(key)
+        if mapped is None:
+            issues.append(
+                ValidationIssue(
+                    severity="warning",
+                    code="INVALID_ENUM_NORMALIZED",
+                    field=field_path,
+                    message=f"Unknown preferRank {raw_val!r}; defaulted to 'either'.",
+                )
+            )
+            return "either"
+        return mapped
+
+    practical_eval_out: dict[str, Any] | None = None
+    raw_pe = draft.get("practicalEval")
+    if isinstance(raw_pe, dict):
+        eco_raw = raw_pe.get("economy") or {}
+        ceil_raw = raw_pe.get("ceiling") or {}
+
+        native_econ_units = _norm_list(
+            eco_raw.get("nativeEconUnits"), _norm_unit, "practicalEval.economy.nativeEconUnits"
+        )
+        native_econ_bonds = _norm_list(
+            eco_raw.get("nativeEconBonds"), _norm_bond, "practicalEval.economy.nativeEconBonds"
+        )
+        econ_flex = str(eco_raw.get("econSlotFlexibility") or "medium").strip().casefold()
+        if econ_flex not in VALID_THREE_LEVELS:
+            issues.append(
+                ValidationIssue(
+                    severity="warning",
+                    code="INVALID_ENUM_NORMALIZED",
+                    field="practicalEval.economy.econSlotFlexibility",
+                    message=f"Unknown econSlotFlexibility {econ_flex!r}; defaulted to 'medium'.",
+                )
+            )
+            econ_flex = "medium"
+
+        rec_plugins_norm = _norm_list(
+            eco_raw.get("recommendedEconPlugins"),
+            _norm_bond,
+            "practicalEval.economy.recommendedEconPlugins",
+        )
+        rec_plugins_valid: list[str] = []
+        for idx, pid in enumerate(rec_plugins_norm):
+            if pid not in VALID_ECON_PLUGINS:
+                issues.append(
+                    ValidationIssue(
+                        severity="error",
+                        code="INVALID_ECON_PLUGIN",
+                        field=f"practicalEval.economy.recommendedEconPlugins[{idx}]",
+                        message=(
+                            f"Invalid economy plugin bondId {pid!r}; "
+                            f"expected one of {sorted(VALID_ECON_PLUGINS)}."
+                        ),
+                    )
+                )
+            else:
+                rec_plugins_valid.append(pid)
+
+        univ_stackers_out: list[dict[str, Any]] = []
+        for idx, item in enumerate(ceil_raw.get("universalStackers") or []):
+            if not isinstance(item, dict):
+                continue
+            cid = _norm_unit(
+                item.get("charId"), f"practicalEval.ceiling.universalStackers[{idx}].charId"
+            )
+            util = str(item.get("utilization") or "partial").strip().casefold()
+            if util not in VALID_UTILIZATIONS:
+                issues.append(
+                    ValidationIssue(
+                        severity="warning",
+                        code="INVALID_ENUM_NORMALIZED",
+                        field=f"practicalEval.ceiling.universalStackers[{idx}].utilization",
+                        message=f"Unknown utilization {util!r}; defaulted to 'partial'.",
+                    )
+                )
+                util = "partial"
+            if cid is not None:
+                univ_stackers_out.append(
+                    {
+                        "charId": cid,
+                        "utilization": util,
+                        "note": str(item.get("note") or "").strip(),
+                    }
+                )
+
+        supp_amps_out: list[dict[str, Any]] = []
+        for idx, item in enumerate(ceil_raw.get("supportAmplifiers") or []):
+            if not isinstance(item, dict):
+                continue
+            cid = _norm_unit(
+                item.get("charId"), f"practicalEval.ceiling.supportAmplifiers[{idx}].charId"
+            )
+            target_raw = item.get("targetCharId")
+            target_cid: str | None = None
+            if target_raw is not None and str(target_raw).strip():
+                target_cid = _norm_unit(
+                    target_raw,
+                    f"practicalEval.ceiling.supportAmplifiers[{idx}].targetCharId",
+                )
+            if cid is not None:
+                amp_entry: dict[str, Any] = {
+                    "charId": cid,
+                    "note": str(item.get("note") or "").strip(),
+                }
+                if target_cid is not None:
+                    amp_entry["targetCharId"] = target_cid
+                supp_amps_out.append(amp_entry)
+
+        native_power = str(ceil_raw.get("nativeStackingPower") or "medium").strip().casefold()
+        if native_power not in VALID_THREE_LEVELS:
+            issues.append(
+                ValidationIssue(
+                    severity="warning",
+                    code="INVALID_ENUM_NORMALIZED",
+                    field="practicalEval.ceiling.nativeStackingPower",
+                    message=f"Unknown nativeStackingPower {native_power!r}; defaulted to 'medium'.",
+                )
+            )
+            native_power = "medium"
+
+        practical_eval_out = {
+            "economy": {
+                "nativeEconUnits": native_econ_units,
+                "nativeEconBonds": native_econ_bonds,
+                "econDescription": str(eco_raw.get("econDescription") or "").strip(),
+                "econSlotFlexibility": econ_flex,
+                "recommendedEconPlugins": _dedup_preserve(rec_plugins_valid),
+            },
+            "ceiling": {
+                "universalStackers": univ_stackers_out,
+                "supportAmplifiers": supp_amps_out,
+                "nativeStackingPower": native_power,
+                "nativeStackingNote": str(ceil_raw.get("nativeStackingNote") or "").strip(),
+            },
+        }
+
+    leveling_guide_out: list[dict[str, Any]] | None = None
+    raw_lg = draft.get("levelingGuide")
+    if isinstance(raw_lg, list):
+        leveling_guide_out = []
+        for idx, step in enumerate(raw_lg):
+            if not isinstance(step, dict):
+                continue
+            try:
+                tgt_lv = int(step.get("targetLevel"))
+            except (TypeError, ValueError):
+                issues.append(
+                    ValidationIssue(
+                        severity="error",
+                        code="INVALID_LEVELING_STEP",
+                        field=f"levelingGuide[{idx}].targetLevel",
+                        message=f"Invalid targetLevel: {step.get('targetLevel')!r}",
+                    )
+                )
+                continue
+            if not (1 <= tgt_lv <= 6):
+                issues.append(
+                    ValidationIssue(
+                        severity="error",
+                        code="INVALID_LEVELING_STEP",
+                        field=f"levelingGuide[{idx}].targetLevel",
+                        message=f"targetLevel must be 1..6, got {tgt_lv}",
+                    )
+                )
+                continue
+            leveling_guide_out.append(
+                {
+                    "targetLevel": tgt_lv,
+                    "timing": str(step.get("timing") or "").strip(),
+                    "upgradeCondition": str(step.get("upgradeCondition") or "").strip(),
+                    "holdOrRollCondition": str(step.get("holdOrRollCondition") or "").strip(),
+                }
+            )
+
+    stage_drafting_out: dict[str, Any] | None = None
+    raw_sd = draft.get("stageDrafting")
+    if isinstance(raw_sd, dict):
+        stage_drafting_out = {}
+        for phase_key in ("midGame", "lateGame", "bossFight"):
+            phase_raw = raw_sd.get(phase_key) or {}
+            if not isinstance(phase_raw, dict):
+                phase_raw = {}
+            on_board_out: list[dict[str, Any]] = []
+            for idx, slot in enumerate(phase_raw.get("onBoard") or []):
+                if not isinstance(slot, dict):
+                    continue
+                cid = _norm_unit(
+                    slot.get("charId"), f"stageDrafting.{phase_key}.onBoard[{idx}].charId"
+                )
+                pr = _norm_prefer_rank(
+                    slot.get("preferRank"),
+                    f"stageDrafting.{phase_key}.onBoard[{idx}].preferRank",
+                )
+                if cid is not None:
+                    slot_obj: dict[str, Any] = {
+                        "charId": cid,
+                        "note": str(slot.get("note") or "").strip(),
+                    }
+                    if pr is not None:
+                        slot_obj["preferRank"] = pr
+                    on_board_out.append(slot_obj)
+
+            on_bench_out: list[dict[str, Any]] = []
+            for idx, slot in enumerate(phase_raw.get("onBench") or []):
+                if not isinstance(slot, dict):
+                    continue
+                cid = _norm_unit(
+                    slot.get("charId"), f"stageDrafting.{phase_key}.onBench[{idx}].charId"
+                )
+                pr = _norm_prefer_rank(
+                    slot.get("preferRank"),
+                    f"stageDrafting.{phase_key}.onBench[{idx}].preferRank",
+                )
+                if cid is not None:
+                    slot_obj = {
+                        "charId": cid,
+                        "note": str(slot.get("note") or "").strip(),
+                    }
+                    if pr is not None:
+                        slot_obj["preferRank"] = pr
+                    on_bench_out.append(slot_obj)
+
+            phase_obj: dict[str, Any] = {
+                "summary": str(phase_raw.get("summary") or "").strip(),
+                "onBoard": on_board_out,
+                "onBench": on_bench_out,
+            }
+            if phase_raw.get("keyEquips") is not None:
+                key_eqs = _norm_list(
+                    phase_raw.get("keyEquips"),
+                    _norm_equip,
+                    f"stageDrafting.{phase_key}.keyEquips",
+                )
+                if key_eqs:
+                    phase_obj["keyEquips"] = key_eqs
+            stage_drafting_out[phase_key] = phase_obj
+
+    stacking_breakdown_out: dict[str, Any] | None = None
+    raw_sb = draft.get("stackingBreakdown")
+    if isinstance(raw_sb, dict):
+        def _norm_stacker_list(key: str, *, is_borrowed: bool = False) -> list[dict[str, Any]]:
+            out_list: list[dict[str, Any]] = []
+            for idx, entry in enumerate(raw_sb.get(key) or []):
+                if not isinstance(entry, dict):
+                    continue
+                cid = _norm_unit(
+                    entry.get("charId"), f"stackingBreakdown.{key}[{idx}].charId"
+                )
+                pr = _norm_prefer_rank(
+                    entry.get("preferRank"), f"stackingBreakdown.{key}[{idx}].preferRank"
+                )
+                if cid is None:
+                    continue
+                obj: dict[str, Any] = {
+                    "charId": cid,
+                    "mechanism": str(entry.get("mechanism") or "").strip(),
+                }
+                if pr is not None:
+                    obj["preferRank"] = pr
+                role_s = str(entry.get("role") or "").strip()
+                if role_s:
+                    obj["role"] = role_s
+                note_s = str(entry.get("note") or "").strip()
+                if note_s:
+                    obj["note"] = note_s
+                if is_borrowed:
+                    obj["borrowWindow"] = str(entry.get("borrowWindow") or "").strip()
+                    obj["replaceNote"] = str(entry.get("replaceNote") or "").strip()
+                out_list.append(obj)
+            return out_list
+
+        stacking_breakdown_out = {
+            "nativeStackers": _norm_stacker_list("nativeStackers"),
+            "supportAmplifiers": _norm_stacker_list("supportAmplifiers"),
+            "borrowedStackers": _norm_stacker_list("borrowedStackers", is_borrowed=True),
+        }
+
+    terminal_breakdown_out: dict[str, Any] | None = None
+    raw_tb = draft.get("terminalBreakdown")
+    if isinstance(raw_tb, dict):
+        native_terms_out: list[dict[str, Any]] = []
+        for idx, entry in enumerate(raw_tb.get("nativeTerminals") or []):
+            if not isinstance(entry, dict):
+                continue
+            cid = _norm_unit(
+                entry.get("charId"), f"terminalBreakdown.nativeTerminals[{idx}].charId"
+            )
+            pr = _norm_prefer_rank(
+                entry.get("preferRank"), f"terminalBreakdown.nativeTerminals[{idx}].preferRank"
+            )
+            if cid is None:
+                continue
+            obj: dict[str, Any] = {
+                "charId": cid,
+                "note": str(entry.get("note") or "").strip(),
+            }
+            if pr is not None:
+                obj["preferRank"] = pr
+            role_s = str(entry.get("role") or "").strip()
+            if role_s:
+                obj["role"] = role_s
+            if entry.get("keyEquips"):
+                ke = _norm_list(
+                    entry.get("keyEquips"),
+                    _norm_equip,
+                    f"terminalBreakdown.nativeTerminals[{idx}].keyEquips",
+                )
+                if ke:
+                    obj["keyEquips"] = ke
+            native_terms_out.append(obj)
+
+        transfer_terms_out: list[dict[str, Any]] = []
+        for idx, entry in enumerate(raw_tb.get("transferTerminals") or []):
+            if not isinstance(entry, dict):
+                continue
+            cid = _norm_unit(
+                entry.get("charId"), f"terminalBreakdown.transferTerminals[{idx}].charId"
+            )
+            eq_id = _norm_equip(
+                entry.get("equipId"), f"terminalBreakdown.transferTerminals[{idx}].equipId"
+            )
+            tb_id = _norm_bond(
+                entry.get("targetBondId"),
+                f"terminalBreakdown.transferTerminals[{idx}].targetBondId",
+            )
+            pr = _norm_prefer_rank(
+                entry.get("preferRank"),
+                f"terminalBreakdown.transferTerminals[{idx}].preferRank",
+            )
+            if cid is None or eq_id is None or tb_id is None:
+                continue
+            # Transfer equip truth check for transferTerminals too!
+            eq_obj = norm.get_equip(eq_id)
+            bond_obj = norm.get_bond(tb_id)
+            if eq_obj is not None and bond_obj is not None:
+                if not bond_obj.get("transferEquipId"):
+                    issues.append(
+                        ValidationIssue(
+                            severity="error",
+                            code="INVALID_TRANSFER_EQUIP",
+                            field=f"terminalBreakdown.transferTerminals[{idx}]",
+                            message=(
+                                f"Bond {bond_obj['name']} ({tb_id}) is non-transferable."
+                            ),
+                        )
+                    )
+                    continue
+                if eq_obj.get("giveBondId") != tb_id:
+                    issues.append(
+                        ValidationIssue(
+                            severity="error",
+                            code="INVALID_TRANSFER_EQUIP",
+                            field=f"terminalBreakdown.transferTerminals[{idx}]",
+                            message=(
+                                f"Equip {eq_obj['name']} ({eq_id}) giveBondId="
+                                f"{eq_obj.get('giveBondId')!r} != targetBondId={tb_id!r}."
+                            ),
+                        )
+                    )
+                    continue
+            obj = {
+                "charId": cid,
+                "equipId": eq_id,
+                "targetBondId": tb_id,
+                "requiresIsomer": bool(entry.get("requiresIsomer", True)),
+                "note": str(entry.get("note") or "").strip(),
+            }
+            if pr is not None:
+                obj["preferRank"] = pr
+            role_s = str(entry.get("role") or "").strip()
+            if role_s:
+                obj["role"] = role_s
+            if entry.get("keyEquips"):
+                ke = _norm_list(
+                    entry.get("keyEquips"),
+                    _norm_equip,
+                    f"terminalBreakdown.transferTerminals[{idx}].keyEquips",
+                )
+                if ke:
+                    obj["keyEquips"] = ke
+            transfer_terms_out.append(obj)
+
+        terminal_breakdown_out = {
+            "nativeTerminals": native_terms_out,
+            "transferTerminals": transfer_terms_out,
+        }
+
+    # ------------------------------------------------------------------
     # 3. Transfer Equip Truth Check
     # ------------------------------------------------------------------
     for idx, tr in enumerate(transfers_out):
@@ -1099,6 +1514,40 @@ def validate_archetype_draft(
         card["reusedTransitionModuleIds"] = reused_modules
     if ban_branches_out is not None:
         card["banBranches"] = ban_branches_out
+    if practical_eval_out is not None:
+        card["practicalEval"] = practical_eval_out
+    if leveling_guide_out is not None:
+        card["levelingGuide"] = leveling_guide_out
+    if stage_drafting_out is not None:
+        card["stageDrafting"] = stage_drafting_out
+    if stacking_breakdown_out is not None:
+        card["stackingBreakdown"] = stacking_breakdown_out
+    if terminal_breakdown_out is not None:
+        card["terminalBreakdown"] = terminal_breakdown_out
+
+    # ------------------------------------------------------------------
+    # 7. Deterministic Mechanics Truth & Pure Bond-Only Title Audit Gate
+    # ------------------------------------------------------------------
+    mech_errors = audit_archetype_mechanics(card, bundle)
+    if mech_errors:
+        for msg in mech_errors:
+            code = "TITLE_NOT_BOND_ONLY" if "TITLE_NOT_BOND_ONLY" in msg else "MECHANICS_CONFLICT"
+            field_name = "title" if code == "TITLE_NOT_BOND_ONLY" else "stackingEngine"
+            issues.append(
+                ValidationIssue(
+                    severity="error",
+                    code=code,
+                    field=field_name,
+                    message=msg,
+                )
+            )
+        return ValidatedArchetypeResult(
+            passed=False,
+            routed_to_review=True,
+            card=None,
+            issues=issues,
+            normalized_entities=normalized_entities,
+        )
 
     return ValidatedArchetypeResult(
         passed=True,
@@ -1135,3 +1584,200 @@ def save_to_review_queue(
         encoding="utf-8",
     )
     return out_path
+
+
+def validate_heuristics_list(
+    entries: list[dict[str, Any]],
+    bundle: dict[str, Any],
+    *,
+    valid_archetype_ids: set[str] | None = None,
+    normalizer: EntityNormalizer | None = None,
+) -> tuple[list[dict[str, Any]], list[ValidationIssue]]:
+    """Validate and normalize a list of TacticalHeuristic dicts against official bundle truth.
+
+    Returns `(validated_heuristics, issues)`. Any entry with unresolved unit/bond/archetype IDs
+    or invalid enums produces an `error`-severity ValidationIssue and is omitted from the
+    returned validated list.
+    """
+    norm = normalizer if normalizer is not None else EntityNormalizer.from_bundle(bundle)
+    arch_ids = (
+        valid_archetype_ids
+        if valid_archetype_ids is not None
+        else {str(a.get("archetypeId") or "").strip() for a in (bundle.get("archetypes") or [])}
+    )
+
+    validated: list[dict[str, Any]] = []
+    issues: list[ValidationIssue] = []
+    seen_ids: set[str] = set()
+    truth_index = build_unit_mechanics_index(bundle)
+
+    for idx, item in enumerate(entries):
+        if not isinstance(item, dict):
+            issues.append(
+                ValidationIssue(
+                    severity="error",
+                    code="INVALID_HEURISTIC_TYPE",
+                    field=f"heuristics[{idx}]",
+                    message=f"Expected heuristic dict, got {type(item).__name__}",
+                )
+            )
+            continue
+
+        hid = str(item.get("id") or "").strip()
+        if not hid:
+            issues.append(
+                ValidationIssue(
+                    severity="error",
+                    code="MISSING_REQUIRED_FIELD",
+                    field=f"heuristics[{idx}].id",
+                    message="Heuristic missing required 'id'.",
+                )
+            )
+            continue
+        if hid in seen_ids:
+            issues.append(
+                ValidationIssue(
+                    severity="error",
+                    code="DUPLICATE_HEURISTIC_ID",
+                    field=f"heuristics[{idx}].id",
+                    message=f"Duplicate heuristic id: {hid!r}",
+                )
+            )
+            continue
+
+        entry_errors_before = len(issues)
+
+        cat = str(item.get("category") or "").strip()
+        if cat not in VALID_HEURISTIC_CATEGORIES:
+            issues.append(
+                ValidationIssue(
+                    severity="error",
+                    code="INVALID_HEURISTIC_CATEGORY",
+                    field=f"heuristics[{hid}].category",
+                    message=f"Invalid category {cat!r}",
+                )
+            )
+
+        stage = str(item.get("stage") or "any").strip()
+        if stage not in VALID_HEURISTIC_STAGES:
+            issues.append(
+                ValidationIssue(
+                    severity="error",
+                    code="INVALID_HEURISTIC_STAGE",
+                    field=f"heuristics[{hid}].stage",
+                    message=f"Invalid stage {stage!r}",
+                )
+            )
+
+        origin = str(item.get("origin") or "community_extracted").strip()
+        if origin not in VALID_HEURISTIC_ORIGINS:
+            issues.append(
+                ValidationIssue(
+                    severity="error",
+                    code="INVALID_HEURISTIC_ORIGIN",
+                    field=f"heuristics[{hid}].origin",
+                    message=f"Invalid origin {origin!r}",
+                )
+            )
+
+        title = str(item.get("title") or "").strip()
+        summary = str(item.get("summary") or "").strip()
+        detail = str(item.get("detail") or "").strip()
+        if not title or not summary or not detail:
+            issues.append(
+                ValidationIssue(
+                    severity="error",
+                    code="MISSING_REQUIRED_FIELD",
+                    field=f"heuristics[{hid}]",
+                    message="Heuristic requires non-empty title, summary, and detail.",
+                )
+            )
+
+        def _norm_h_units(field_name: str) -> list[str]:
+            out: list[str] = []
+            for raw_u in _as_str_list(item.get(field_name)):
+                res = norm.normalize_unit(raw_u)
+                if res is None:
+                    issues.append(
+                        ValidationIssue(
+                            severity="error",
+                            code="UNRESOLVED_ENTITY",
+                            field=f"heuristics[{hid}].{field_name}",
+                            message=f"Unresolved operator reference: {raw_u!r}",
+                        )
+                    )
+                else:
+                    out.append(res)
+            return _dedup_preserve(out)
+
+        def _norm_h_bonds(field_name: str) -> list[str]:
+            out: list[str] = []
+            for raw_b in _as_str_list(item.get(field_name)):
+                res = norm.normalize_bond(raw_b)
+                if res is None:
+                    issues.append(
+                        ValidationIssue(
+                            severity="error",
+                            code="UNRESOLVED_ENTITY",
+                            field=f"heuristics[{hid}].{field_name}",
+                            message=f"Unresolved bond reference: {raw_b!r}",
+                        )
+                    )
+                else:
+                    out.append(res)
+            return _dedup_preserve(out)
+
+        req_units = _norm_h_units("requiredAliveUnits")
+        rel_units = _norm_h_units("relatedUnitIds")
+        req_bonds = _norm_h_bonds("requiredAliveBonds")
+        rel_bonds = _norm_h_bonds("relatedBondIds")
+
+        app_archs: list[str] = []
+        for aid in _as_str_list(item.get("applicableArchetypeIds")):
+            if aid not in arch_ids:
+                issues.append(
+                    ValidationIssue(
+                        severity="error",
+                        code="UNRESOLVED_ARCHETYPE",
+                        field=f"heuristics[{hid}].applicableArchetypeIds",
+                        message=f"Unknown archetypeId: {aid!r}",
+                    )
+                )
+            else:
+                app_archs.append(aid)
+        app_archs = _dedup_preserve(app_archs)
+
+        if len(issues) == entry_errors_before:
+            normalized: dict[str, Any] = {
+                "id": hid,
+                "category": cat,
+                "title": title,
+                "summary": summary,
+                "detail": detail,
+                "requiredAliveUnits": req_units,
+                "requiredAliveBonds": req_bonds,
+                "relatedUnitIds": rel_units,
+                "relatedBondIds": rel_bonds,
+                "applicableArchetypeIds": app_archs,
+                "stage": stage,
+                "origin": origin,
+                "verified": bool(item.get("verified", False)),
+            }
+            if item.get("sourceNote"):
+                normalized["sourceNote"] = str(item["sourceNote"]).strip()
+            h_mech_errors = audit_heuristic_mechanics(normalized, bundle, truth_index=truth_index)
+            if h_mech_errors:
+                for msg in h_mech_errors:
+                    issues.append(
+                        ValidationIssue(
+                            severity="error",
+                            code="MECHANICS_CONFLICT",
+                            field=f"heuristics[{hid}]",
+                            message=msg,
+                        )
+                    )
+            else:
+                seen_ids.add(hid)
+                validated.append(normalized)
+
+    return validated, issues

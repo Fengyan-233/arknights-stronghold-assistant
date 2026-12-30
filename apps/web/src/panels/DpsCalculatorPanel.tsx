@@ -135,7 +135,7 @@ export function DpsCalculatorPanel({
     setBondStackRows(
       entries.map(([bondId, stacks]) => ({
         bondId,
-        stacks: Math.min(9999, Math.max(0, Math.round(stacks))),
+        stacks: Math.min(999, Math.max(0, Math.round(stacks))),
         atkSlot: 'atk_direct_mult',
       })),
     );
@@ -195,7 +195,7 @@ export function DpsCalculatorPanel({
   };
 
   const handleUpdateBondStacks = (bondId: string, stacks: number) => {
-    const safeStacks = Math.min(9999, Math.max(0, Math.round(safeFinite(stacks, 0))));
+    const safeStacks = Math.min(999, Math.max(0, Math.round(safeFinite(stacks, 0))));
     setBondStackRows((prev) =>
       prev.map((r) => (r.bondId === bondId ? { ...r, stacks: safeStacks } : r)),
     );
@@ -243,7 +243,7 @@ export function DpsCalculatorPanel({
   const dpsInput = useMemo(() => {
     const bondStacks: BondStackDpsFormula[] = bondStackRows.map((r) => ({
       bondId: r.bondId,
-      stacks: Math.min(9999, Math.max(0, safeFinite(r.stacks, 0))),
+      stacks: Math.min(999, Math.max(0, safeFinite(r.stacks, 0))),
       atkSlot: r.atkSlot,
     }));
 
@@ -542,7 +542,7 @@ export function DpsCalculatorPanel({
                   <input
                     type="range"
                     min="0"
-                    max={Math.max(300, Math.ceil(row.stacks / 50) * 50)}
+                    max={Math.min(999, Math.max(300, Math.ceil(row.stacks / 50) * 50))}
                     value={row.stacks}
                     onChange={(e) => handleUpdateBondStacks(row.bondId, Number(e.target.value))}
                     className="flex-1 accent-[#f59e0b]"
@@ -550,6 +550,7 @@ export function DpsCalculatorPanel({
                   <input
                     type="number"
                     min="0"
+                    max="999"
                     value={row.stacks}
                     onChange={(e) =>
                       handleUpdateBondStacks(row.bondId, Number(e.target.value) || 0)

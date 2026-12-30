@@ -1,6 +1,6 @@
 {
   "name": "@weishu/web",
-  "version": "0.5.0",
+  "version": "0.5.1",
   "private": true,
   "type": "module",
   "scripts": {
@@ -12,6 +12,7 @@
   },
   "dependencies": {
     "@antv/g6": "^5.0.0",
+    "@tanstack/react-table": "^9.3.8",
     "@weishu/core-engine": "workspace:*",
     "@weishu/shared-types": "workspace:*",
     "lucide-react": "^0.487.0",

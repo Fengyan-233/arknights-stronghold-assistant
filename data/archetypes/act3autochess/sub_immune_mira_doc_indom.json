@@ -1,6 +1,6 @@
 {
   "archetypeId": "sub_immune_mira_doc_indom",
-  "title": "奇迹+聚合+不屈+协防 免疫Ban万能兜底流",
+  "title": "奇迹 · 聚合 · 不屈 · 协防干员",
   "origin": "community_extracted",
   "verificationStatus": "verified",
   "relatedArchetypeIds": [
@@ -334,5 +334,291 @@
       "url": "https://prts.wiki/w/卫戍协议·规程",
       "publishedAt": "2026-12-03T18:00:00+08:00"
     }
-  ]
+  ],
+  "practicalEval": {
+    "economy": {
+      "nativeEconUnits": [],
+      "nativeEconBonds": [],
+      "econDescription": "",
+      "econSlotFlexibility": "medium",
+      "recommendedEconPlugins": []
+    },
+    "ceiling": {
+      "universalStackers": [],
+      "supportAmplifiers": [],
+      "nativeStackingPower": "medium",
+      "nativeStackingNote": ""
+    }
+  },
+  "levelingGuide": [
+    {
+      "targetLevel": 2,
+      "timing": "1~8回合",
+      "upgradeCondition": "",
+      "holdOrRollCondition": ""
+    },
+    {
+      "targetLevel": 4,
+      "timing": "9~12回合",
+      "upgradeCondition": "",
+      "holdOrRollCondition": ""
+    },
+    {
+      "targetLevel": 5,
+      "timing": "13~16回合",
+      "upgradeCondition": "",
+      "holdOrRollCondition": ""
+    },
+    {
+      "targetLevel": 6,
+      "timing": "17回合后",
+      "upgradeCondition": "",
+      "holdOrRollCondition": ""
+    }
+  ],
+  "stageDrafting": {
+    "midGame": {
+      "summary": "4本稳血抓夜莺华法琳，镜匠整备区叠盟约，摆渡人风丸不屈骨架。",
+      "onBoard": [
+        {
+          "charId": "char_179_cgbird",
+          "note": "聚合+协防双栖，战斗结束叠聚合，与华法琳凑3聚合。",
+          "preferRank": "elite"
+        },
+        {
+          "charId": "char_171_bldsk",
+          "note": "聚合+技能核心，提供高额治疗与技能周转。",
+          "preferRank": "elite"
+        },
+        {
+          "charId": "char_4166_varkis",
+          "note": "低费不屈骨架，前期稳血过渡。",
+          "preferRank": "normal"
+        },
+        {
+          "charId": "char_4016_kazema",
+          "note": "傀儡替换每回合叠不屈，中期叠层主力。",
+          "preferRank": "normal"
+        },
+        {
+          "charId": "char_4169_caledo",
+          "note": "整备区全附加盟约+1，提升奇迹与聚合层数。",
+          "preferRank": "normal"
+        }
+      ],
+      "onBench": [
+        {
+          "charId": "char_4169_caledo",
+          "note": "整备区留胚，休整结束全附加盟约+1。",
+          "preferRank": "normal"
+        },
+        {
+          "charId": "char_4041_chnut",
+          "note": "聚合售出回资金，经济循环。",
+          "preferRank": "normal"
+        },
+        {
+          "charId": "char_258_podego",
+          "note": "聚合售出回资金，辅助经济。",
+          "preferRank": "normal"
+        }
+      ],
+      "keyEquips": [
+        "chess_item_2_06_e_a",
+        "chess_item_2_09_e_a",
+        "chess_item_1_03_e_a"
+      ]
+    },
+    "lateGame": {
+      "summary": "5本寻呼抓Mon3tr塞雷娅阿米娅，点亮2协防，塞雷娅复制隐德来希。",
+      "onBoard": [
+        {
+          "charId": "char_4179_monstr",
+          "note": "协防核心，周围八格叠层上限+60%，真伤输出承伤。",
+          "preferRank": "elite"
+        },
+        {
+          "charId": "char_4202_haruka",
+          "note": "聚合+奇迹双栖，击倒敌人双叠层。",
+          "preferRank": "elite"
+        },
+        {
+          "charId": "char_002_amiya",
+          "note": "身前一格叠层额外+2且突破上限，放大遥收益。",
+          "preferRank": "elite"
+        },
+        {
+          "charId": "char_179_cgbird",
+          "note": "聚合+协防，与Mon3tr凑2协防全队双减伤。",
+          "preferRank": "elite"
+        },
+        {
+          "charId": "char_202_demkni",
+          "note": "复制身前一格休整结束特质，复制隐德来希不屈灵巧。",
+          "preferRank": "either"
+        }
+      ],
+      "onBench": [
+        {
+          "charId": "char_4010_etlchi",
+          "note": "休整结束+12/24不屈灵巧，供塞雷娅复制。",
+          "preferRank": "elite"
+        },
+        {
+          "charId": "char_4169_caledo",
+          "note": "整备区叠盟约，后期可替换。",
+          "preferRank": "normal"
+        },
+        {
+          "charId": "char_4041_chnut",
+          "note": "聚合产钱，维持经济。",
+          "preferRank": "normal"
+        }
+      ],
+      "keyEquips": [
+        "chess_item_4_01_e_a",
+        "chess_item_2_09_e_a",
+        "chess_item_2_01_e_a"
+      ]
+    },
+    "bossFight": {
+      "summary": "6本通讯机自检索合精锐魔王，史尔特尔主C，3不屈复活回SP。",
+      "onBoard": [
+        {
+          "charId": "char_350_surtr",
+          "note": "突袭+不屈主C，部署叠层，3不屈复活回5SP持续黄昏。",
+          "preferRank": "elite"
+        },
+        {
+          "charId": "char_4179_monstr",
+          "note": "协防核心，真伤输出承伤，放大周围叠层上限。",
+          "preferRank": "elite"
+        },
+        {
+          "charId": "char_4202_haruka",
+          "note": "聚合+奇迹双栖，吃Mon3tr+阿米娅爆叠庇护奇迹。",
+          "preferRank": "elite"
+        },
+        {
+          "charId": "char_4134_cetsyr",
+          "note": "调和核心，休整结束全核心盟约+20，拐高终端上限。",
+          "preferRank": "elite"
+        },
+        {
+          "charId": "char_002_amiya",
+          "note": "身前一格叠层额外+2且突破上限，强化遥与史尔特尔。",
+          "preferRank": "elite"
+        }
+      ],
+      "onBench": [
+        {
+          "charId": "char_202_demkni",
+          "note": "备选留胚（须部署上场站隐德来希/魔王身后方可复制<休整期结束时>特质，整备区不生效）。",
+          "preferRank": "either"
+        },
+        {
+          "charId": "char_4169_caledo",
+          "note": "整备区全附加盟约+1，补足层数。",
+          "preferRank": "normal"
+        },
+        {
+          "charId": "char_4041_chnut",
+          "note": "聚合产钱，终局经济保障。",
+          "preferRank": "normal"
+        }
+      ],
+      "keyEquips": [
+        "chess_item_2_06_e_a",
+        "chess_item_2_01_e_a",
+        "chess_item_2_09_e_a"
+      ]
+    }
+  },
+  "stackingBreakdown": {
+    "nativeStackers": [
+      {
+        "charId": "char_4202_haruka",
+        "mechanism": "",
+        "note": "6阶聚合+奇迹双栖，击倒敌人双叠+1/+2上限12/24。"
+      },
+      {
+        "charId": "char_179_cgbird",
+        "mechanism": "",
+        "note": "4阶聚合+协防双栖，战斗结束按存活人数叠聚合+1/+2。"
+      },
+      {
+        "charId": "char_350_surtr",
+        "mechanism": "",
+        "note": "6阶突袭+不屈主C，部署叠+4/+8上限16/32。"
+      }
+    ],
+    "supportAmplifiers": [
+      {
+        "charId": "char_4179_monstr",
+        "mechanism": "",
+        "note": "周围八格叠层上限+30%/+60%，兼真伤输出与承伤。"
+      },
+      {
+        "charId": "char_002_amiya",
+        "mechanism": "",
+        "note": "身前一格每次叠层额外+1/+2且突破上限。"
+      },
+      {
+        "charId": "char_202_demkni",
+        "mechanism": "",
+        "note": "复制身前一格休整期结束特质，双倍叠层。"
+      },
+      {
+        "charId": "char_4134_cetsyr",
+        "mechanism": "",
+        "note": "休整期结束全核心盟约+10/+20，拐高终端上限。"
+      }
+    ],
+    "borrowedStackers": [
+      {
+        "charId": "char_4010_etlchi",
+        "mechanism": "",
+        "borrowWindow": "5~6本休整期",
+        "replaceNote": "塞雷娅复制其+12/24不屈灵巧后，可替换为史尔特尔或机械师。"
+      },
+      {
+        "charId": "char_4169_caledo",
+        "mechanism": "",
+        "borrowWindow": "1~4本整备区",
+        "replaceNote": "镜匠全附加盟约+1，后期可替换为魔王或机械师。"
+      }
+    ]
+  },
+  "terminalBreakdown": {
+    "nativeTerminals": [
+      {
+        "charId": "char_350_surtr",
+        "note": "6阶突袭+不屈终极主C，3不屈复活回5 SP持续黄昏爆发。"
+      },
+      {
+        "charId": "char_4179_monstr",
+        "note": "5阶免疫Ban协防核心，真伤输出+前排承伤+上限放大器。"
+      },
+      {
+        "charId": "char_4202_haruka",
+        "note": "6阶聚合+奇迹双栖，吃Mon3tr+阿米娅后爆叠庇护与奇迹。"
+      }
+    ],
+    "transferTerminals": [
+      {
+        "charId": "char_4179_monstr",
+        "equipId": "chess_item_2_01_e_a",
+        "targetBondId": "indomShip",
+        "requiresIsomer": true,
+        "note": "转不屈补3不屈复活回SP，与史尔特尔联动。"
+      },
+      {
+        "charId": "char_350_surtr",
+        "equipId": "chess_item_2_09_e_a",
+        "targetBondId": "docShip",
+        "requiresIsomer": true,
+        "note": "转聚合吃3聚合庇护与元素损伤回复，提升生存。"
+      }
+    ]
+  }
 }

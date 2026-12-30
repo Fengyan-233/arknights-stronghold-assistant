@@ -1,6 +1,6 @@
 {
   "archetypeId": "kazimierz_lethania_dual_arcane",
-  "title": "卡莱薇薇安娜锏多核防Ban流",
+  "title": "卡西米尔 · 莱塔尼亚 · 奥术",
   "origin": "community_extracted",
   "verificationStatus": "verified",
   "pregameRequirements": [
@@ -292,5 +292,430 @@
       "url": "https://www.bilibili.com/video/BV1KWSxz4E33",
       "publishedAt": "2026-12-24T19:30:25+08:00"
     }
-  ]
+  ],
+  "practicalEval": {
+    "economy": {
+      "nativeEconUnits": [
+        "char_4031_liesel",
+        "char_4047_pianst",
+        "char_472_pasngr"
+      ],
+      "nativeEconBonds": [
+        "visiShip"
+      ],
+      "econDescription": "复奏（刷新叠莱/叙）与车尔尼（送小鼓）提供前期稳定过渡，异客休整期产装备/币可补充经济；但本流派无专职经济盟约，需依赖远见外挂或奇迹/投资人插件补足资金，整体经济弹性中等。",
+      "econSlotFlexibility": "medium",
+      "recommendedEconPlugins": [
+        "visiShip",
+        "miraShip",
+        "investShip"
+      ]
+    },
+    "ceiling": {
+      "universalStackers": [
+        {
+          "charId": "char_4098_vvana",
+          "utilization": "full",
+          "note": "全图同盟约上限+7/14，自身吃华法琳特质高频叠层，是卡莱双轴核心上限放大器"
+        },
+        {
+          "charId": "char_4116_blkkgt",
+          "utilization": "full",
+          "note": "获得即全所属盟约+8/16，部署再叠+8/24（精锐+16/48），双核桥接与物理爆发兼具"
+        },
+        {
+          "charId": "char_180_amgoat",
+          "utilization": "full",
+          "note": "莱/奥双盟约每叠2层加攻与技力回复，吃6莱攻速后火山清屏，终局主C兼叠层受益者"
+        },
+        {
+          "charId": "char_002_amiya",
+          "utilization": "full",
+          "note": "身前一格每次叠层额外+1/2且无视上限，与华法琳组成四合院核爆拓扑"
+        },
+        {
+          "charId": "char_4134_cetsyr",
+          "utilization": "full",
+          "note": "休整期所有已激活核心盟约+10/20且激活人数+1，轻松凑齐6莱+3卡"
+        }
+      ],
+      "supportAmplifiers": [
+        {
+          "charId": "char_171_bldsk",
+          "targetCharId": "char_4098_vvana",
+          "note": "面朝薇薇安娜赋予战斗开技叠层特质（薇薇安娜原生无叠层特质，此为前置）；一金一白可共存，严禁默认合金"
+        },
+        {
+          "charId": "char_002_amiya",
+          "targetCharId": "char_4098_vvana",
+          "note": "站带华法琳特质的薇薇安娜（或黑键/锏）身后，战斗中每次叠层额外+1/+2且无视上限"
+        },
+        {
+          "charId": "char_4179_monstr",
+          "targetCharId": "char_4098_vvana",
+          "note": "周围八格战斗叠层上限+30%/60%，仅在薇薇安娜带华法琳特质时（或覆盖锏/黑键）生效"
+        },
+        {
+          "charId": "char_202_demkni",
+          "targetCharId": "char_4134_cetsyr",
+          "note": "协防免疫Ban，上场站魔王（<休整期结束时>核心+10/+20）或折光身后复制特质；不可复制薇薇安娜"
+        }
+      ],
+      "nativeStackingPower": "high",
+      "nativeStackingNote": "薇薇安娜+锏双核提供全图上限+7/14与获得/部署叠层，配合华法琳+阿米娅四合院与魔王调和，原生叠层上限极高，且双核防Ban容错强。"
+    }
+  },
+  "levelingGuide": [
+    {
+      "targetLevel": 4,
+      "timing": "第4~5回合",
+      "upgradeCondition": "前三回合已凑齐卡/莱低阶过渡（复奏、车尔尼、地灵等），血量健康且手头有至少1张华法琳或艾雅法拉胚子。",
+      "holdOrRollCondition": "若血量低于50或未找到华法琳，先停留在3本刷新找华法琳/艾雅法拉稳血，不强行升4。"
+    },
+    {
+      "targetLevel": 5,
+      "timing": "第7~9回合（最迟11回合）",
+      "upgradeCondition": "已找到华法琳并至少有一张薇薇安娜/阿米娅胚子，场上战力能稳过当前波次。",
+      "holdOrRollCondition": "若华法琳未到手或核心胚子全无，优先在4本刷新找华法琳与艾雅法拉，暂缓升5。"
+    },
+    {
+      "targetLevel": 6,
+      "timing": "第10~12回合",
+      "upgradeCondition": "5本已拿到薇薇安娜+阿米娅+魔王，且经济允许（至少30资金）或已见锏/魔王胚子。",
+      "holdOrRollCondition": "若血量告急或关键卡（薇薇安娜/魔王）未齐，先在5本搜齐再升6，避免升6后无钱搜锏。"
+    },
+    {
+      "targetLevel": 6,
+      "timing": "第13回合后（终局前）",
+      "upgradeCondition": "已成型6莱+3卡+3奥，仅差锏或魔王精锐，可升6后集中搜卡。",
+      "holdOrRollCondition": "若经济不足20且场上战力已够，可停在5本补强现有阵容，不强行升6。"
+    }
+  ],
+  "stageDrafting": {
+    "midGame": {
+      "summary": "4~5本阶段以华法琳+薇薇安娜+阿米娅四合院为核心，搭配艾雅法拉/玛恩纳稳血，同时保留复奏/车尔尼过渡。",
+      "onBoard": [
+        {
+          "charId": "char_4098_vvana",
+          "note": "核心上限放大器，站场中央吃华法琳特质",
+          "preferRank": "elite"
+        },
+        {
+          "charId": "char_171_bldsk",
+          "note": "面朝薇薇安娜赋予开技叠层特质",
+          "preferRank": "normal"
+        },
+        {
+          "charId": "char_002_amiya",
+          "note": "站薇薇安娜身后，额外+1/2叠层",
+          "preferRank": "elite"
+        },
+        {
+          "charId": "char_180_amgoat",
+          "note": "莱/奥主C，吃6莱攻速后火山清屏",
+          "preferRank": "elite"
+        },
+        {
+          "charId": "char_4064_mlynar",
+          "note": "卡西米尔物理副C，稳血过渡",
+          "preferRank": "normal"
+        }
+      ],
+      "onBench": [
+        {
+          "charId": "char_4031_liesel",
+          "note": "整备区刷新叠莱/叙，前期经济过渡",
+          "preferRank": "either"
+        },
+        {
+          "charId": "char_4047_pianst",
+          "note": "获得时送小鼓，可留胚合成",
+          "preferRank": "either"
+        },
+        {
+          "charId": "char_183_skgoat",
+          "note": "地灵击倒叠莱塔尼亚，不卡独行可抓",
+          "preferRank": "either"
+        }
+      ],
+      "keyEquips": [
+        "chess_item_4_09_e_a",
+        "chess_item_2_06_e_a"
+      ]
+    },
+    "lateGame": {
+      "summary": "6本阶段补锏+魔王，凑齐6莱+3卡+3奥，利用锏获得/部署叠层与魔王调和激活人数+1，同时准备谢拉格不融冰转职薇薇安娜。",
+      "onBoard": [
+        {
+          "charId": "char_4098_vvana",
+          "note": "核心上限放大器，可穿谢拉格不融冰转职",
+          "preferRank": "elite"
+        },
+        {
+          "charId": "char_4116_blkkgt",
+          "note": "6阶双核桥接，获得即全盟约+8/16，部署再叠",
+          "preferRank": "elite"
+        },
+        {
+          "charId": "char_180_amgoat",
+          "note": "终局主C，火山清屏",
+          "preferRank": "elite"
+        },
+        {
+          "charId": "char_171_bldsk",
+          "note": "四合院发动器，一金一白共存",
+          "preferRank": "normal"
+        },
+        {
+          "charId": "char_002_amiya",
+          "note": "站薇薇安娜身后，额外叠层",
+          "preferRank": "elite"
+        },
+        {
+          "charId": "char_4134_cetsyr",
+          "note": "调和核心，休整期核心盟约+10/20且激活人数+1",
+          "preferRank": "elite"
+        }
+      ],
+      "onBench": [
+        {
+          "charId": "char_1016_agoat2",
+          "note": "奶羊，击倒叠莱/聚合，提供续航",
+          "preferRank": "either"
+        },
+        {
+          "charId": "char_4064_mlynar",
+          "note": "卡西米尔副C，可替换上场",
+          "preferRank": "normal"
+        },
+        {
+          "charId": "char_4031_liesel",
+          "note": "整备区刷新叠莱/叙，经济位",
+          "preferRank": "either"
+        }
+      ],
+      "keyEquips": [
+        "chess_item_4_10_e_a",
+        "chess_item_3_07_e_a",
+        "chess_item_6_03_e_a"
+      ]
+    },
+    "bossFight": {
+      "summary": "终局以6莱+3卡+3奥+3谢拉格多核混伤，艾雅法拉火山与锏/玛恩纳物法真三混伤打穿Boss，小体型Boss前置堵门防召唤物卡位。",
+      "onBoard": [
+        {
+          "charId": "char_180_amgoat",
+          "note": "主C，火山爆发清屏",
+          "preferRank": "elite"
+        },
+        {
+          "charId": "char_4116_blkkgt",
+          "note": "物理爆发副C，部署叠层",
+          "preferRank": "elite"
+        },
+        {
+          "charId": "char_4098_vvana",
+          "note": "上限放大器+副C，穿谢拉格不融冰",
+          "preferRank": "elite"
+        },
+        {
+          "charId": "char_4064_mlynar",
+          "note": "卡西米尔真伤副C",
+          "preferRank": "elite"
+        },
+        {
+          "charId": "char_171_bldsk",
+          "note": "四合院发动器，面朝薇薇安娜",
+          "preferRank": "normal"
+        },
+        {
+          "charId": "char_002_amiya",
+          "note": "站薇薇安娜身后，额外叠层",
+          "preferRank": "elite"
+        }
+      ],
+      "onBench": [
+        {
+          "charId": "char_4134_cetsyr",
+          "note": "调和核心，休整期叠层",
+          "preferRank": "elite"
+        },
+        {
+          "charId": "char_1016_agoat2",
+          "note": "奶羊续航，击倒叠莱/聚合",
+          "preferRank": "either"
+        },
+        {
+          "charId": "char_4179_monstr",
+          "note": "周围八格上限+30%，可替换上场",
+          "preferRank": "either"
+        }
+      ],
+      "keyEquips": [
+        "chess_item_4_10_e_a",
+        "chess_item_3_07_e_a",
+        "chess_item_6_03_e_a",
+        "chess_item_6_08_e_a"
+      ]
+    }
+  },
+  "stackingBreakdown": {
+    "nativeStackers": [
+      {
+        "charId": "char_4098_vvana",
+        "mechanism": "全图同盟约干员战斗叠层上限+7/14，自身吃华法琳特质高频叠层",
+        "preferRank": "elite",
+        "role": "stacker",
+        "note": "第一盟约莱塔尼亚，卡/奥三栖核心"
+      },
+      {
+        "charId": "char_4116_blkkgt",
+        "mechanism": "获得即全所属盟约+8/16，部署再叠+8/24（精锐+16/48）",
+        "preferRank": "elite",
+        "role": "stacker",
+        "note": "第一盟约卡西米尔，双核桥接与物理爆发"
+      },
+      {
+        "charId": "char_180_amgoat",
+        "mechanism": "莱/奥每叠2层加攻与技力回复",
+        "preferRank": "elite",
+        "role": "stacker",
+        "note": "终局主C兼叠层受益者"
+      },
+      {
+        "charId": "char_002_amiya",
+        "mechanism": "身前一格每次叠层额外+1/2且无视上限",
+        "preferRank": "elite",
+        "role": "stacker",
+        "note": "站薇薇安娜身后组成四合院"
+      },
+      {
+        "charId": "char_4134_cetsyr",
+        "mechanism": "休整期所有已激活核心盟约+10/20且激活人数+1",
+        "preferRank": "elite",
+        "role": "stacker",
+        "note": "调和核心，凑齐6莱+3卡"
+      }
+    ],
+    "supportAmplifiers": [
+      {
+        "charId": "char_171_bldsk",
+        "mechanism": "面朝1技能薇薇安娜赋予开技叠层特质，一金一白可共存叠加",
+        "preferRank": "normal",
+        "role": "grant_stacker",
+        "note": "严禁默认合金，白华法琳105层高于金84层"
+      },
+      {
+        "charId": "char_002_amiya",
+        "mechanism": "身前一格每次叠层额外+1/2且无视上限",
+        "preferRank": "elite",
+        "role": "extra_pierce",
+        "note": "与华法琳组成核爆叠层拓扑"
+      },
+      {
+        "charId": "char_4179_monstr",
+        "mechanism": "周围八格叠层上限+30%",
+        "preferRank": "either",
+        "role": "cap_mult",
+        "note": "免疫Ban的通用上限放大器"
+      },
+      {
+        "charId": "char_202_demkni",
+        "mechanism": "复制身前一格休整期结束特质",
+        "preferRank": "either",
+        "role": "copy_trigger",
+        "note": "站魔王/折光身后复制<休整期结束时>特质，无法复制薇薇安娜"
+      }
+    ],
+    "borrowedStackers": [
+      {
+        "charId": "char_4027_heyak",
+        "mechanism": "每次开技能使自身已激活盟约+4（每场至多8）",
+        "preferRank": "either",
+        "role": "borrowed_stacker",
+        "borrowWindow": "4~5本过渡期，缺奥术叠层时",
+        "replaceNote": "后期由艾雅法拉/锏替换，霍尔海雅可留整备区补奥术"
+      },
+      {
+        "charId": "char_4058_pepe",
+        "mechanism": "周围八格敌人/干员沉睡或眩晕时自身及身后一格叠层+1",
+        "preferRank": "either",
+        "role": "borrowed_stacker",
+        "borrowWindow": "5本缺莱塔尼亚叠层手时",
+        "replaceNote": "后期由薇薇安娜/锏替换，佩佩可转莱塔尼亚吃上限"
+      },
+      {
+        "charId": "char_332_archet",
+        "mechanism": "进入休整期时自身及身前一格已激活盟约+3",
+        "preferRank": "either",
+        "role": "borrowed_stacker",
+        "borrowWindow": "3~4本过渡期，缺叠层手时",
+        "replaceNote": "后期由华法琳/阿米娅替换"
+      }
+    ]
+  },
+  "terminalBreakdown": {
+    "nativeTerminals": [
+      {
+        "charId": "char_180_amgoat",
+        "note": "莱/奥终局真核，火山清屏",
+        "preferRank": "elite",
+        "role": "main_carry",
+        "keyEquips": [
+          "chess_item_6_03_e_a",
+          "chess_item_6_08_e_a"
+        ]
+      },
+      {
+        "charId": "char_4116_blkkgt",
+        "note": "物理爆发副C，部署叠层",
+        "preferRank": "elite",
+        "role": "main_carry",
+        "keyEquips": [
+          "chess_item_6_12_e_a"
+        ]
+      },
+      {
+        "charId": "char_4098_vvana",
+        "note": "上限放大器+副C，可转谢拉格",
+        "preferRank": "elite",
+        "role": "sub_carry",
+        "keyEquips": [
+          "chess_item_4_10_e_a"
+        ]
+      },
+      {
+        "charId": "char_4064_mlynar",
+        "note": "卡西米尔真伤副C",
+        "preferRank": "elite",
+        "role": "sub_carry"
+      }
+    ],
+    "transferTerminals": [
+      {
+        "charId": "char_4098_vvana",
+        "equipId": "chess_item_4_10_e_a",
+        "targetBondId": "kjeragShip",
+        "requiresIsomer": false,
+        "note": "穿谢拉格不融冰转职，开3谢拉格增伤，配合锏/魔王叠谢拉格层数",
+        "preferRank": "elite",
+        "role": "transfer_carry",
+        "keyEquips": [
+          "chess_item_6_03_e_a"
+        ]
+      },
+      {
+        "charId": "char_4116_blkkgt",
+        "equipId": "chess_item_3_07_e_a",
+        "targetBondId": "arcaneShip",
+        "requiresIsomer": false,
+        "note": "穿奥术法阵转职，补3奥术减法抗破隐匿",
+        "preferRank": "elite",
+        "role": "transfer_carry",
+        "keyEquips": [
+          "chess_item_6_12_e_a"
+        ]
+      }
+    ]
+  }
 }

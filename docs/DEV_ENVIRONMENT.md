@@ -1,8 +1,22 @@
 # 《卫戍协议》本地开发环境与多通道模型协作手册（DEV_ENVIRONMENT）
 
-> **最后核验时间**：2026-12-29 14:36（M0–M4 全链路实测通过：110 Python + 66 Vitest TS + 72 desktop + 136 mobile 全绿；Microsoft JDK 17 / VS Build Tools / WebView2 已核验，GitHub Actions 双端打包 CI 就绪）
+> **最后核验时间**：2026-12-30（v0.5.1 W1–W6 全链路实测通过：128 Python + 87 Vitest TS + 72 desktop + 136 mobile 全绿，170 张 PRTS WebP 图标离线就绪，新增根目录 `启动测试版.bat` 一键测试入口）
 > **工作区路径**：`F:\weishuxieyi`
 > **安全红线**：本文件**严禁写入任何 API Key、Authtoken、Cookie 或完整 `/mcp/<key>` URL**。
+
+---
+
+## 零、一键启动测试版入口（长期规范）
+
+> **长期交付规范**：以后所有测试版都必须保持根目录 **`启动测试版.bat`** 一键直达可用，交付前自动验通，**不再要求用户在 PowerShell 中手动敲命令**。
+
+- **日常体验测试版（零命令行）**：
+  1. 在文件资源管理器中进入 `F:\weishuxieyi\`，直接**双击 `启动测试版.bat`**（也可以右键「发送到 → 桌面快捷方式」放到桌面）。
+  2. 脚本自动检查 `5173` 端口：
+     - 若服务已在运行，直接弹出默认浏览器打开 `http://localhost:5173` 并自动退出；
+     - 若未运行，自动拉起前端本地测试服务（绑定 `0.0.0.0:5173`），就绪后自动在 PC 默认浏览器打开 `http://localhost:5173`，同时在终端横幅打印**手机同 Wi-Fi 测试地址**（`http://<局域网IP>:5173`），方便手机扫码/直连验真机滑动与双指缩放。
+  3. 测试完毕后，直接**关闭该黑色命令行窗口**即可干净停止 Vite 测试服务，不留后台残留进程。
+- **底层实现**：根目录 `启动测试版.bat`（纯 ASCII 批处理包装，规避中文路径/编码问题）→ 调用 `scripts/launch-test-web.ps1`（UTF-8 with BOM，Windows PowerShell 5.1 零乱码，支持 `-NoBrowser` 静默自动化冒烟参数）。
 
 ---
 
@@ -16,13 +30,13 @@
 | **Python** | `3.11.8` | 独立虚拟环境位于 `pipeline\.venv\`，调用 `pipeline\.venv\Scripts\python.exe` / `pytest.exe` |
 | **M4 双端打包工具链** | **已核验**：Microsoft OpenJDK `17.0.11`、VS MSVC Build Tools、WebView2 `148.0.3967.54`<br>**按需安装**：`rustc`/`cargo`、Android SDK (API 35) | 运行 `pnpm.cmd check:m4-env`（调用 `scripts/install-m4-toolchains.ps1 -CheckOnly`）只读巡检；需本机编译时显式传 `-InstallRust` / `-InstallAndroidSdk`，或直接触发 GitHub Actions `.github/workflows/build-release.yml` 零安装云端产出 `.exe` 与 `.apk`（详见 [M4_BUILD_AND_RELEASE.md](./M4_BUILD_AND_RELEASE.md)） |
 
-### 一键回归验证命令（M0–M4 基线全绿）
+### 一键回归验证命令（v0.5.1 W1–W6 基线全绿）
 
 ```powershell
-pipeline\.venv\Scripts\pytest.exe -q pipeline\tests   # 110 passed (7 test files)
-pnpm.cmd typecheck                                     # 0 error (5 workspace packages)
-pnpm.cmd build                                         # 0 error (web + desktop/mobile checks)
-pnpm.cmd test                                          # 10 files / 66 Vitest TS passed (core-engine 26 + web 40) + desktop 72/72 + mobile 136/136
+pipeline\.venv\Scripts\pytest.exe -q pipeline\tests   # 128 passed
+pnpm.cmd typecheck                                     # 0 error (6 workspace packages)
+pnpm.cmd build                                         # 0 error (shared-types/core-engine/agent-bridge/web/desktop/mobile)
+pnpm.cmd test                                          # 87 Vitest TS passed (core-engine 32 + web 43 + agent-bridge 12) + desktop 72/72 + mobile 136/136
 pnpm.cmd check:m4-env                                  # Read-only M4 toolchain inspection
 pnpm.cmd package:bundle                                # Verify SHA-256 & stage release-out/bundle-latest/
 ```

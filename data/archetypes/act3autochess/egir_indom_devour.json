@@ -1,6 +1,6 @@
 {
   "archetypeId": "egir_indom_devour",
-  "title": "阿戈尔不屈吞噬万攻面板流",
+  "title": "阿戈尔 · 不屈",
   "origin": "community_extracted",
   "verificationStatus": "verified",
   "pregameRequirements": [
@@ -111,11 +111,6 @@
     ],
     "positionTopology": [
       {
-        "fromCharId": "char_218_cuttle",
-        "toCharId": "char_143_ghost",
-        "relation": "front_of"
-      },
-      {
         "fromCharId": "char_1023_ghost2",
         "toCharId": "char_143_ghost",
         "relation": "around_8"
@@ -123,6 +118,11 @@
       {
         "fromCharId": "char_1012_skadi2",
         "toCharId": "char_4231_clemnt",
+        "relation": "around_8"
+      },
+      {
+        "fromCharId": "char_4179_monstr",
+        "toCharId": "char_1012_skadi2",
         "relation": "around_8"
       }
     ]
@@ -236,5 +236,382 @@
       "url": "https://www.bilibili.com/video/BV1m5U7ziEoh",
       "publishedAt": "2026-12-19T23:02:41+08:00"
     }
-  ]
+  ],
+  "practicalEval": {
+    "economy": {
+      "nativeEconUnits": [
+        "char_474_glady",
+        "char_218_cuttle"
+      ],
+      "nativeEconBonds": [
+        "egirShip"
+      ],
+      "econDescription": "歌蕾蒂娅（白卡）每回合稳定产出1张阿戈尔鱼粮（幽灵鲨/安哲拉/深巡/斯卡蒂），是阿戈尔体系的核心经济引擎；安哲拉击倒/吞噬友方同步叠阿戈尔+助力，兼具经济与叠层。整体经济自给自足，但需注意歌蕾蒂娅12回合后止买，避免占用人口。",
+      "econSlotFlexibility": "medium",
+      "recommendedEconPlugins": [
+        "visiShip",
+        "miraShip",
+        "investShip"
+      ]
+    },
+    "ceiling": {
+      "universalStackers": [
+        {
+          "charId": "char_143_ghost",
+          "utilization": "full",
+          "note": "1.2秒攻速本家最快，精锐后百分比自回血质变，吃鱼粮叠万攻面板"
+        },
+        {
+          "charId": "char_263_skadi",
+          "utilization": "full",
+          "note": "部署叠+4/8阿戈尔，高基础攻击既是战力也是顶级鱼粮"
+        },
+        {
+          "charId": "char_1012_skadi2",
+          "utilization": "full",
+          "note": "攻击范围内每部署友方叠+2/20阿戈尔，3技能辐射全队"
+        },
+        {
+          "charId": "char_218_cuttle",
+          "utilization": "partial",
+          "note": "击倒/吞噬友方叠阿戈尔+助力，但攻击间隔长不宜当主输出"
+        }
+      ],
+      "supportAmplifiers": [
+        {
+          "charId": "char_4179_monstr",
+          "targetCharId": "char_1012_skadi2",
+          "note": "周围八格战斗叠层上限+30%/精锐+60%，放大浊心斯卡蒂(2/20)/斯卡蒂(4/8)/安哲拉(3/9)上限（幽灵鲨自身上限仅1/2不建议单给Mon3tr）"
+        },
+        {
+          "charId": "char_202_demkni",
+          "targetCharId": "char_4010_etlchi",
+          "note": "协防免疫Ban，须上场仅复制<休整期结束时>特质（如外挂隐德来希/魔王/帕拉斯），无法复制战斗期叠层的幽灵鲨"
+        },
+        {
+          "charId": "char_002_amiya",
+          "targetCharId": "char_1012_skadi2",
+          "note": "站浊心斯卡蒂（或带华法琳特质的幽灵鲨）身后，每次战斗叠层额外+1/精锐+2且突破上限"
+        },
+        {
+          "charId": "char_171_bldsk",
+          "targetCharId": "char_143_ghost",
+          "note": "白华法琳(1/7)给幽灵鲨赋予开技能战斗叠层特质，严禁盲目合金"
+        },
+        {
+          "charId": "char_4098_vvana",
+          "targetCharId": "char_1012_skadi2",
+          "note": "同盟约干员战斗叠层上限+7/+14，需转职莱塔尼亚/卡西米尔/奥术方可生效"
+        }
+      ],
+      "nativeStackingPower": "high",
+      "nativeStackingNote": "阿戈尔本家拥有幽灵鲨、斯卡蒂、浊心斯卡蒂、安哲拉等多重叠层手，配合吞噬机制可快速堆叠万攻面板，上限极高。"
+    }
+  },
+  "levelingGuide": [
+    {
+      "targetLevel": 4,
+      "timing": "第5~6回合",
+      "upgradeCondition": "已有精锐幽灵鲨且血量健康（>60），或已拿到归溟幽灵鲨",
+      "holdOrRollCondition": "若幽灵鲨未精锐且血量低于50，优先在3本搜幽灵鲨/安哲拉稳血，暂缓升4"
+    },
+    {
+      "targetLevel": 5,
+      "timing": "第7~8回合",
+      "upgradeCondition": "场上已有4阿戈尔且歌蕾蒂娅已上场，经济允许（≥20资金）",
+      "holdOrRollCondition": "若歌蕾蒂娅未到手或血量告急，先在4本搜归溟幽灵鲨/歌蕾蒂娅，不强行升5"
+    },
+    {
+      "targetLevel": 6,
+      "timing": "第9~10回合",
+      "upgradeCondition": "已拥有歌蕾蒂娅且鱼粮储备充足，血量>40",
+      "holdOrRollCondition": "若血量低于30或关键卡（浊心斯卡蒂/克莱门莎）未出，可暂缓升6，在5本搜歌蕾蒂娅/归溟幽灵鲨补强"
+    },
+    {
+      "targetLevel": 6,
+      "timing": "第12回合后",
+      "upgradeCondition": "已成型6阿戈尔+3不屈，停止购入歌蕾蒂娅，专注搜克莱门莎/浊心斯卡蒂精锐",
+      "holdOrRollCondition": "若克莱门莎未精锐，可适当刷新；否则存钱吃利息，准备终局"
+    }
+  ],
+  "stageDrafting": {
+    "midGame": {
+      "summary": "4本阶段以归溟幽灵鲨为承伤核心，配合精锐幽灵鲨输出，歌蕾蒂娅持续产鱼粮，安哲拉触发叠层，风丸开不屈。T字摆位应对远程AOE。",
+      "onBoard": [
+        {
+          "charId": "char_143_ghost",
+          "note": "主输出，吃鱼粮叠层",
+          "preferRank": "elite"
+        },
+        {
+          "charId": "char_1023_ghost2",
+          "note": "承伤+回技力，替身减速",
+          "preferRank": "elite"
+        },
+        {
+          "charId": "char_263_skadi",
+          "note": "叠阿戈尔+突袭，高攻鱼粮",
+          "preferRank": "elite"
+        },
+        {
+          "charId": "char_218_cuttle",
+          "note": "击倒/吞噬叠阿戈尔+助力",
+          "preferRank": "normal"
+        },
+        {
+          "charId": "char_4016_kazema",
+          "note": "不屈叠层，傀儡替换",
+          "preferRank": "normal"
+        }
+      ],
+      "onBench": [
+        {
+          "charId": "char_474_glady",
+          "note": "休整期产鱼粮，保持白卡",
+          "preferRank": "normal"
+        },
+        {
+          "charId": "char_337_utage",
+          "note": "不屈户口，可留作鱼粮或凑羁绊",
+          "preferRank": "either"
+        }
+      ],
+      "keyEquips": [
+        "chess_item_2_01_e_a",
+        "chess_item_3_06_e_a"
+      ]
+    },
+    "lateGame": {
+      "summary": "6本阶段搜浊心斯卡蒂与克莱门莎，成型6阿戈尔+3不屈。浊心斯卡蒂3技能辐射万攻面板，克莱门莎加速侵蚀爆发。注意浊心斯卡蒂自扣血，搭配聚合医疗或错开技能轴。",
+      "onBoard": [
+        {
+          "charId": "char_143_ghost",
+          "note": "核心输出，万攻面板",
+          "preferRank": "elite"
+        },
+        {
+          "charId": "char_1012_skadi2",
+          "note": "叠层+辐射全队攻击",
+          "preferRank": "elite"
+        },
+        {
+          "charId": "char_4231_clemnt",
+          "note": "终局清场，加速侵蚀",
+          "preferRank": "elite"
+        },
+        {
+          "charId": "char_1023_ghost2",
+          "note": "承伤+回技力",
+          "preferRank": "elite"
+        },
+        {
+          "charId": "char_263_skadi",
+          "note": "叠层+鱼粮",
+          "preferRank": "elite"
+        },
+        {
+          "charId": "char_350_surtr",
+          "note": "不屈+突袭，部署叠层",
+          "preferRank": "elite"
+        }
+      ],
+      "onBench": [
+        {
+          "charId": "char_474_glady",
+          "note": "12回合后停买，可卖腾位",
+          "preferRank": "normal"
+        },
+        {
+          "charId": "char_218_cuttle",
+          "note": "叠层工具人，可留作鱼粮",
+          "preferRank": "normal"
+        }
+      ],
+      "keyEquips": [
+        "chess_item_6_06_e_a",
+        "chess_item_6_12_e_a",
+        "chess_item_6_03_e_a"
+      ]
+    },
+    "bossFight": {
+      "summary": "Boss战保持6阿戈尔+3不屈，利用多重复活和克莱门莎侵蚀爆发兜底。不退者卫护系统免疫晕冻。T字摆位分散承伤，归溟幽灵鲨替身防卡怪。",
+      "onBoard": [
+        {
+          "charId": "char_143_ghost",
+          "note": "主输出，吃满鱼粮",
+          "preferRank": "elite"
+        },
+        {
+          "charId": "char_1012_skadi2",
+          "note": "辐射攻击，3技能覆盖",
+          "preferRank": "elite"
+        },
+        {
+          "charId": "char_4231_clemnt",
+          "note": "侵蚀爆发核心",
+          "preferRank": "elite"
+        },
+        {
+          "charId": "char_1023_ghost2",
+          "note": "承伤+回技力",
+          "preferRank": "elite"
+        },
+        {
+          "charId": "char_350_surtr",
+          "note": "不屈+突袭，部署叠层",
+          "preferRank": "elite"
+        },
+        {
+          "charId": "char_263_skadi",
+          "note": "叠层+鱼粮",
+          "preferRank": "elite"
+        }
+      ],
+      "onBench": [
+        {
+          "charId": "char_218_cuttle",
+          "note": "可作末尾鱼粮",
+          "preferRank": "normal"
+        },
+        {
+          "charId": "char_4016_kazema",
+          "note": "不屈叠层，可替换上场",
+          "preferRank": "normal"
+        }
+      ],
+      "keyEquips": [
+        "chess_item_6_06_e_a",
+        "chess_item_6_12_e_a",
+        "chess_item_6_03_e_a"
+      ]
+    }
+  },
+  "stackingBreakdown": {
+    "nativeStackers": [
+      {
+        "charId": "char_143_ghost",
+        "mechanism": "部署时阿戈尔层数+1（每回合至多1层），吞噬鱼粮叠面板",
+        "preferRank": "elite",
+        "role": "stacker",
+        "note": "精锐后百分比自回血质变，核心输出"
+      },
+      {
+        "charId": "char_263_skadi",
+        "mechanism": "部署时阿戈尔层数+4/8（每场至多8/16）",
+        "preferRank": "elite",
+        "role": "stacker",
+        "note": "高基础攻击，优质鱼粮"
+      },
+      {
+        "charId": "char_1012_skadi2",
+        "mechanism": "攻击范围内每部署友方叠+2/20阿戈尔",
+        "preferRank": "elite",
+        "role": "stacker",
+        "note": "3技能辐射全队攻击"
+      },
+      {
+        "charId": "char_218_cuttle",
+        "mechanism": "击倒/吞噬友方叠阿戈尔+助力+3（每回合至多9）",
+        "preferRank": "normal",
+        "role": "stacker",
+        "note": "辅助叠层，不宜主输出"
+      }
+    ],
+    "supportAmplifiers": [
+      {
+        "charId": "char_4179_monstr",
+        "mechanism": "周围八格战斗叠层上限+30%/精锐+60%",
+        "preferRank": "either",
+        "role": "cap_mult",
+        "note": "优先覆盖浊心斯卡蒂/斯卡蒂/安哲拉等高上限战斗叠层手"
+      },
+      {
+        "charId": "char_202_demkni",
+        "mechanism": "上场复制身前一格<休整期结束时>特质",
+        "preferRank": "either",
+        "role": "copy_trigger",
+        "note": "仅对休整期结束干员(如隐德来希/魔王)生效，不可复制幽灵鲨"
+      },
+      {
+        "charId": "char_002_amiya",
+        "mechanism": "身前一格干员战斗中每次叠层额外+1/+2且无视上限",
+        "preferRank": "elite",
+        "role": "extra_pierce",
+        "note": "优先站浊心斯卡蒂或带华法琳特质的核心身后"
+      },
+      {
+        "charId": "char_171_bldsk",
+        "mechanism": "战斗开始赋予身前一格开技能叠层+1/7（精锐+2/14）特质",
+        "preferRank": "normal",
+        "role": "grant_stacker",
+        "note": "配阿米娅时白华法琳优于金华法琳"
+      }
+    ],
+    "borrowedStackers": [
+      {
+        "charId": "char_4027_heyak",
+        "mechanism": "开技能叠层+4（每场至多8）",
+        "preferRank": "either",
+        "role": "borrowed_stacker",
+        "borrowWindow": "中期缺叠层手时过渡",
+        "replaceNote": "后期换浊心斯卡蒂或克莱门莎"
+      },
+      {
+        "charId": "char_4058_pepe",
+        "mechanism": "周围八格敌人/干员沉睡或眩晕叠层+1",
+        "preferRank": "either",
+        "role": "borrowed_stacker",
+        "borrowWindow": "中期配合控制过渡",
+        "replaceNote": "后期换本家叠层手"
+      },
+      {
+        "charId": "char_332_archet",
+        "mechanism": "休整期叠层+3",
+        "preferRank": "either",
+        "role": "borrowed_stacker",
+        "borrowWindow": "前期缺叠层时过渡",
+        "replaceNote": "后期换本家叠层手"
+      }
+    ]
+  },
+  "terminalBreakdown": {
+    "nativeTerminals": [
+      {
+        "charId": "char_4231_clemnt",
+        "note": "按阿戈尔层数加速侵蚀爆发，3技能兜底",
+        "preferRank": "elite",
+        "role": "main_carry",
+        "keyEquips": [
+          "chess_item_6_06_e_a",
+          "chess_item_6_12_e_a"
+        ]
+      },
+      {
+        "charId": "char_143_ghost",
+        "note": "万攻面板主炮，1.2秒攻速",
+        "preferRank": "elite",
+        "role": "main_carry",
+        "keyEquips": [
+          "chess_item_6_03_e_a"
+        ]
+      },
+      {
+        "charId": "char_1012_skadi2",
+        "note": "辐射全队攻击，3技能覆盖",
+        "preferRank": "elite",
+        "role": "sub_carry"
+      }
+    ],
+    "transferTerminals": [
+      {
+        "charId": "char_350_surtr",
+        "equipId": "chess_item_3_06_e_a",
+        "targetBondId": "egirShip",
+        "requiresIsomer": false,
+        "note": "史尔特尔转阿戈尔，部署叠突袭+不屈，补充终局爆发",
+        "preferRank": "elite",
+        "role": "transfer_carry"
+      }
+    ]
+  }
 }

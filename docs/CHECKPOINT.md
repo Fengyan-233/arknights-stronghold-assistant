@@ -1,7 +1,7 @@
 # 《卫戍协议》助手开发进度与断点续传记录（CHECKPOINT）
 
 > **用途**：用于在额度受限、会话切换或中断后无缝续接工作。每次续接时，请先阅读本文件、[WORK_PLAN.md](./WORK_PLAN.md) 与 [DEV_ENVIRONMENT.md](./DEV_ENVIRONMENT.md)，按「当前断点与下一步指令」直接继续，无需重复调研。
-> **最后更新**：2026-12-29 18:15（**M3 全盟约策略库扩编 + DeepSeek Flash 14.8x 管道加速完整验收闭环**：新增 18 套热修后 B 站实测攻略流派卡，总计 **21 套已校验流派卡**实现 **10/10 核心盟约双打法全覆盖 + 3 套纯附加盟约抗 Ban 兜底**；`data/dist/bundle.json` 与 `release-out/bundle-latest/` 已刷新并就绪热更新发布；全仓 **182/182 核心单测（116 Python + 66 Vitest TS）+ 208/208 双端壳校验**与 Headless Chrome CDP 实时 E2E 全绿）
+> **最后更新**：2026-12-30（**v0.5.1 正式发布闭环**：170 张 PRTS 离线 WebP 图标、附加盟约骨架画布 + 手机双指缩放 + `@tanstack/react-table` 11×18 阵营矩阵、图文滚动攻略页 `ArchetypeGuideView` + 两轴实战推荐（成型/上限）+ 双层经验库 `HeuristicsDrawer`、26 盟约公式与 0~999 硬上限自填速查 `BondFormulaBox`、21 套纯盟约名深度流派卡 + **36 条机制真值审计经验** + 144 干员真值表 `unit_mechanics_truth.md`、`@weishu/agent-bridge` 8 工具/CLI/MCP + `skills/stronghold-strategist/SKILL.md`，以及根目录 **`启动测试版.bat`** 一键双击启动入口；全仓 **135 Python + 94 Vitest TS + 72 desktop + 136 mobile** 与 CDP E2E 全绿，`bundle.json` SHA-256 `5c8fa9e050402e25836c5b4af1d57fd9b57e964692e9bd8cafd7656fcfe6316f`）
 
 ---
 
@@ -17,7 +17,8 @@
 | **M2：图谱前端与计算器 UI** | `apps/web/`：React + Vite + AntV G6 v5 纯 Canvas 关系网/思维导图 + PC 抽屉 / Android BottomSheet + 叠层/DPS/检索/推荐 4 大计算器面板 | ✅ 已完成 | **Phase 1**：`apps/web/` 底座（React 19 + Vite 6 + Tailwind v4 + Zustand 5 + `@antv/g6@5.1.1` 纯 Canvas 双模态图谱、顶部 Ban 芯片条、PC 抽屉 / Mobile 3 段 BottomSheet、节点详情与总览、`PlatformAdapter` 离线加载/导入、`store`/`graph` 14 单测）<br>**Phase 2**：4 大独立面板（`StackingCalculatorPanel.tsx` + `stackingPresets.ts`、`DpsCalculatorPanel.tsx` + `dpsHelpers.ts`、`RetrievalPanel.tsx` + `retrievalHelpers.ts`、`RecommendPanel.tsx` + `recommendHelpers.ts`）+ `panelsHelpers.test.ts`（13 单测），全仓 **53 TS + 10 Python 单测全绿**，桌面/Mobile `390×844` 端到端交互与离线红线（0 报错、空 API Key 0 外网请求）验收通过 |
 | **M3：社区攻略离线采集管道与全策略库** | B站/NGA/小黑盒混合采集 + `patch_watermark.yaml` + DeepSeek Flash 并发加速提炼 + 防幻觉校验 + 全盟约 21 套策略库 | ✅ 已完成 | `pipeline/config/`（`patch_watermark.yaml`、`sources.yaml`）、`patch_diff.py`、3 大采集器（`bilibili.py`、`nga.py`、`heybox_share.py` + 油猴收件箱脚本）、3 大提取器（`asr_funasr.py` 导出 422 热词、`vlm_image.py`、`llm_deepseek.py`）+ **DeepSeek Flash 加速优化**（`thinking: {"type": "disabled"}`、`trust_env=False` 拉图、`truncate_transcript` 9000 字窗口、`--workers 4` 并发，提速 **~14.8x**，27 篇 B 站攻略 `77.13s` / `¥0.5267` 全提炼）、L3 防幻觉校验与融合（`normalizer.py`、`anti_hallucination.py`、`merger.py` + `slang_dict.json`）、CLI 8 子命令 + **21 套已校验流派卡**（10/10 核心盟约全覆盖 + 3 套纯附加盟约抗 Ban 兜底）合入 `bundle.json`；**116 Python + 66 Vitest TS = 182/182 核心单测全绿**，CDP 实时 E2E 与离线/安全红线验收通过（详见 [M3_PIPELINE_GUIDE.md](./M3_PIPELINE_GUIDE.md) 与 [STRATEGY_CATALOG.md](./STRATEGY_CATALOG.md)） |
 | **M4：双端独立安装包与热更新** | Tauri 2.0 (`.exe`) + Capacitor (`.apk`) + `PlatformAdapter` + 数据包一键热更/本地导入 | ✅ 已完成（工程壳体、热更闭环与 CI 自动打包就绪） | 跨端运行时 `apps/web/src/platform/`（`TauriPlatformAdapter` / `CapacitorPlatformAdapter` / `WebPlatformAdapter`、`hotUpdater.ts` 双通路 SHA-256 热更、`iconCache.ts` 零外网图标缓存与 SVG 兜底）+ `DataUpdateModal.tsx`（一键热更、微信/QQ 离线 `.json` 导入/导出、置顶开关与生产模式 `sw.js`）+ `apps/desktop/`（Tauri 2.0 壳、4 个冻结 Rust IPC 命令、5 套罗德岛图标、72/72 配置校验）+ `apps/mobile/`（Capacitor 6 + Android 15 API 35 壳、10 套图标、`sync:web`、136/136 Android 校验）+ `scripts/{install-m4-toolchains,package-bundle-release}.ps1` + `.github/workflows/build-release.yml`；**110 Python + 66 Vitest TS（176/176）+ 72 desktop + 136 mobile 校验全绿**，浏览器桌面/Mobile `390×844` E2E 与 0 密钥审计通过（详见 [M4_BUILD_AND_RELEASE.md](./M4_BUILD_AND_RELEASE.md)） |
-| **M5（P2 低优先级扩展）** | `skills/stronghold-strategist/SKILL.md` + `packages/agent-bridge/` 启发式联想攻略研发 | ⬜ 未开始 | 可选扩展阶段（或先触发 GitHub Actions 产出正式 `.exe` / `.apk`） |
+| **M5：外部 Agent Skill 与确定性桥接** | `skills/stronghold-strategist/SKILL.md` + `packages/agent-bridge/`（8 确定性工具 + CLI + stdio MCP） | ✅ 已完成 | `packages/agent-bridge/`（零外部 npm 依赖，8 工具 + `weishu-bridge list/call/mcp` + PyYAML 兼容 `heuristics.yaml` 读写，12/12 Vitest）、`skills/stronghold-strategist/SKILL.md`、`data/archetypes/drafts/.gitkeep` 与 `weishu_pipeline promote-draft` 晋级命令 |
+| **v0.5.1（W1–W6）：全面实战化重构与一键启动** | 170 离线 WebP 图标、附加盟约骨架 + 阵营矩阵 + 手机双指缩放、图文攻略页 + 两轴实战推荐 + 36 条经验库、21 卡深度升级、根目录 `启动测试版.bat` | ✅ 已完成 | **W1**：144 干员 + 26 盟约 = 170 PRTS WebP（0.73 MB，零外网）<br>**W2/W5**：两轴实战推荐引擎（`formation` + `ceiling`，S/A/B/C，3 排序模式）+ 21/21 DeepSeek 升级流派卡（0 L3 报错/警告）+ `data/knowledge/heuristics.yaml` **36 条已校验经验**（`bundle.json` SHA-256 `2621a63e2d8e912b9be336105848c7fdedddcc3c27672d7ffc95f4315b980bfd`）<br>**W3/W4**：附加盟约分区骨架画布 + 左上角核心阵营角标 + 手机双指缩放 + `@tanstack/react-table` 11×18 `BondMatrixView` + 零截断图文 `ArchetypeGuideView` + `HeuristicsDrawer`<br>**一键测试入口**：根目录 `启动测试版.bat` + `scripts/launch-test-web.ps1`（长期规范：所有测试版均保持双击直达 PC + 手机 Wi-Fi 地址，免敲 PowerShell 命令）；**128 pytest + 87 Vitest TS + 72 desktop + 136 mobile + CDP E2E 全绿** |
 
 ---
 
@@ -53,12 +54,13 @@ pnpm.cmd sync:mobile
 pnpm.cmd --filter @weishu/web dev --port 5173
 ```
 
-### 3. 已落盘官方数据与流派基线
-- **数据版本**：`act3autochess` / `V3_1_1`（`VersionControl:80.4.0`，`bundleVersion: 2026.12.29.V3_1_1`）
+### 3. 已落盘官方数据与流派基线（v0.5.1）
+- **一键本地测试启动（长期规范）**：直接双击仓库根目录 **`启动测试版.bat`**（底层 `scripts/launch-test-web.ps1`），自动启动 Vite 服务并打开 PC 浏览器 `http://localhost:5173`，同时显示手机同 Wi-Fi 测试地址；后续所有测试版交付前均须保持该入口可用。
+- **数据版本**：`act3autochess` / `V3_1_1`（`VersionControl:80.4.0`）
 - **离线归档**：`data/snapshots/act3autochess_V3_1_1/`（`meta.json`, `stronghold_raw.json`, `characters_subset.json`）
-- **静态产物**：`data/dist/bundle.json`（594,913 bytes / 581.0 KB）、`data/dist/manifest.json`、`data/dist/funasr_hotword.txt`（422 条热词）
-- **SHA-256**：`de41a835781a25b18ec4078a84d0fb166217c60a468f211f51aa50f83e3ce7bd`
-- **数据规模**：26 模式、26 盟约（10 核心 + 9 战斗附加 + 3 整备附加 + 4 特殊免疫 Ban）、156 干员（142 商店固定 + 12 DIY 槽 + 2 隐藏策略）、70 装备（含变形同构体 + 18 盟约转职装备 + 5 检索装备）、61 策略、**21 张已校验流派卡**（`data/archetypes/act3autochess/`：**20 套 `verified` + 1 套 `theorycrafted`**；**18 套 `community_extracted` + 3 套 `manual`**；10/10 核心盟约均满足 `>= 2` 套含单核基线 + 双核联动，另含 3 套零核心依赖的纯附加盟约抗 Ban 兜底流派；完整清单与 B 站溯源见 [STRATEGY_CATALOG.md](./STRATEGY_CATALOG.md)）。
+- **静态产物**：`data/dist/bundle.json`（912.7 KB）、`data/dist/manifest.json`、`release-out/bundle-latest/`、`data/dist/funasr_hotword.txt`（422 条热词）、`apps/web/public/assets/icons/`（170 张 WebP，0.73 MB）
+- **SHA-256**：`5c8fa9e050402e25836c5b4af1d57fd9b57e964692e9bd8cafd7656fcfe6316f`
+- **数据规模**：26 模式、26 盟约（10 核心 + 9 战斗附加 + 3 整备附加 + 4 特殊免疫 Ban）、156 干员（142 商店固定 + 12 DIY 槽 + 2 隐藏策略）、70 装备、61 策略、**21 张深度升级流派卡**（全量含 `practicalEval` / `levelingGuide` / `stageDrafting` / `stackingBreakdown` / `terminalBreakdown`，21/21 L3 零报错零警告）与 **36 条已校验跨流派实战经验**（`data/knowledge/heuristics.yaml`）。
 
 ---
 

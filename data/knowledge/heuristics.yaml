@@ -1,0 +1,955 @@
+# Stronghold Protocol (卫戍协议·规程) Tactical Heuristics Seed Knowledge Base
+# All unit IDs (charId), bond IDs (bondId), and archetype IDs (archetypeId) are
+# strictly validated against data/dist/bundle.json at build time by build_bundle.py,
+# and audited for deterministic mechanics accuracy by mechanics_truth.py.
+
+heuristics:
+- id: h_borrow_pepe_svash2_qiubai
+  category: borrowed_stacker
+  title: 灵巧炎借佩佩+凛御银灰配仇白：银灰须对准佩佩而非原生仇白
+  summary: 仇白原生仅<获得时>单次叠层无持续上限，银灰直接对原生仇白无效；有佩佩时须银灰对准佩佩、仇白站佩佩身后，放大佩佩双上限同步猛叠炎与灵巧。
+  detail: 仇白（4阶，炎/灵巧）原生特质为<获得时>【炎】【灵巧】+6/+12，没有战斗持续叠层上限，把凛御银灰直接对准原生仇白完全无效！
+    5本借出佩佩（萨尔贡/灵巧）与凛御银灰（谢拉格/灵巧/投资人）时，正确摆位是让佩佩作为战斗持续叠层主体，凛御银灰站佩佩身后（面朝佩佩）提供+75%/精锐+150%灵巧叠层上限乘区，
+    再把仇白放在佩佩身后一格（back_1）吃佩佩的第二条独立上限（白9+9、精锐18+18），即可中期同步拉爆炎与灵巧层数；若萨尔贡被Ban无佩佩，则必须先用华法琳赋予仇白战斗持续特质，银灰方可对准仇白。
+  requiredAliveUnits:
+  - char_4058_pepe
+  - char_1045_svash2
+  - char_4082_qiubai
+  requiredAliveBonds:
+  - yanShip
+  - skillfulShip
+  - sargonShip
+  - kjeragShip
+  relatedUnitIds:
+  - char_4058_pepe
+  - char_1045_svash2
+  - char_4082_qiubai
+  - char_171_bldsk
+  relatedBondIds:
+  - yanShip
+  - skillfulShip
+  - sargonShip
+  - kjeragShip
+  applicableArchetypeIds:
+  - yan_kjerag_dual_cap
+  - siheyuan_sargon_skillful
+  - sub_speed_skillful_swift_preci
+  stage: mid
+  origin: manual
+  verified: true
+  sourceNote: V3_1_1 仇白ON_GAIN机制与佩佩back_1叠层主体真值核验
+- id: h_borrow_heyak_universal_stacker
+  category: borrowed_stacker
+  title: 霍尔海雅跨阵营通用开技能叠层手
+  summary: 霍尔海雅每次开技能为自身已激活盟约+4/+8（上限8/16），带转职或配奥术/精准即可通用打工叠层。
+  detail: 霍尔海雅（4阶，奥术/精准）特质为<战斗中>每次开启技能使自身已激活的盟约层数+4（每场战斗至多8层，精锐+8上限16层），
+    属于原生带战斗上限的通用持续叠层手。奥术与精准均为副盟约，只要两者之一存活即可在商店出现；
+    搭配灵巧攻速、Mon3tr/薇薇安娜上限放大、阿米娅穿上限或变形同构体转职后，可跨体系快速拉升目标主盟约层数。
+  requiredAliveUnits:
+  - char_4027_heyak
+  requiredAliveBonds: []
+  relatedUnitIds:
+  - char_4027_heyak
+  - char_002_amiya
+  relatedBondIds:
+  - arcaneShip
+  - preciShip
+  applicableArchetypeIds: []
+  stage: mid
+  origin: manual
+  verified: true
+  sourceNote: bundle.json 霍尔海雅特质核验
+- id: h_borrow_pepe_universal_back_stacker
+  category: borrowed_stacker
+  title: 佩佩通用双轴叠层主体（自身+身后一格独立上限）
+  summary: 佩佩是自身与身后一格双条战斗上限的执行主体，上限放大器应对准佩佩，主核放佩佩身后一格即可跨系猛叠。
+  detail: 佩佩（5阶，萨尔贡/灵巧）在<战斗中>周围8格有敌我陷入沉睡或眩晕时，通过双特质同时使自身及身后一格（back_1）干员已激活的盟约层数+1（精锐+2），
+    且两条叠层上限完全独立（白9+9、精锐18+18）。因为两条上限都归属佩佩执行，凛御银灰/Mon3tr/薇薇安娜/阿米娅应直接增幅佩佩本体，
+    再把任何需要猛叠层且本身无持续叠层的核心（如原生仇白或高阶多户口主C）放在佩佩身后一格，即可成为全游最强通用叠层发动机。
+  requiredAliveUnits:
+  - char_4058_pepe
+  requiredAliveBonds:
+  - sargonShip
+  relatedUnitIds:
+  - char_4058_pepe
+  - char_1045_svash2
+  - char_002_amiya
+  relatedBondIds:
+  - sargonShip
+  - skillfulShip
+  applicableArchetypeIds: []
+  stage: mid
+  origin: manual
+  verified: true
+  sourceNote: bundle.json 佩佩双特质 garrison_49 / garrison_237 核验
+- id: h_borrow_pallas_etlchi_rest_stacker
+  category: borrowed_stacker
+  title: 帕拉斯/隐德来希休整期结束无条件稳叠层（可配塞雷娅）
+  summary: 帕拉斯休整期结束稳叠自身及身前一格+9/+18，隐德来希稳叠自身+12/+24，不怕战斗秒怪且可被塞雷娅复制。
+  detail: 面对小怪融化太快导致战斗叠层手吃不满触发次数的对局，可外挂帕拉斯（6阶灵巧/助力，<休整期结束时>自身及身前一格已激活盟约+9/+18）
+    或隐德来希（5阶灵巧/不屈，<休整期结束时>自身已激活盟约+12/+24）。二者均属于<休整期结束时>结算，
+    不仅稳定保底，还可由塞雷娅部署在身后一格复制特质形成双倍稳定叠层；注意二者无战斗上限，不吃Mon3tr/阿米娅/凛御银灰。
+  requiredAliveUnits:
+  - char_485_pallas
+  requiredAliveBonds:
+  - skillfulShip
+  relatedUnitIds:
+  - char_485_pallas
+  - char_4010_etlchi
+  - char_202_demkni
+  relatedBondIds:
+  - skillfulShip
+  - deputShip
+  - indomShip
+  applicableArchetypeIds:
+  - sub_speed_skillful_swift_preci
+  - sargon_raid_skillful
+  - siheyuan_sargon_skillful
+  stage: late
+  origin: manual
+  verified: true
+  sourceNote: bundle.json 帕拉斯与隐德来希休整期结束特质核验
+- id: h_cross_lisa_aim_qiubai
+  category: cross_bond_aim
+  title: 铃兰上场跨阵营复读仇白/黍/忍冬（精锐触发身前两格）
+  summary: 铃兰必须部署上场，进入休整期白卡触发身前1格、精锐触发身前2格其他干员的<获得时>效果，跨阵营白嫖高额层数。
+  detail: 铃兰（5阶，叙拉古/聚合）特质为<进入休整期时>触发身前一格（精锐升级为身前两格！）其他干员的“获得时”类效果，不限制阵营归属，但必须部署在场上（放整备区无效）。
+    只要叙拉古未被Ban，玩炎/灵巧/谢拉格/叙拉古时单挂铃兰对准仇白（<获得时>炎/灵巧+6/+12）、黍（炎+8/远见+4）、雪猎（谢拉格/精准+4/+8）或忍冬（所属盟约+6/+12），
+    精锐铃兰一列可同时白嫖两格高额层数；注意铃兰为<进入休整期时>，塞雷娅无法复制铃兰。
+  requiredAliveUnits:
+  - char_358_lisa
+  - char_4082_qiubai
+  requiredAliveBonds:
+  - siracusaShip
+  - yanShip
+  relatedUnitIds:
+  - char_358_lisa
+  - char_4082_qiubai
+  - char_2025_shu
+  - char_4211_snhunt
+  relatedBondIds:
+  - siracusaShip
+  - docShip
+  - yanShip
+  - skillfulShip
+  applicableArchetypeIds:
+  - yan_kjerag_dual_cap
+  - yan_arcane_burn
+  - yan_victoria_dual_equip
+  stage: mid
+  origin: manual
+  verified: true
+  sourceNote: bundle.json 铃兰 garrison_77_a(前1格) / garrison_77_b(前2格) 核验
+- id: h_cross_lisa_aim_econ_on_gain
+  category: cross_bond_aim
+  title: 铃兰对准诗怀雅/缪尔赛思/锡人/逻各斯复读获得时资源
+  summary: 铃兰上场亦可对准诗怀雅产盟约之币、缪尔赛思产变形同构体、锡人/逻各斯叠投资人/奥术/远见，精锐可双格齐吃。
+  detail: 铃兰<进入休整期时>复读身前1格（精锐2格）“获得时”特质的机制同样覆盖全部资源与装备产出干员：
+    对准诗怀雅每回合白拿盟约之币、对准缪尔赛思每回合白拿变形同构体、对准耶拉/车尔尼产转职装备、对准奥斯塔白嫖免费刷新、对准锡人或黍加速投资人/远见启动、
+    对准逻各斯同步叠奥术+10与远见+5（精锐翻倍）。若场上同时激活3【投资人】还可进一步触发2倍/3倍收益。
+  requiredAliveUnits:
+  - char_358_lisa
+  requiredAliveBonds:
+  - siracusaShip
+  relatedUnitIds:
+  - char_358_lisa
+  - char_308_swire
+  - char_249_mlyss
+  - char_4151_tinman
+  - char_4133_logos
+  - char_2025_shu
+  relatedBondIds:
+  - siracusaShip
+  - docShip
+  - investShip
+  - visiShip
+  - arcaneShip
+  applicableArchetypeIds:
+  - sub_econ_visi_invest_loop
+  - lethania_arcane_mira
+  - yan_arcane_burn
+  stage: mid
+  origin: manual
+  verified: true
+  sourceNote: bundle.json 铃兰与全部SERVER_GAIN干员联动核验
+- id: h_cross_saria_copy_taraxa_dusk
+  category: cross_bond_aim
+  title: 塞雷娅上场站风絮/夕身后复制<休整期结束时>买人叠层
+  summary: 塞雷娅带协防免疫Ban，部署上场站风絮或夕身后直接复制<休整期结束时>特质，双倍稳定产炎层。
+  detail: 塞雷娅（5阶，坚守/协防干员）因拥有免疫Ban的【协防干员】盟约，在任何Ban池中必定存活，但必须部署在场上（整备区不生效）。
+    其特质严格复制身前一格干员的<休整期结束时>特质：站风絮（买人叠炎/聚合，上限16/32）或夕（买人叠炎/奥术，上限24/48）身后即可零战斗风险翻倍产层；
+    同样适用于复制引星棘刺、棘刺、涤火杰西卡、可露希尔、帕拉斯、隐德来希、W、迷迭香、安洁莉娜、折光、魔王等所有<休整期结束时>干员。
+  requiredAliveUnits:
+  - char_202_demkni
+  - char_4222_taraxa
+  requiredAliveBonds:
+  - yanShip
+  relatedUnitIds:
+  - char_202_demkni
+  - char_4222_taraxa
+  - char_2015_dusk
+  - char_293_thorns
+  - char_4228_closur
+  relatedBondIds:
+  - yanShip
+  - steadShip
+  - emptyShip
+  - docShip
+  - arcaneShip
+  applicableArchetypeIds:
+  - yan_kjerag_dual_cap
+  - yan_arcane_burn
+  - yan_victoria_dual_equip
+  stage: mid
+  origin: manual
+  verified: true
+  sourceNote: bundle.json 塞雷娅 garrison_112_a (SERVER_PREP_FIN) 核验
+- id: h_cross_mon3tr_around8_cap
+  category: cross_bond_aim
+  title: Mon3tr 免疫Ban通用周围八格战斗叠层上限放大器
+  summary: Mon3tr 属协防干员绝对免疫Ban，提供周围8格战斗叠层上限+30%（精锐+60%），仅对带战斗上限或华法琳特质的干员生效。
+  detail: Mon3tr（5阶，协防干员）不受任何Ban位影响，部署在主叠层核心周围8格内即可使其每场战斗叠层上限+30%（精锐+60%），
+    且与凛御银灰、薇薇安娜、阿米娅等上限/穿上限增幅器完美共存。注意Mon3tr仅作用于有战斗上限（baseCap>0）的持续叠层手（如佩佩/冻河/黑键/初雪/霍尔海雅/浊心斯卡蒂/余）
+    或已获华法琳赋予战斗特质的干员，对纯<休整期结束时>或<获得时>干员无效。
+  requiredAliveUnits:
+  - char_4179_monstr
+  requiredAliveBonds: []
+  relatedUnitIds:
+  - char_4179_monstr
+  - char_4058_pepe
+  - char_1045_svash2
+  - char_4244_tocka
+  relatedBondIds:
+  - emptyShip
+  applicableArchetypeIds: []
+  stage: late
+  origin: manual
+  verified: true
+  sourceNote: bundle.json Mon3tr cap_mult 适用范围核验
+- id: h_cross_amiya_pierce_front
+  category: cross_bond_aim
+  title: 阿米娅站战斗叠层手身后穿上限加算（每次+1/+2）
+  summary: 阿米娅使身前一格干员在战斗中每次叠层额外+1（精锐+2）且无视上限，仅对战斗持续叠层或带华法琳特质的干员生效。
+  detail: 阿米娅（5阶，奇迹）的<战斗中>穿上限加算按“触发次数K”结算：总收益 = 基础封顶层数 + K × extra_cnt。
+    因此阿米娅最适配单次基础增量小、触发次数极高的战斗持续叠层载体（如白华法琳1/7、佩佩1/9、初雪1/16、黑键1/14、冻河1/16），
+    且多名阿米娅可从不同方向同时朝向同一核心叠乘；注意阿米娅对<休整期结束时>（如涤火杰西卡/旅骨/引星棘刺）和<获得时>（原生仇白/雪猎）无效。
+  requiredAliveUnits:
+  - char_002_amiya
+  requiredAliveBonds:
+  - miraShip
+  relatedUnitIds:
+  - char_002_amiya
+  - char_171_bldsk
+  - char_4058_pepe
+  - char_4046_ebnhlz
+  relatedBondIds:
+  - miraShip
+  - skillfulShip
+  applicableArchetypeIds:
+  - siheyuan_sargon_skillful
+  - yan_kjerag_dual_cap
+  - sub_immune_mira_doc_indom
+  stage: late
+  origin: manual
+  verified: true
+  sourceNote: bundle.json 阿米娅 extra_stack_pierce 战斗触发核验
+- id: h_econ_visi_plugin
+  category: economy_plugin
+  title: 远见经济外挂位：低人口挂2远见每10层稳拿2资金
+  summary: 远见存活时优先利用寒檀/渡桥/空弦/黍/逻各斯顺手开2远见，每10层+2资金、80层全远见减价加速成型。
+  detail: 【远见】属于备战区生效的顶级经济插件，只需2名远见干员即可激活，每叠加10层立即返还2资金，
+    首次达到80层后所有远见干员购买价格永久降低。过渡期可用渡桥/空弦/寒檀低成本打工，
+    中后期无缝替换为黍（炎/远见）或逻各斯（奥术/远见）继续产钱与补战力。
+  requiredAliveUnits: []
+  requiredAliveBonds:
+  - visiShip
+  relatedUnitIds:
+  - char_341_sntlla
+  - char_332_archet
+  - char_2025_shu
+  - char_4133_logos
+  relatedBondIds:
+  - visiShip
+  applicableArchetypeIds: []
+  stage: early
+  origin: manual
+  verified: true
+  sourceNote: bundle.json 远见盟约与干员核验
+- id: h_econ_mira_plugin
+  category: economy_plugin
+  title: 奇迹经济外挂位：免费刷新滚雪球+精锐吉星售出特招5阶
+  summary: 奇迹存活时外挂2奇迹提供高额免费刷新概率，精锐吉星售出白嫖5阶核心并顺带兜底阿米娅。
+  detail: 【奇迹】激活后刷新商店有18%(+0.25%/层)概率使下次刷新免费，层数叠高后几乎实现无限免费D牌。
+    前期抓吉星（3阶奇迹）合成精锐后售出可直接进行一次5阶干员免费特殊招募（白卡仅特招1阶，务必合精锐再卖），大幅提前5本核心成型节奏，
+    同时奇迹存活意味着终局关键增幅手阿米娅也处于可用状态。
+  requiredAliveUnits:
+  - char_4203_kichi
+  requiredAliveBonds:
+  - miraShip
+  relatedUnitIds:
+  - char_4203_kichi
+  - char_002_amiya
+  relatedBondIds:
+  - miraShip
+  applicableArchetypeIds: []
+  stage: early
+  origin: manual
+  verified: true
+  sourceNote: bundle.json 奇迹盟约与吉星特质核验
+- id: h_econ_invest_plugin
+  category: economy_plugin
+  title: 投资人经济外挂位：3投资人双倍<获得时>+老鲤整备区产钱
+  summary: 投资人存活时3人口触发所有<获得时>特质2次（100层3次），老鲤站整备区即可每回合产资金。
+  detail: 【投资人】3人激活后使所有干员的<获得时>类特质触发2次（100层触发3次），与锡人、诗怀雅、仇白、雪猎、黍、逻各斯、缪尔赛思等联动收益爆炸。
+    老鲤（5阶，投资人/炎）的<休整期结束时>下回合额外+1/+2资金特质在整备区同样生效，不占上场格子即可持续滚经济，
+    配合可露希尔买人叠投资人层数可轻松突破100层进入三倍触发永动机。
+  requiredAliveUnits:
+  - char_322_lmlee
+  - char_4151_tinman
+  requiredAliveBonds:
+  - investShip
+  relatedUnitIds:
+  - char_322_lmlee
+  - char_4151_tinman
+  - char_4228_closur
+  - char_1045_svash2
+  relatedBondIds:
+  - investShip
+  applicableArchetypeIds: []
+  stage: early
+  origin: manual
+  verified: true
+  sourceNote: bundle.json 投资人盟约与老鲤整备区特质核验
+- id: h_transfer_kjerag_ice_priority
+  category: transfer_terminal
+  title: 变形同构体优先给终局输出转【谢拉格】拿独立增伤
+  summary: 同等层数下【谢拉格】提供独立伤害倍率（135%+1%/层），转谢拉格伤害上限显著高于加算攻击力的【炎】。
+  detail: 获取变形同构体后，若【谢拉格】存活且场上有稳定寒冷/冻结源（初雪/圣聆初雪/灵知/耶拉/极光），
+    优先将同构体配合谢拉格不融冰赋予主力终局输出（如仇白、佩佩或高倍率大C）。
+    原因在于谢拉格属于独立增伤乘区，而炎属于直接百分比攻击加算乘区，高叠层下转谢拉格的终局DPS提升远超转炎。
+  requiredAliveUnits: []
+  requiredAliveBonds:
+  - kjeragShip
+  relatedUnitIds:
+  - char_249_mlyss
+  - char_4082_qiubai
+  - char_1046_sbell2
+  - char_1045_svash2
+  relatedBondIds:
+  - kjeragShip
+  - yanShip
+  applicableArchetypeIds:
+  - yan_kjerag_dual_cap
+  - kjerag_freeze_control
+  - kjerag_swift_snhunt_tocka
+  stage: late
+  origin: manual
+  verified: true
+  sourceNote: 伤害乘区公式与炎谢实战攻略核验
+- id: h_transfer_pepe_lethania_vvana
+  category: transfer_terminal
+  title: 佩佩转【莱塔尼亚】全图吃薇薇安娜上限+7/+14
+  summary: 变形同构体+莱塔尼亚小鼓赋予佩佩莱塔尼亚盟约后，可直接白吃全图薇薇安娜的战斗叠层上限+7/精锐+14。
+  detail: 薇薇安娜（5阶，莱塔尼亚/卡西米尔/奥术）特质为场上其他与自身拥有相同盟约的干员提供战斗叠层上限+7（精锐+14），
+    且属于全局同盟约生效不占贴身格子！给佩佩装备变形同构体+莱塔尼亚小鼓转职莱塔尼亚后，
+    可同时大幅拉高佩佩双上限与白华法琳赋予特质的结算基数，是四合院突破百层的关键拼图。
+  requiredAliveUnits:
+  - char_4058_pepe
+  - char_4098_vvana
+  requiredAliveBonds:
+  - sargonShip
+  - lethaniaShip
+  relatedUnitIds:
+  - char_4058_pepe
+  - char_4098_vvana
+  - char_249_mlyss
+  - char_171_bldsk
+  relatedBondIds:
+  - sargonShip
+  - lethaniaShip
+  - skillfulShip
+  applicableArchetypeIds:
+  - siheyuan_sargon_skillful
+  - kazimierz_lethania_dual_arcane
+  stage: late
+  origin: manual
+  verified: true
+  sourceNote: 四合院转莱塔尼亚+薇薇安娜上限实测核验
+- id: h_anti_warfarin_keep_normal
+  category: anti_pitfall
+  title: 避坑：严禁默认把华法琳合金！留白(105层)高于金(84层)
+  summary: 搭配双精锐阿米娅+上限放大时，白华法琳(1/7)触发次数翻倍，实测105层净胜金华法琳(2/14)的84层。
+  detail: 白华法琳赋予身前一格“开技能+1（上限7）”，金华法琳为“+2（上限14）”。
+    在双精锐阿米娅（每次额外+4穿上限）与薇薇安娜（上限+14）配合下：白华法琳需触发21次达上限，总层数 = 21 + 21×4 = 105层；
+    金华法琳仅触发14次即达上限，总层数 = 28 + 14×4 = 84层，强行合金反而净亏21层！
+    仅在同时持有1金1白分别指向同一核心时才考虑保留金华法琳。
+  requiredAliveUnits:
+  - char_171_bldsk
+  - char_002_amiya
+  requiredAliveBonds:
+  - skillfulShip
+  - miraShip
+  relatedUnitIds:
+  - char_171_bldsk
+  - char_002_amiya
+  - char_4098_vvana
+  - char_4058_pepe
+  relatedBondIds:
+  - skillfulShip
+  - miraShip
+  applicableArchetypeIds:
+  - siheyuan_sargon_skillful
+  - yan_kjerag_dual_cap
+  stage: mid
+  origin: manual
+  verified: true
+  sourceNote: stackingEngine 精确数学推导与四合院实测（105 > 84）
+- id: h_anti_lee_first_bond_invest
+  category: anti_pitfall
+  title: 避坑：老鲤第一盟约是【投资人】而非【炎】，切勿当炎锚点
+  summary: 老鲤的 bondIds 顺序为 [investShip, yanShip]，用通讯机/寻呼/档案销毁老鲤只能检索【投资人】干员。
+  detail: 游戏内简易通讯机、寻呼模块、人事部记录等定向检索道具严格按照干员的“第一盟约（bondIds[0]）”建池。
+    老鲤虽然带有【炎】盟约，但其第一盟约是【投资人】（investShip），因此不能把老鲤当作炎系检索锚点；
+    想精准检索4~6阶炎干员应使用第一盟约为【炎】的锚点（如拜松/诗怀雅/风絮/余/仇白）。
+  requiredAliveUnits:
+  - char_322_lmlee
+  requiredAliveBonds:
+  - investShip
+  relatedUnitIds:
+  - char_322_lmlee
+  - char_308_swire
+  - char_4222_taraxa
+  - char_4082_qiubai
+  relatedBondIds:
+  - investShip
+  - yanShip
+  applicableArchetypeIds:
+  - yan_kjerag_dual_cap
+  - yan_arcane_burn
+  - yan_victoria_dual_equip
+  - sub_econ_visi_invest_loop
+  stage: mid
+  origin: manual
+  verified: true
+  sourceNote: bundle.json 老鲤 bondIds=[investShip, yanShip] 核验
+- id: h_anti_transfer_keeps_first_bond
+  category: anti_pitfall
+  title: 避坑：变形同构体+转职装备不改变干员第一盟约检索锚点
+  summary: 转职仅追加战斗/叠层用盟约，绝不会修改干员的 firstBondId，严禁用转职干员做目标阵营检索。
+  detail: 无论给干员装配了变形同构体还是各类阵营转职装备（如萨尔贡浓茶、莱塔尼亚小鼓、谢拉格不融冰），
+    该干员在商店与检索道具中的第一盟约（bondIds[0]）始终保持初始值不变。
+    例如给佩佩转职莱塔尼亚后用通讯机销毁佩佩，依然只会从【萨尔贡】池中抽卡而不会抽莱塔尼亚。
+  requiredAliveUnits: []
+  requiredAliveBonds: []
+  relatedUnitIds:
+  - char_249_mlyss
+  - char_4058_pepe
+  relatedBondIds: []
+  applicableArchetypeIds: []
+  stage: any
+  origin: manual
+  verified: true
+  sourceNote: searchEngine 第一盟约不可变公理核验
+- id: h_anti_passenger_not_stacker
+  category: anti_pitfall
+  title: 避坑：异客非叠层核，定位是休整期装备与经济发动机
+  summary: 异客特质为进入休整期产盟约之币/萨尔贡浓茶并小概率出拟态物质，切勿当主叠层手养。
+  detail: 异客（4阶，萨尔贡/奥术）的<进入休整期时>特质不提供任何盟约叠层，而是每回合稳定产出1件（精锐2件）“盟约之币”或“萨尔贡浓茶”，
+    并有小概率发现“拟态物质”。正确用法是中期作为经济/转职材料发动机挂场或凑萨尔贡/奥术人口，
+    叠层任务仍需交给佩佩、霍尔海雅或各体系真叠层核。
+  requiredAliveUnits:
+  - char_472_pasngr
+  requiredAliveBonds:
+  - sargonShip
+  relatedUnitIds:
+  - char_472_pasngr
+  - char_4058_pepe
+  - char_4027_heyak
+  relatedBondIds:
+  - sargonShip
+  - arcaneShip
+  applicableArchetypeIds:
+  - siheyuan_sargon_skillful
+  - sargon_raid_skillful
+  - lethania_arcane_mira
+  stage: mid
+  origin: manual
+  verified: true
+  sourceNote: bundle.json 异客特质核验
+- id: h_anti_svash2_aim_target
+  category: anti_pitfall
+  title: 避坑：凛御银灰对原生仇白/雪猎无效！须对佩佩或带华法琳特质核心
+  summary: 凛御银灰+75%/150%仅放大自身及身前一格【谢拉格】【灵巧】干员的战斗叠层上限，原生仇白/雪猎无持续上限，直对完全无效。
+  detail: V3_1_1热修后凛御银灰（5阶，谢拉格/灵巧/投资人）加成覆盖【自身及身前一格】的谢拉格/灵巧干员，但仅作用于带战斗上限（baseCap>0）的持续叠层特质。
+    仇白与雪猎原生均只有<获得时>单次叠加，凛御银灰直接对准原生仇白或雪猎毫无收益！
+    正确方案A（有佩佩）：凛御银灰对准佩佩、仇白站佩佩身后吃佩佩双上限；
+    正确方案B（无佩佩纯炎谢）：必须先由华法琳（front_1）赋予仇白战斗叠层特质（白1/7禁盲目合金），凛御银灰再对准带华法琳特质的仇白方可生效！
+  requiredAliveUnits:
+  - char_1045_svash2
+  requiredAliveBonds:
+  - kjeragShip
+  - skillfulShip
+  relatedUnitIds:
+  - char_1045_svash2
+  - char_4082_qiubai
+  - char_4058_pepe
+  - char_171_bldsk
+  - char_4211_snhunt
+  - char_1046_sbell2
+  relatedBondIds:
+  - kjeragShip
+  - skillfulShip
+  applicableArchetypeIds:
+  - yan_kjerag_dual_cap
+  - siheyuan_sargon_skillful
+  - kjerag_freeze_control
+  stage: late
+  origin: manual
+  verified: true
+  sourceNote: V3_1_1 仇白ON_GAIN与华法琳赋特质前置条件核验
+- id: h_pivot_sargon_banned_yan_kjerag
+  category: pivot_rule
+  title: 萨尔贡被Ban时四合院无缝转纯炎谢：华法琳赋仇白+银灰+阿米娅
+  summary: 若萨尔贡被Ban导致佩佩消失，必须先由白华法琳赋予仇白战斗持续特质，再接凛御银灰+阿米娅，副轴塞雷娅对风絮。
+  detail: 当对局Ban掉萨尔贡导致四合院佩佩不可用时，若【炎】【谢拉格】【灵巧】均存活，可零成本转入纯炎谢仇白单核：
+    因仇白原生仅<获得时>无战斗上限，必须先由白华法琳对准仇白赋予开技能持续叠层特质（1/7），再由凛御银灰与阿米娅朝向仇白放大上限与穿上限；
+    拿到同构体+不融冰转谢拉格后一举炎谢灵三线齐叠，同时用免疫Ban的塞雷娅上场站风絮身后稳定补炎层。
+  requiredAliveUnits:
+  - char_4082_qiubai
+  - char_1045_svash2
+  - char_171_bldsk
+  requiredAliveBonds:
+  - yanShip
+  - kjeragShip
+  - skillfulShip
+  relatedUnitIds:
+  - char_4082_qiubai
+  - char_1045_svash2
+  - char_171_bldsk
+  - char_202_demkni
+  - char_4222_taraxa
+  relatedBondIds:
+  - yanShip
+  - kjeragShip
+  - skillfulShip
+  - sargonShip
+  applicableArchetypeIds:
+  - yan_kjerag_dual_cap
+  - siheyuan_sargon_skillful
+  stage: mid
+  origin: manual
+  verified: true
+  sourceNote: 炎谢分支B无佩佩转阵与华法琳强制前置核验
+- id: h_anti_cap_mult_needs_battle_cap
+  category: anti_pitfall
+  title: 避坑：Mon3tr/阿米娅/凛御银灰对休整期与获得时干员无效
+  summary: 上限乘区与穿上限仅作用于<战斗中>持续叠层或带华法琳特质的干员，严禁对引星棘刺/涤火杰西卡/旅骨/原生仇白/雪猎空放。
+  detail: 游戏底层机制严格区分战斗期与休整期特质：Mon3tr（周围八格战斗上限+30%/60%）、薇薇安娜（同盟约战斗上限+7/+14）、
+    凛御银灰（谢/灵战斗上限+75%/150%）以及阿米娅（战斗中每次叠层额外+1/+2）全部仅在<战斗中>生效！
+    对纯<休整期结束时>干员（引星棘刺、涤火杰西卡、旅骨、风絮、夕、W、迷迭香、隐德来希、帕拉斯）或纯<获得时>干员（原生仇白、雪猎、忍冬、黍）直接对位均无任何收益，
+    除非先由华法琳（front_1）为其赋予战斗开技能叠层特质。
+  requiredAliveUnits:
+  - char_4179_monstr
+  requiredAliveBonds: []
+  relatedUnitIds:
+  - char_4179_monstr
+  - char_002_amiya
+  - char_1045_svash2
+  - char_4098_vvana
+  - char_171_bldsk
+  - char_1034_jesca2
+  - char_1039_thorn2
+  relatedBondIds:
+  - emptyShip
+  - miraShip
+  applicableArchetypeIds:
+  - iberia_preci_deput
+  - victoria_equip_stead
+  - yan_kjerag_dual_cap
+  - kjerag_swift_snhunt_tocka
+  stage: mid
+  origin: manual
+  verified: true
+  sourceNote: bundle.json 全部144名干员 triggerTiming 与 baseCap 确定性核验
+- id: h_anti_saria_lisa_board_timing
+  category: anti_pitfall
+  title: 避坑：塞雷娅与铃兰必须上场且时机严格分离，互不可复制
+  summary: 塞雷娅仅复制<休整期结束时>、铃兰为<进入休整期时>复读<获得时>，二者均须部署上场，且塞雷娅无法复制铃兰/空弦/战斗期干员。
+  detail: 塞雷娅（garrison_112）与铃兰（garrison_77）底层均带 character_target_inboard 限制，放整备区完全不会触发！
+    同时二者触发窗口完全不同：塞雷娅仅复制身前一格的<休整期结束时>（SERVER_PREP_FIN）特质，对<进入休整期时>的铃兰/空弦/青枳、
+    <获得时>的仇白/雪猎以及<战斗中>的初雪/风丸/幽灵鲨/薇薇安娜全部无效；铃兰则是<进入休整期时>触发身前1格（精锐2格）的<获得时>（SERVER_GAIN）效果。
+  requiredAliveUnits:
+  - char_202_demkni
+  requiredAliveBonds: []
+  relatedUnitIds:
+  - char_202_demkni
+  - char_358_lisa
+  - char_332_archet
+  - char_488_buildr
+  - char_174_slbell
+  - char_4098_vvana
+  relatedBondIds:
+  - emptyShip
+  - steadShip
+  - siracusaShip
+  applicableArchetypeIds:
+  - siracusa_lappland_swarm
+  - yan_kjerag_dual_cap
+  - egir_indom_devour
+  - ursus_indom_brawler
+  stage: mid
+  origin: manual
+  verified: true
+  sourceNote: stronghold_raw.json SERVER_PREP_FIN vs SERVER_PREP_START 核验
+- id: h_v051_001
+  category: borrowed_stacker
+  title: 空弦跨体系外挂：进入休整期稳定叠自身及身前一格+3/+6
+  summary: 空弦（3阶，精准/远见）<进入休整期时>使自身及身前一格已激活盟约+3/+6，顺手开2远见兼零风险补主核层数。
+  detail: 空弦（char_332_archet）特质为<进入休整期时>使自身及身前一格干员已激活的盟约层数+3（精锐+6），并非战斗中叠层。
+    跨体系中期将空弦部署在多户口主核身后（面朝主核），每回合进入休整期即可零战斗风险同步叠加主核的全部已激活盟约，并兼顾2【远见】经济返还；
+    注意因触发时机为<进入休整期时>而非<休整期结束时>，塞雷娅无法复制空弦。
+  requiredAliveUnits:
+  - char_332_archet
+  requiredAliveBonds:
+  - preciShip
+  - visiShip
+  relatedUnitIds:
+  - char_332_archet
+  relatedBondIds:
+  - preciShip
+  - visiShip
+  applicableArchetypeIds: []
+  stage: mid
+  origin: community_extracted
+  verified: true
+  sourceNote: bundle.json 空弦 <进入休整期时> self+front_1 核验
+- id: h_v051_002
+  category: borrowed_stacker
+  title: 青枳跨体系外挂：进入休整期叠自身及身后一格+3/+6
+  summary: 青枳（3阶，坚守/迅捷）<进入休整期时>使自身及身后一格已激活盟约+3/+6，站主核身前即可零风险补层。
+  detail: 青枳（char_488_buildr）特质为<进入休整期时>使自身及身后一格（back_1）干员已激活的盟约层数+3（精锐+6）。
+    前期将青枳部署在核心干员身前一格（使核心位于青枳身后一格），既可充当坚守前排稳血，又能在每回合进入休整期时同步拉高自身与核心的已激活盟约；
+    注意因触发时机为<进入休整期时>，塞雷娅无法复制青枳。
+  requiredAliveUnits:
+  - char_488_buildr
+  requiredAliveBonds:
+  - steadShip
+  - swiftShip
+  relatedUnitIds:
+  - char_488_buildr
+  relatedBondIds:
+  - steadShip
+  - swiftShip
+  applicableArchetypeIds: []
+  stage: early
+  origin: community_extracted
+  verified: true
+  sourceNote: bundle.json 青枳 <进入休整期时> self+back_1 核验
+- id: h_v051_003
+  category: borrowed_stacker
+  title: 旅骨对准高售价干员：休整结束按自身及身前售价1/2倍叠层
+  summary: 旅骨（3阶，伊比利亚/精准）<休整期结束时>按自身及身前一格干员售出价的1倍（精锐2倍）叠加已激活盟约，且可被塞雷娅复制。
+  detail: 旅骨（char_4232_hbound）自身售价不会随盟约层数增长，其真实特质为<休整期结束时>使自身及身前一格（front_1）干员已激活的盟约叠加等同于其售出价格（精锐2倍）的层数。
+    实战应将旅骨部署在高售价干员身后（面朝目标），如温蒂（固定售价3/精锐6）、海沫（休整自涨至4/精锐8）、宴（至3/6）或高阶精锐多户口主核，
+    并可配合塞雷娅站旅骨身后复制<休整期结束时>特质实现翻倍产层。
+  requiredAliveUnits:
+  - char_4232_hbound
+  requiredAliveBonds:
+  - iberiaShip
+  - preciShip
+  relatedUnitIds:
+  - char_4232_hbound
+  - char_400_weedy
+  - char_4066_highmo
+  - char_202_demkni
+  relatedBondIds:
+  - iberiaShip
+  - preciShip
+  applicableArchetypeIds:
+  - iberia_preci_deput
+  - egir_iberia_deepsea_dual
+  stage: mid
+  origin: community_extracted
+  verified: true
+  sourceNote: bundle.json 旅骨 <休整期结束时> 按售出价叠层核验
+- id: h_v051_004
+  category: borrowed_stacker
+  title: 云迹上场开技叠层：2阶灵巧/奇迹吃上限乘区（整备区不生效）
+  summary: 云迹（2阶，灵巧/奇迹）必须在场战斗开技能叠自身已激活盟约+3/6（上限6/12），整备区不生效，但极易吃银灰/阿米娅增幅。
+  detail: 云迹（char_4165_ctrail）特质为<战斗中>每次开启技能时使自身已激活的盟约层数+3（每回合至多6层，精锐+6上限12层），
+    必须在场上战斗才会触发，整备区完全不生效！正因云迹原生自带【灵巧】且拥有战斗持续叠层上限（baseCap=6/12），
+    不仅能快速拉起【奇迹】层数解锁无限免费刷新，中后期还可直接吃凛御银灰（灵巧+75%/150%）、Mon3tr与阿米娅的战斗叠层增幅。
+  requiredAliveUnits:
+  - char_4165_ctrail
+  requiredAliveBonds:
+  - skillfulShip
+  - miraShip
+  relatedUnitIds:
+  - char_4165_ctrail
+  - char_002_amiya
+  - char_1045_svash2
+  relatedBondIds:
+  - skillfulShip
+  - miraShip
+  applicableArchetypeIds:
+  - sub_econ_visi_invest_loop
+  stage: mid
+  origin: community_extracted
+  verified: true
+  sourceNote: bundle.json 云迹 <战斗中> bond_self 3/6 -> 6/12 核验
+- id: h_v051_005
+  category: borrowed_stacker
+  title: 锏三盟约双阶段叠层：获得时全所属+8/+16且部署上限24/48
+  summary: 锏（6阶，卡西米尔/谢拉格/莱塔尼亚）兼具<获得时>免激活+8/+16与<战斗中>部署+8/24（精锐+16/48），双吃铃兰与银灰/薇薇安娜。
+  detail: 锏（char_4116_blkkgt）第一盟约为【卡西米尔】（定向检索时须注意），同时拥有卡西米尔/谢拉格/莱塔尼亚三户口。
+    其双特质极为强势：<获得时>自身所属盟约层数+8/+16（无需激活，可被铃兰每回合复读），且<战斗中>部署时使自身已激活盟约+8（上限24）/精锐+16（上限48），
+    能原生直接吃满凛御银灰（谢拉格+75%/150%）、薇薇安娜（莱/卡+7/+14）与Mon3tr全部战斗上限乘区。
+  requiredAliveUnits:
+  - char_4116_blkkgt
+  requiredAliveBonds:
+  - kazimierzShip
+  - kjeragShip
+  - lethaniaShip
+  relatedUnitIds:
+  - char_4116_blkkgt
+  - char_1045_svash2
+  - char_4098_vvana
+  - char_358_lisa
+  relatedBondIds:
+  - kazimierzShip
+  - kjeragShip
+  - lethaniaShip
+  applicableArchetypeIds:
+  - kazimierz_lethania_dual_arcane
+  - kazimierz_raid_skillful
+  stage: late
+  origin: community_extracted
+  verified: true
+  sourceNote: bundle.json 锏双特质 ON_GAIN + BATTLE_CONTINUOUS 核验
+- id: h_v051_007
+  category: cross_bond_aim
+  title: 塞雷娅复制棘刺：休整结束按全场售出价总和双倍叠伊比利亚/奥术
+  summary: 棘刺（5阶，伊比利亚/奥术）<休整期结束时>按场上全员售出价总和（精锐2倍）叠层（上限16/32），塞雷娅上场站其身后直接翻倍。
+  detail: 棘刺（char_293_thorns）特质为<休整期结束时>使已激活的【伊比利亚】【奥术】叠加等同于场上所有干员售出价格（精锐2倍）的层数（每回合至多16/32层）。
+    免疫Ban的塞雷娅部署在棘刺身后一格（面朝棘刺）即可完全复制该<休整期结束时>特质，单回合稳定产出高达32~64层双盟约，搭配温蒂/海沫/高阶卡可轻松吃满上限。
+  requiredAliveUnits:
+  - char_202_demkni
+  - char_293_thorns
+  requiredAliveBonds:
+  - iberiaShip
+  - arcaneShip
+  relatedUnitIds:
+  - char_202_demkni
+  - char_293_thorns
+  - char_400_weedy
+  - char_4066_highmo
+  relatedBondIds:
+  - iberiaShip
+  - arcaneShip
+  applicableArchetypeIds:
+  - iberia_preci_deput
+  - egir_iberia_deepsea_dual
+  stage: mid
+  origin: community_extracted
+  verified: true
+  sourceNote: bundle.json 棘刺 <休整期结束时> 全场售出价叠层核验
+- id: h_v051_008
+  category: cross_bond_aim
+  title: 塞雷娅复制可露希尔：双倍买人叠【投资人】极速冲100层
+  summary: 可露希尔（5阶，投资人）<休整期结束时>按本回合获得干员数叠【投资人】层数（上限16/32），塞雷娅站其身后可翻倍速冲100层。
+  detail: 可露希尔（char_4228_closur）并非直接产资金，其特质为<休整期结束时>本回合每获得1名干员使已激活的【投资人】层数+2（上限16，精锐+4上限32）。
+    塞雷娅上场站可露希尔身后一格即可复制该特质，配合1费买卖卡（至简/真理）单回合可猛拉32~64层投资人，极速冲破100层激活全部<获得时>特质触发3次的终极经济引擎。
+  requiredAliveUnits:
+  - char_202_demkni
+  - char_4228_closur
+  requiredAliveBonds:
+  - investShip
+  relatedUnitIds:
+  - char_202_demkni
+  - char_4228_closur
+  - char_4054_malist
+  - char_195_glassb
+  relatedBondIds:
+  - investShip
+  applicableArchetypeIds:
+  - sub_econ_visi_invest_loop
+  stage: mid
+  origin: community_extracted
+  verified: true
+  sourceNote: bundle.json 可露希尔 <休整期结束时> 叠投资人层数核验
+- id: h_v051_009
+  category: cross_bond_aim
+  title: 铃兰上场复读雪猎：每回合白嫖【谢拉格】【精准】+4/+8
+  summary: 雪猎原生仅<获得时>单次叠层，铃兰部署上场站雪猎身后可每回合白嫖谢拉格+精准各+4/+8，精锐铃兰还可同时复读前两格。
+  detail: 雪猎（2阶，谢拉格/精准）特质为<获得时>【谢拉格】【精准】层数+4（精锐+8），无战斗持续上限（不吃银灰/Mon3tr/阿米娅除非华法琳赋特质）。
+    铃兰上场面向雪猎可在每回合<进入休整期时>自动触发其<获得时>效果，跨阵营无消耗同步拉高谢拉格与精准层数；精锐铃兰更可把雪猎与另一名获得时干员（如仇白/黍/耶拉）排成一列双吃。
+  requiredAliveUnits:
+  - char_358_lisa
+  - char_4211_snhunt
+  requiredAliveBonds:
+  - siracusaShip
+  - kjeragShip
+  - preciShip
+  relatedUnitIds:
+  - char_358_lisa
+  - char_4211_snhunt
+  relatedBondIds:
+  - siracusaShip
+  - kjeragShip
+  - preciShip
+  applicableArchetypeIds:
+  - kjerag_freeze_control
+  - kjerag_swift_snhunt_tocka
+  stage: mid
+  origin: community_extracted
+  verified: true
+  sourceNote: bundle.json 铃兰+雪猎 SERVER_GAIN 核验
+- id: h_v051_010
+  category: cross_bond_aim
+  title: 铃兰复读奥斯塔：每回合白嫖1~3次免费刷新（注：不叠叙拉古）
+  summary: 奥斯塔（2阶，叙拉古）<获得时>给予1~3次免费刷新而非叠加叙拉古层数，铃兰上场对准奥斯塔可养出稳定免费D牌引擎。
+  detail: 奥斯塔（char_346_aosta）的真实特质为<获得时>获得1次免费刷新（每触发2次后升级，至多每次获得3次免费刷新），并不叠加叙拉古层数！
+    叙拉古体系或跨阵营缺经济时，将铃兰部署上场对准奥斯塔，每回合<进入休整期时>自动复读并加速升级至3次免费刷新，配合3【投资人】更可倍增刷新次数实现低成本D牌。
+  requiredAliveUnits:
+  - char_358_lisa
+  - char_346_aosta
+  requiredAliveBonds:
+  - siracusaShip
+  relatedUnitIds:
+  - char_358_lisa
+  - char_346_aosta
+  relatedBondIds:
+  - siracusaShip
+  - investShip
+  applicableArchetypeIds:
+  - siracusa_lappland_swarm
+  - siracusa_lethania_dual
+  stage: mid
+  origin: community_extracted
+  verified: true
+  sourceNote: bundle.json 奥斯塔 SERVER_GAIN_FREE_REFRESH_UPGRADE_COUNT 核验
+- id: h_v051_011
+  category: cross_bond_aim
+  title: 淬羽赫默上场叠整备区全员：休整结束整备每名+1/+2且可被塞雷娅复制
+  summary: 淬羽赫默（4阶，助力）必须部署在场上，<休整期结束时>使整备区每名干员已激活盟约+1/+2，可被塞雷娅复制翻倍。
+  detail: 淬羽赫默（char_1031_slent2）自身在整备区不生效，必须部署上场！其特质为<休整期结束时>使整备区每名干员已激活的盟约层数+1（精锐+2）。
+    只要整备区放满携带当前已激活主盟约的干员（尤其是多户口干员），每回合休整期结束即可跨阵营稳定白嫖可观层数，且塞雷娅站淬羽赫默身后可直接复制该效果翻倍。
+  requiredAliveUnits:
+  - char_1031_slent2
+  requiredAliveBonds:
+  - deputShip
+  relatedUnitIds:
+  - char_1031_slent2
+  - char_202_demkni
+  relatedBondIds:
+  - deputShip
+  applicableArchetypeIds:
+  - iberia_preci_deput
+  - sub_speed_skillful_swift_preci
+  stage: mid
+  origin: community_extracted
+  verified: true
+  sourceNote: bundle.json 淬羽赫默 SERVER_ADD_BOND_IN_HAND 核验
+- id: h_v051_012
+  category: cross_bond_aim
+  title: 薇薇安娜全图同盟约战斗上限+7/+14（需华法琳赋能方可自叠）
+  summary: 薇薇安娜全图提升其他同盟约（莱/卡/奥）干员战斗叠层上限+7/+14；自身无原生叠层特质，需华法琳赋能才可吃阿米娅/Mon3tr。
+  detail: 薇薇安娜（5阶，莱塔尼亚/卡西米尔/奥术）特质为<战斗中>场上其他与自身拥有相同盟约的干员战斗期叠层上限+7（精锐+14），不占贴身格即可全图增幅黑键、纯烬艾雅法拉、荒芜拉普兰德、锏或转职莱塔尼亚的佩佩。
+    注意薇薇安娜原生不带叠层特质，若想把薇薇安娜当作四合院载体，必须先由华法琳（front_1）赋予开技叠层特质，才可叠加阿米娅与Mon3tr；塞雷娅无法复制薇薇安娜。
+  requiredAliveUnits:
+  - char_4098_vvana
+  requiredAliveBonds:
+  - lethaniaShip
+  relatedUnitIds:
+  - char_4098_vvana
+  - char_171_bldsk
+  - char_002_amiya
+  - char_4179_monstr
+  relatedBondIds:
+  - lethaniaShip
+  - kazimierzShip
+  - arcaneShip
+  applicableArchetypeIds:
+  - kazimierz_lethania_dual_arcane
+  - lethania_arcane_mira
+  - siracusa_lethania_dual
+  stage: late
+  origin: community_extracted
+  verified: true
+  sourceNote: bundle.json 薇薇安娜 cap_add global_same_bond 核验
+- id: h_v051_014
+  category: economy_plugin
+  title: 伊桑售出定向补人数最多盟约干员（不高于当前本数）
+  summary: 伊桑（3阶，奥术/突袭）<售出时>随机获得一名当前人数最多盟约的干员（不高于当前调度中心等级，无法获得自身）。
+  detail: 伊桑（char_355_ethan）拥有奥术与突袭双副盟约，其<售出时>特质可按场上人数最多的盟约免费白嫖一张不高于当前调度中心等级的随机干员（无法获得自身）。
+    在5~6本关键成型期购入并立即售出伊桑，可低成本定向补充主力阵营高阶干员并顺手触发风絮/夕/可露希尔的“本回合获得干员数”计数。
+  requiredAliveUnits:
+  - char_355_ethan
+  requiredAliveBonds: []
+  relatedUnitIds:
+  - char_355_ethan
+  relatedBondIds:
+  - arcaneShip
+  - raidShip
+  applicableArchetypeIds: []
+  stage: mid
+  origin: community_extracted
+  verified: true
+  sourceNote: bundle.json 伊桑 <售出时> SERVER_MOST_BOND 核验
+- id: h_v051_015
+  category: economy_plugin
+  title: 温蒂(固定3/6)+海沫(自涨4/8)喂旅骨/棘刺高售价叠层
+  summary: 温蒂固定售价3/6、海沫休整结束自涨售价至4/8（均不随层数增长），搭配旅骨或棘刺可兼顾高额卖卡返钱与休整期叠层。
+  detail: 温蒂（4阶，伊比利亚/坚守）固定售出价格为3（精锐6），海沫（3阶，伊比利亚/灵巧）每回合<休整期结束时>售出价格自涨+1至多4（精锐+2至多8），
+    二者售价均不随盟约层数增长。实战中将温蒂或养大的海沫放在旅骨身前一格（front_1），或与棘刺同场触发全员售价总和叠层，
+    既能在休整期结束按高售价1/2倍稳定猛叠伊比利亚/精准/奥术，过渡完毕卖出还能回收可观资金。
+  requiredAliveUnits:
+  - char_4066_highmo
+  - char_400_weedy
+  - char_4232_hbound
+  requiredAliveBonds:
+  - iberiaShip
+  relatedUnitIds:
+  - char_4066_highmo
+  - char_400_weedy
+  - char_4232_hbound
+  - char_293_thorns
+  relatedBondIds:
+  - iberiaShip
+  - preciShip
+  applicableArchetypeIds:
+  - iberia_preci_deput
+  - egir_iberia_deepsea_dual
+  stage: mid
+  origin: community_extracted
+  verified: true
+  sourceNote: bundle.json 温蒂/海沫/旅骨售出价格机制真值核验
+- id: h_v051_016
+  category: economy_plugin
+  title: 至简(3阶)/真理(2阶)1费买人：零成本刷风絮/夕/可露希尔计数
+  summary: 至简与真理特质均为购买价格1（1买1卖净耗0资金），不仅是前期低费过渡，更是刷买人叠层上限的零成本神卡。
+  detail: 至简（3阶，萨尔贡）与真理（2阶，乌萨斯/奥术）的整备特质使购买价格固定为1，买入再售出净消耗为0资金！
+    前期可低成本凑盟约人口与过渡，中后期则是风絮（每买1人炎/聚合+2/+4）、夕（炎/奥术+2/+4）与可露希尔（投资人+2/+4）的顶级“零成本刷买人计数”工具卡，
+    刷店见即买即卖即可轻松拉满单回合叠层上限。
+  requiredAliveUnits:
+  - char_4054_malist
+  - char_195_glassb
+  requiredAliveBonds: []
+  relatedUnitIds:
+  - char_4054_malist
+  - char_195_glassb
+  - char_4222_taraxa
+  - char_2015_dusk
+  - char_4228_closur
+  relatedBondIds:
+  - sargonShip
+  - ursusShip
+  - arcaneShip
+  applicableArchetypeIds:
+  - yan_arcane_burn
+  - yan_kjerag_dual_cap
+  - sub_econ_visi_invest_loop
+  stage: early
+  origin: community_extracted
+  verified: true
+  sourceNote: bundle.json 至简/真理 SERVER_CHESS_PRICE=1 核验

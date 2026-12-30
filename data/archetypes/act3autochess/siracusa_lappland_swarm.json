@@ -1,6 +1,6 @@
 {
   "archetypeId": "siracusa_lappland_swarm",
-  "title": "叙拉古荒芜拉普兰德群叠流",
+  "title": "叙拉古 · 精准 · 奥术",
   "origin": "manual",
   "verificationStatus": "verified",
   "relatedArchetypeIds": [
@@ -178,5 +178,377 @@
       "url": "https://prts.wiki/w/卫戍协议·规程",
       "publishedAt": "2026-12-03T18:00:00+08:00"
     }
-  ]
+  ],
+  "practicalEval": {
+    "economy": {
+      "nativeEconUnits": [
+        "char_346_aosta",
+        "char_4031_liesel",
+        "char_291_aglina"
+      ],
+      "nativeEconBonds": [
+        "siracusaShip",
+        "miraShip"
+      ],
+      "econDescription": "奥斯塔提供免费刷新，复奏在整备区触发首次刷新叠层，安洁莉娜按刷新次数叠层，三者形成“刷新→叠层→经济”闭环；叙拉古本家无直接产钱单位，但刷新红利可外挂远见/奇迹/投资人插件补足资金。",
+      "econSlotFlexibility": "medium",
+      "recommendedEconPlugins": [
+        "visiShip",
+        "miraShip",
+        "investShip"
+      ]
+    },
+    "ceiling": {
+      "universalStackers": [
+        {
+          "charId": "char_1038_whitw2",
+          "utilization": "full",
+          "note": "精锐后全叙拉古击倒群叠，是上限核心，必须优先合精锐。"
+        },
+        {
+          "charId": "char_4026_vulpis",
+          "utilization": "full",
+          "note": "获得时自身盟约+6，站铃兰身前每回合稳定白嫖叙拉古层数。"
+        },
+        {
+          "charId": "char_427_vigil",
+          "utilization": "full",
+          "note": "弱点伤害击倒同步叠叙拉古/精准，前期主力兼后期副叠。"
+        },
+        {
+          "charId": "char_4031_liesel",
+          "utilization": "partial",
+          "note": "整备区生效，首次主动刷新使叙拉古+3，不占场上人口。"
+        }
+      ],
+      "supportAmplifiers": [
+        {
+          "charId": "char_4179_monstr",
+          "targetCharId": "char_1038_whitw2",
+          "note": "周围八格战斗叠层上限+30%/精锐+60%，转职叙拉古后同时吃精锐荒芜拉普兰德群叠特质。"
+        },
+        {
+          "charId": "char_358_lisa",
+          "targetCharId": "char_4026_vulpis",
+          "note": "须部署上场，<进入休整期时>白卡触发身前1格、精锐触发身前2格<获得时>效果；对准忍冬每回合白嫖+6/+12，或对准奥斯塔白嫖免费刷新。"
+        },
+        {
+          "charId": "char_002_amiya",
+          "targetCharId": "char_1038_whitw2",
+          "note": "站荒芜拉普兰德身后，战斗中每次击倒叠层额外+1/+2且不受上限影响。"
+        },
+        {
+          "charId": "char_202_demkni",
+          "targetCharId": "char_291_aglina",
+          "note": "须部署上场，仅复制身前一格<休整期结束时>特质，可站安洁莉娜身后复制刷新叠层（无法复制<进入休整期时>的铃兰）。"
+        }
+      ],
+      "nativeStackingPower": "high",
+      "nativeStackingNote": "精锐荒芜拉普兰德群叠+忍冬铃兰白嫖+伺夜击倒双叠，15回合平均可达500+层，上限极高且成型稳定。"
+    }
+  },
+  "levelingGuide": [
+    {
+      "targetLevel": 4,
+      "timing": "第5~6回合",
+      "upgradeCondition": "场上已有伺夜+忍冬+奥斯塔，血线健康（≥60），且至少1张复奏在整备区。",
+      "holdOrRollCondition": "若血线低于50或未抓到伺夜，先4本停手用免费刷新稳血，不强行上5。"
+    },
+    {
+      "targetLevel": 5,
+      "timing": "第7~8回合",
+      "upgradeCondition": "已拥有斥罪或安洁莉娜之一，且经济≥20可支撑上5后搜铃兰。",
+      "holdOrRollCondition": "若场上叙拉古不足3人，优先在4本搜忍冬/伺夜补羁绊，再上5。"
+    },
+    {
+      "targetLevel": 6,
+      "timing": "第9~10回合",
+      "upgradeCondition": "已持有至少2张荒芜拉普兰德或1张+寻呼模块，且铃兰已就位。",
+      "holdOrRollCondition": "若荒芜拉普兰德仅1张且无检索手段，先在5本用通讯机找铃兰/贝洛内，再上6。"
+    },
+    {
+      "targetLevel": 6,
+      "timing": "第11~12回合（精锐冲刺）",
+      "upgradeCondition": "上6后立即用寻呼模块+免费刷新搜第3张荒芜拉普兰德合精锐。",
+      "holdOrRollCondition": "若资金不足，卖非核心整备区单位（如复奏）换钱，确保精锐荒芜拉普兰德落地。"
+    }
+  ],
+  "stageDrafting": {
+    "midGame": {
+      "summary": "4~5本阶段以伺夜+忍冬+奥斯塔稳血，铃兰就位后开始每回合白嫖叙拉古层数，复奏整备区吃刷新红利。",
+      "onBoard": [
+        {
+          "charId": "char_427_vigil",
+          "note": "主力输出兼叠层，弱点伤害通吃高低甲。",
+          "preferRank": "elite"
+        },
+        {
+          "charId": "char_4026_vulpis",
+          "note": "站铃兰身前，每回合获得时+6叙拉古。",
+          "preferRank": "elite"
+        },
+        {
+          "charId": "char_358_lisa",
+          "note": "休整期触发器，对准忍冬。",
+          "preferRank": "normal"
+        },
+        {
+          "charId": "char_346_aosta",
+          "note": "提供免费刷新，加速复奏/安洁莉娜叠层。",
+          "preferRank": "normal"
+        },
+        {
+          "charId": "char_4065_judge",
+          "note": "按叙拉古层数线性加攻，中期副C。",
+          "preferRank": "normal"
+        }
+      ],
+      "onBench": [
+        {
+          "charId": "char_4031_liesel",
+          "note": "整备区生效，首次刷新叠叙拉古+3。",
+          "preferRank": "either"
+        },
+        {
+          "charId": "char_291_aglina",
+          "note": "按刷新次数叠层，整备区也可触发。",
+          "preferRank": "normal"
+        }
+      ],
+      "keyEquips": [
+        "chess_item_3_01_e_a",
+        "chess_item_4_01_e_a"
+      ]
+    },
+    "lateGame": {
+      "summary": "6本精锐荒芜拉普兰德落地后开启全叙拉古群叠，Mon3tr转职叙拉古站八格增幅上限，阿米娅站身后加算层数。",
+      "onBoard": [
+        {
+          "charId": "char_1038_whitw2",
+          "note": "群叠核心，精锐后全叙拉古击倒叠层。",
+          "preferRank": "elite"
+        },
+        {
+          "charId": "char_4179_monstr",
+          "note": "转职叙拉古，周围八格上限+60%。",
+          "preferRank": "elite"
+        },
+        {
+          "charId": "char_4026_vulpis",
+          "note": "铃兰身前白嫖+6。",
+          "preferRank": "elite"
+        },
+        {
+          "charId": "char_358_lisa",
+          "note": "休整期触发器。",
+          "preferRank": "normal"
+        },
+        {
+          "charId": "char_002_amiya",
+          "note": "站荒芜拉普兰德身后，每次叠层+1。",
+          "preferRank": "normal"
+        },
+        {
+          "charId": "char_4037_demetr",
+          "note": "按叙拉古层数加攻，后期主C之一。",
+          "preferRank": "elite"
+        }
+      ],
+      "onBench": [
+        {
+          "charId": "char_4031_liesel",
+          "note": "整备区刷新叠层。",
+          "preferRank": "either"
+        },
+        {
+          "charId": "char_291_aglina",
+          "note": "刷新叠层。",
+          "preferRank": "normal"
+        }
+      ],
+      "keyEquips": [
+        "chess_item_3_01_e_a",
+        "chess_item_6_03_e_a",
+        "chess_item_6_10_e_a"
+      ]
+    },
+    "bossFight": {
+      "summary": "Boss战保持荒芜拉普兰德+贝洛内+斥罪三核输出，Mon3tr与阿米娅增幅层数，铃兰忍冬继续白嫖，汲取者之镰清杂。",
+      "onBoard": [
+        {
+          "charId": "char_1038_whitw2",
+          "note": "主C，群叠+清杂。",
+          "preferRank": "elite"
+        },
+        {
+          "charId": "char_4037_demetr",
+          "note": "主C，按层数加攻。",
+          "preferRank": "elite"
+        },
+        {
+          "charId": "char_4065_judge",
+          "note": "副C，按层数加攻。",
+          "preferRank": "elite"
+        },
+        {
+          "charId": "char_4179_monstr",
+          "note": "上限增幅。",
+          "preferRank": "elite"
+        },
+        {
+          "charId": "char_002_amiya",
+          "note": "站荒芜拉普兰德身后加算。",
+          "preferRank": "normal"
+        },
+        {
+          "charId": "char_358_lisa",
+          "note": "休整期触发器，保持层数增长。",
+          "preferRank": "normal"
+        }
+      ],
+      "onBench": [
+        {
+          "charId": "char_4026_vulpis",
+          "note": "若人口紧张可下场，但保留铃兰触发位。",
+          "preferRank": "elite"
+        },
+        {
+          "charId": "char_4031_liesel",
+          "note": "整备区刷新叠层。",
+          "preferRank": "either"
+        }
+      ],
+      "keyEquips": [
+        "chess_item_6_10_e_a",
+        "chess_item_6_03_e_a",
+        "chess_item_3_01_e_a"
+      ]
+    }
+  },
+  "stackingBreakdown": {
+    "nativeStackers": [
+      {
+        "charId": "char_1038_whitw2",
+        "mechanism": "精锐后每击倒一名敌人使全体叙拉古+4（上限40），群叠核心。",
+        "preferRank": "elite",
+        "role": "stacker",
+        "note": "必须优先合精锐，否则不扩散。"
+      },
+      {
+        "charId": "char_4026_vulpis",
+        "mechanism": "获得时自身所属盟约+6，无需激活。",
+        "preferRank": "elite",
+        "role": "stacker",
+        "note": "站铃兰身前每回合白嫖。"
+      },
+      {
+        "charId": "char_427_vigil",
+        "mechanism": "弱点伤害击倒同步叠叙拉古/精准。",
+        "preferRank": "elite",
+        "role": "stacker",
+        "note": "前期主力，后期副叠。"
+      },
+      {
+        "charId": "char_4031_liesel",
+        "mechanism": "整备区首次主动刷新使叙拉古+3。",
+        "preferRank": "either",
+        "role": "stacker",
+        "note": "不占人口，必留整备区。"
+      }
+    ],
+    "supportAmplifiers": [
+      {
+        "charId": "char_4179_monstr",
+        "mechanism": "周围八格叠层上限+30%/精锐+60%。",
+        "preferRank": "elite",
+        "role": "cap_mult",
+        "note": "转职叙拉古后同时吃群叠特质。"
+      },
+      {
+        "charId": "char_358_lisa",
+        "mechanism": "上场<进入休整期时>白卡触发身前1格、精锐触发身前2格<获得时>效果。",
+        "preferRank": "normal",
+        "role": "trigger",
+        "note": "对准忍冬/拉普兰德叠层，或对准奥斯塔白嫖免费刷新；勿对伺夜。"
+      },
+      {
+        "charId": "char_002_amiya",
+        "mechanism": "身前一格叠层时额外+1，不受上限影响。",
+        "preferRank": "normal",
+        "role": "extra_pierce",
+        "note": "站荒芜拉普兰德身后。"
+      },
+      {
+        "charId": "char_202_demkni",
+        "mechanism": "复制身前一格休整期结束时特质。",
+        "preferRank": "normal",
+        "role": "copy_trigger",
+        "note": "站安洁莉娜身后复制<休整期结束时>刷新叠层（无法复制铃兰）。"
+      }
+    ],
+    "borrowedStackers": [
+      {
+        "charId": "char_4027_heyak",
+        "mechanism": "开技能使自身已激活盟约+4（每场至多8）。",
+        "preferRank": "either",
+        "role": "borrowed_stacker",
+        "borrowWindow": "4~5本过渡期，缺伺夜/忍冬时临时补层。",
+        "replaceNote": "抓到伺夜或忍冬后立即替换。"
+      },
+      {
+        "charId": "char_4058_pepe",
+        "mechanism": "周围八格敌人/干员沉睡眩晕时叠层。",
+        "preferRank": "either",
+        "role": "borrowed_stacker",
+        "borrowWindow": "5本缺铃兰时临时用，配合控制。",
+        "replaceNote": "铃兰到位后替换。"
+      }
+    ]
+  },
+  "terminalBreakdown": {
+    "nativeTerminals": [
+      {
+        "charId": "char_1038_whitw2",
+        "note": "群叠核心兼主C，精锐后全图清杂。",
+        "preferRank": "elite",
+        "role": "main_carry",
+        "keyEquips": [
+          "chess_item_6_10_e_a",
+          "chess_item_6_03_e_a"
+        ]
+      },
+      {
+        "charId": "char_4037_demetr",
+        "note": "按叙拉古层数线性加攻，后期主C。",
+        "preferRank": "elite",
+        "role": "main_carry",
+        "keyEquips": [
+          "chess_item_6_10_e_a"
+        ]
+      },
+      {
+        "charId": "char_4065_judge",
+        "note": "按层数加攻，副C。",
+        "preferRank": "elite",
+        "role": "sub_carry",
+        "keyEquips": [
+          "chess_item_6_10_e_a"
+        ]
+      }
+    ],
+    "transferTerminals": [
+      {
+        "charId": "char_4179_monstr",
+        "equipId": "chess_item_3_01_e_a",
+        "targetBondId": "siracusaShip",
+        "requiresIsomer": false,
+        "note": "转职叙拉古后同时吃群叠特质与八格上限增幅，是上限放大器兼副C。",
+        "preferRank": "elite",
+        "role": "transfer_carry",
+        "keyEquips": [
+          "chess_item_3_01_e_a"
+        ]
+      }
+    ]
+  }
 }

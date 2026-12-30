@@ -9,8 +9,11 @@ from pathlib import Path
 
 import pytest
 
-from weishu_pipeline.paths import DIST_DIR, OVERRIDES_DIR, SNAPSHOTS_DIR
+from weishu_pipeline.m3_models import load_watermark_config
+from weishu_pipeline.paths import ARCHETYPES_DIR, DIST_DIR, OVERRIDES_DIR, SNAPSHOTS_DIR
 from weishu_pipeline.sync_gamedata import detect_latest_version, parse_data_version
+from weishu_pipeline.validators.anti_hallucination import validate_archetype_draft
+from weishu_pipeline.validators.normalizer import EntityNormalizer, load_slang_dict
 
 
 @pytest.fixture(scope="module")
@@ -378,3 +381,50 @@ def test_dynamic_version_detection_and_data_version_parser() -> None:
     assert detected["activityId"] == "act4autochess"
     assert detected["versionId"] == "V4_1"
     assert "new" in detected["subtable"]["bondInfoDict"]
+
+
+def test_all_21_archetypes_have_w5_rich_fields_and_zero_l3_issues(bundle: dict) -> None:
+    season_dir = ARCHETYPES_DIR / "act3autochess"
+    card_files = sorted(season_dir.glob("*.json"))
+    assert len(card_files) == 21
+    assert len(bundle["archetypes"]) == 21
+
+    slang = load_slang_dict(OVERRIDES_DIR / "slang_dict.json")
+    normalizer = EntityNormalizer.from_bundle(bundle, slang)
+    watermark = load_watermark_config()
+
+    for card in bundle["archetypes"]:
+        aid = card["archetypeId"]
+        for field in (
+            "practicalEval",
+            "levelingGuide",
+            "stageDrafting",
+            "stackingBreakdown",
+            "terminalBreakdown",
+        ):
+            assert card.get(field), f"Archetype {aid} missing W5 field: {field}"
+
+        assert len(card["levelingGuide"]) >= 3, f"{aid} levelingGuide too short"
+        for phase in ("midGame", "lateGame", "bossFight"):
+            plan = card["stageDrafting"][phase]
+            assert plan.get("summary"), f"{aid} missing stageDrafting.{phase}.summary"
+            assert plan.get("onBoard"), f"{aid} missing stageDrafting.{phase}.onBoard"
+            assert plan.get("onBench"), f"{aid} missing stageDrafting.{phase}.onBench"
+
+        sb = card["stackingBreakdown"]
+        assert isinstance(sb.get("nativeStackers"), list)
+        assert isinstance(sb.get("supportAmplifiers"), list)
+        assert isinstance(sb.get("borrowedStackers"), list)
+        assert len(sb["nativeStackers"]) + len(sb["supportAmplifiers"]) + len(sb["borrowedStackers"]) >= 2
+
+        tb = card["terminalBreakdown"]
+        assert isinstance(tb.get("nativeTerminals"), list) and len(tb["nativeTerminals"]) >= 1
+        assert isinstance(tb.get("transferTerminals"), list)
+
+        res = validate_archetype_draft(card, bundle, watermark, normalizer=normalizer)
+        assert res.passed is True, f"Archetype {aid} failed L3: {[i.to_dict() for i in res.issues]}"
+        assert res.issues == [], f"Archetype {aid} has L3 warnings: {[i.to_dict() for i in res.issues]}"
+
+    # Expanded heuristics check
+    heuristics = bundle.get("heuristics") or []
+    assert len(heuristics) >= 28, f"Expected >=28 expanded heuristics, got {len(heuristics)}"

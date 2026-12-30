@@ -10,13 +10,12 @@ import type {
   UnitDef,
 } from '@weishu/shared-types';
 import type { EdgeToggles, SelectedEntity } from '../panels/contracts';
+import { getBondIconUrl, getUnitIconUrl } from '../platform/iconRegistry';
 import {
   BOND_CATEGORY_STYLE,
   EDGE_PALETTE,
   EQUIP_STYLE,
   FONT_FAMILY,
-  TIER_COLORS,
-  TIER_FILLS,
   TIER_SIZES,
 } from './theme';
 
@@ -27,6 +26,7 @@ export type NetworkEdgeKind = 'membership' | 'transfer' | 'retrieval' | 'synergy
 export interface NetworkNodeMeta {
   kind: NetworkNodeKind;
   entityId: string;
+  charId?: string;
   label: string;
   alive: boolean;
   banned: boolean;
@@ -34,11 +34,14 @@ export interface NetworkNodeMeta {
   isImmune?: boolean;
   isWanted?: boolean;
   tier?: UnitDef['tier'];
+  coreBondIds?: string[];
   isMultiCore?: boolean;
   isStackerCore?: boolean;
   isGuaranteedAnchor?: boolean;
   isIsomer?: boolean;
   giveBondId?: string;
+  anchorX?: number;
+  anchorY?: number;
 }
 
 export interface NetworkEdgeMeta {
@@ -61,6 +64,12 @@ export interface NetworkBuilderInput {
   selectedEntity: SelectedEntity | null;
   lockedWantBondIds: string[];
   highlightedRetrievalPath: RetrievalChainPath | null;
+  /** When false (default), omits the 10 core faction hub nodes for a clean sub-bond partitioned skeleton. */
+  showCoreHubs?: boolean;
+  /** When set, highlights all units belonging to this core faction + their connected sub-bond hubs. */
+  coreFilterBondId?: string | null;
+  /** Optional pre-composited pure-Canvas sprite dataURLs keyed by graph node ID. */
+  spriteMap?: Record<string, string>;
 }
 
 export interface NetworkBuildResult {
@@ -145,6 +154,66 @@ function getAmplifierGarrison(unit: UnitDef) {
 }
 
 /**
+ * Computes deterministic partitioned anchor coordinates for bond hubs so that
+ * d3-force converges into a clean, readable, non-hairball spatial layout:
+ * - Top band: `sub_bench` economy bonds (远见 / 奇迹 / 投资人)
+ * - Middle ring/clusters: `sub_combat` bonds (9 tactical combat sub-bonds)
+ * - Bottom band: `special` bonds (调和 / 协防干员 / 独行 / 绝技)
+ * - Optional outer/middle core ring when `showCoreHubs === true`
+ */
+function computeBondAnchorPositions(
+  bonds: BondDef[],
+  showCoreHubs: boolean,
+): Map<string, { x: number; y: number }> {
+  const anchors = new Map<string, { x: number; y: number }>();
+
+  const bench = bonds.filter((b) => b.category === 'sub_bench');
+  const combat = bonds.filter((b) => b.category === 'sub_combat');
+  const special = bonds.filter((b) => b.category === 'special');
+  const core = bonds.filter((b) => b.category === 'core');
+
+  // Top economy band
+  bench.forEach((b, i) => {
+    const spread = 280;
+    const x = (i - (bench.length - 1) / 2) * spread;
+    anchors.set(b.bondId, { x, y: showCoreHubs ? -430 : -360 });
+  });
+
+  // Middle combat ring (clean elliptical ring with ample node spacing)
+  const combatRx = showCoreHubs ? 490 : 420;
+  const combatRy = showCoreHubs ? 255 : 225;
+  combat.forEach((b, i) => {
+    const angle = (i / Math.max(1, combat.length)) * Math.PI * 2 - Math.PI / 2;
+    anchors.set(b.bondId, {
+      x: Math.round(Math.cos(angle) * combatRx),
+      y: Math.round(Math.sin(angle) * combatRy),
+    });
+  });
+
+  // Bottom special band
+  special.forEach((b, i) => {
+    const spread = 240;
+    const x = (i - (special.length - 1) / 2) * spread;
+    anchors.set(b.bondId, { x, y: showCoreHubs ? 430 : 350 });
+  });
+
+  // Core faction inner/mid ring when full 26-bond mode is enabled
+  if (showCoreHubs) {
+    const coreRx = 260;
+    const coreRy = 145;
+    core.forEach((b, i) => {
+      const angle = (i / Math.max(1, core.length)) * Math.PI * 2 - Math.PI / 2;
+      anchors.set(b.bondId, {
+        x: Math.round(Math.cos(angle) * coreRx),
+        y: Math.round(Math.sin(angle) * coreRy),
+      });
+    });
+  }
+
+  return anchors;
+}
+
+/**
  * Determine which equip nodes should be expanded on-demand.
  * Strict architecture rule: Equip nodes are ONLY rendered when a bond, unit, or equip is focused.
  */
@@ -197,7 +266,6 @@ function resolveOnDemandEquips(
     const isTransferStacker = hasGarrisonKind(unit, TRANSFER_STACKER_KINDS);
     addEquip(isomer);
 
-    // Add transfer equips for this unit's own bonds
     for (const bid of unit.bondIds) {
       const bond = bundle.bonds.find((b) => b.bondId === bid);
       if (bond?.transferEquipId) {
@@ -205,7 +273,6 @@ function resolveOnDemandEquips(
       }
     }
 
-    // If transfer-capable stacker (bond_self / bond_allinrange), also expose top alive core transfer targets (capped)
     if (isTransferStacker) {
       const aliveCoreBonds = bundle.bonds.filter(
         (b) =>
@@ -235,8 +302,16 @@ export function computeNetworkStates(params: {
   selectedEntity: SelectedEntity | null;
   highlightedRetrievalPath: RetrievalChainPath | null;
   bundle: StrongholdBundle;
+  coreFilterBondId?: string | null;
 }): Record<string, string[]> {
-  const { nodes, edges, selectedEntity, highlightedRetrievalPath, bundle } = params;
+  const {
+    nodes,
+    edges,
+    selectedEntity,
+    highlightedRetrievalPath,
+    bundle,
+    coreFilterBondId = null,
+  } = params;
   const statesById: Record<string, string[]> = {};
 
   const nodeIds = new Set(nodes.map((n) => String(n.id)));
@@ -289,7 +364,6 @@ export function computeNetworkStates(params: {
       adj.get(t)!.push({ neighbor: s, edgeId: eid, kind });
     }
 
-    // 1-hop neighbors (always included)
     const hop1 = new Set<string>();
     for (const item of adj.get(focusNodeId) ?? []) {
       hop1.add(item.neighbor);
@@ -297,10 +371,7 @@ export function computeNetworkStates(params: {
       highlightedEdgeIds.add(item.edgeId);
     }
 
-    // 2-hop expansion:
-    // - For unit or equip focus: expand 2-hop through non-membership edges (synergy/retrieval/transfer)
-    //   and through bond hubs up to sibling stackers/first-bond anchors so neighborhood stays readable.
-    // - For bond focus: expand 2-hop along retrieval/synergy/transfer edges touching its 1-hop units.
+    const edgeById = new Map(edges.map((ed) => [String(ed.id), ed]));
     const isBondFocus = focusNodeId.startsWith('bond:');
     for (const mid of hop1) {
       for (const item of adj.get(mid) ?? []) {
@@ -311,14 +382,12 @@ export function computeNetworkStates(params: {
             highlightedEdgeIds.add(item.edgeId);
           }
         } else {
-          // Focus is unit or equip: 2-hop includes all non-membership edges and bond -> first-bond units
           const midIsBond = mid.startsWith('bond:');
           if (!midIsBond || item.kind !== 'membership') {
             neighborhoodIds.add(item.neighbor);
             highlightedEdgeIds.add(item.edgeId);
           } else {
-            // Keep first-bond siblings in the 2-hop neighborhood for focused unit
-            const edgeObj = edges.find((ed) => String(ed.id) === item.edgeId);
+            const edgeObj = edgeById.get(item.edgeId);
             const meta = edgeObj?.data as NetworkEdgeMeta | undefined;
             if (meta?.isFirstBond) {
               neighborhoodIds.add(item.neighbor);
@@ -326,6 +395,41 @@ export function computeNetworkStates(params: {
             }
           }
         }
+      }
+    }
+  }
+
+  // Core faction filter matching set (highlights all units of coreFilterBondId + their connected sub-bonds)
+  const coreFilterNodeIds = new Set<string>();
+  const coreFilterEdgeIds = new Set<string>();
+  const hasCoreFilter = Boolean(coreFilterBondId);
+
+  if (coreFilterBondId) {
+    const coreHubId = `bond:${coreFilterBondId}`;
+    if (nodeIds.has(coreHubId)) {
+      coreFilterNodeIds.add(coreHubId);
+    }
+    for (const node of nodes) {
+      const id = String(node.id);
+      const meta = node.data as unknown as NetworkNodeMeta | undefined;
+      if (meta?.kind === 'unit' && meta.coreBondIds?.includes(coreFilterBondId)) {
+        coreFilterNodeIds.add(id);
+      }
+    }
+    for (const edge of edges) {
+      const eid = String(edge.id ?? `${edge.source}->${edge.target}`);
+      const s = String(edge.source);
+      const t = String(edge.target);
+      const sMatch = coreFilterNodeIds.has(s);
+      const tMatch = coreFilterNodeIds.has(t);
+      if (sMatch && t.startsWith('bond:')) {
+        coreFilterNodeIds.add(t);
+        coreFilterEdgeIds.add(eid);
+      } else if (tMatch && s.startsWith('bond:')) {
+        coreFilterNodeIds.add(s);
+        coreFilterEdgeIds.add(eid);
+      } else if (sMatch && tMatch) {
+        coreFilterEdgeIds.add(eid);
       }
     }
   }
@@ -360,6 +464,14 @@ export function computeNetworkStates(params: {
       }
     } else if (hasPathMode) {
       states.push('dimmed');
+    } else if (hasCoreFilter) {
+      if (coreFilterNodeIds.has(id)) {
+        if (meta?.kind === 'unit' && !isBanned) {
+          states.push('focused');
+        }
+      } else {
+        states.push('dimmed');
+      }
     }
 
     statesById[id] = states;
@@ -387,6 +499,12 @@ export function computeNetworkStates(params: {
       }
     } else if (hasPathMode) {
       states.push('dimmed');
+    } else if (hasCoreFilter) {
+      if (coreFilterEdgeIds.has(id)) {
+        states.push('focused');
+      } else {
+        states.push('dimmed');
+      }
     } else {
       states.push('alive');
     }
@@ -398,7 +516,9 @@ export function computeNetworkStates(params: {
 }
 
 /**
- * Builds G6 v5 pure-Canvas graph data for Modal 1 (Bond-Unit-Transfer-Retrieval Network).
+ * Builds G6 v5 pure-Canvas graph data for the Stronghold Network view.
+ * Default (`showCoreHubs = false`): Sub-bond partitioned skeleton omitting the 10 core hubs
+ * while displaying every operator's core faction(s) as crisp top-left sprite corner badges.
  */
 export function buildNetworkGraphData(input: NetworkBuilderInput): NetworkBuildResult {
   const {
@@ -410,6 +530,9 @@ export function buildNetworkGraphData(input: NetworkBuilderInput): NetworkBuildR
     selectedEntity,
     lockedWantBondIds,
     highlightedRetrievalPath,
+    showCoreHubs = false,
+    coreFilterBondId = null,
+    spriteMap,
   } = input;
 
   const wantedSet = new Set(lockedWantBondIds);
@@ -417,8 +540,8 @@ export function buildNetworkGraphData(input: NetworkBuilderInput): NetworkBuildR
   const guaranteedAnchorChessIds = new Set(
     forwardRadar.guaranteed.map((op) => op.anchor.chessId),
   );
+  const bondAnchorMap = computeBondAnchorPositions(bundle.bonds, showCoreHubs);
 
-  // Collect path unit IDs so hidden/active units on path are never dropped
   const pathUnitChessIds = new Set<string>();
   if (highlightedRetrievalPath) {
     for (const step of highlightedRetrievalPath.steps) {
@@ -431,9 +554,13 @@ export function buildNetworkGraphData(input: NetworkBuilderInput): NetworkBuildR
   const edges: EdgeData[] = [];
   const includedNodeIds = new Set<string>();
 
-  // 1. Bond Hub Nodes
+  // 1. Bond Hub Nodes (omit 10 core hubs when showCoreHubs === false)
   let bondCount = 0;
   for (const bond of bundle.bonds) {
+    if (!showCoreHubs && bond.category === 'core') {
+      continue;
+    }
+
     const summary = banResult.bondSummaries[bond.bondId];
     const isBanned =
       effectiveBannedSet.has(bond.bondId) ||
@@ -445,44 +572,7 @@ export function buildNetworkGraphData(input: NetworkBuilderInput): NetworkBuildR
     const catStyle = BOND_CATEGORY_STYLE[bond.category];
     const isWanted = wantedSet.has(bond.bondId);
     const id = `bond:${bond.bondId}`;
-
-    const badges: Array<{
-      text: string;
-      placement: 'right-top' | 'left-top' | 'bottom';
-      backgroundFill: string;
-      fill: string;
-      fontSize: number;
-      padding: [number, number];
-    }> = [];
-
-    if (bond.immuneToBan) {
-      badges.push({
-        text: '免',
-        placement: 'right-top',
-        backgroundFill: '#7e22ce',
-        fill: '#f3e8ff',
-        fontSize: 9,
-        padding: [1, 4],
-      });
-    } else if (isBanned) {
-      badges.push({
-        text: '禁',
-        placement: 'right-top',
-        backgroundFill: '#dc2626',
-        fill: '#fee2e2',
-        fontSize: 9,
-        padding: [1, 4],
-      });
-    } else if (isWanted) {
-      badges.push({
-        text: '★',
-        placement: 'right-top',
-        backgroundFill: '#16a34a',
-        fill: '#dcfce7',
-        fontSize: 9,
-        padding: [1, 4],
-      });
-    }
+    const anchor = bondAnchorMap.get(bond.bondId) ?? { x: 0, y: 0 };
 
     const meta: NetworkNodeMeta = {
       kind: 'bond',
@@ -493,35 +583,44 @@ export function buildNetworkGraphData(input: NetworkBuilderInput): NetworkBuildR
       bondCategory: bond.category,
       isImmune: bond.immuneToBan,
       isWanted,
+      anchorX: anchor.x,
+      anchorY: anchor.y,
     };
+
+    const imgSrc = spriteMap?.[id] ?? getBondIconUrl(bond);
 
     nodes.push({
       id,
-      type: 'circle',
+      type: 'image',
       data: meta as unknown as Record<string, unknown>,
       style: {
+        x: anchor.x,
+        y: anchor.y,
+        src: imgSrc,
         size: catStyle.size,
-        fill: catStyle.fill,
-        stroke: catStyle.stroke,
-        lineWidth: bond.category === 'core' ? 3.2 : 2.2,
         label: true,
         labelText: `${bond.name} (${aliveCount})`,
         labelFill: catStyle.label,
-        labelFontSize: bond.category === 'core' ? 12 : 10,
-        labelFontWeight: bond.category === 'core' ? 700 : 600,
+        labelFontSize: bond.category === 'core' ? 12 : 11,
+        labelFontWeight: 700,
         labelFontFamily: FONT_FAMILY,
-        labelPlacement: 'center',
-        labelMaxWidth: 80,
-        badge: badges.length > 0,
-        badges,
+        labelPlacement: 'bottom',
+        labelOffsetY: 4,
+        labelBackground: true,
+        labelBackgroundFill: 'rgba(11, 15, 23, 0.82)',
+        labelBackgroundRadius: 4,
+        labelPadding: [2, 5],
       },
     });
     includedNodeIds.add(id);
     bondCount += 1;
   }
 
-  // 2. Unit Nodes (visible shop units + any focused/path unit)
+  // 2. Unit Nodes (142 visible non-DIY units + any focused/path unit)
   let unitCount = 0;
+  let coreOnlyIdx = 0;
+  const bondUnitCounter = new Map<string, number>();
+
   const focusedUnitChessId =
     selectedEntity?.kind === 'unit'
       ? bundle.units.find(
@@ -530,8 +629,6 @@ export function buildNetworkGraphData(input: NetworkBuilderInput): NetworkBuildR
       : undefined;
 
   for (const unit of bundle.units) {
-    // Exclude hidden policy units and disconnected 12 DIY slots from the network canvas
-    // so the 142 visible shop units + 26 bond hubs fill the viewport cleanly without outer-rim drift.
     if (
       (unit.isHidden || unit.isDiySlot) &&
       unit.chessId !== focusedUnitChessId &&
@@ -550,70 +647,59 @@ export function buildNetworkGraphData(input: NetworkBuilderInput): NetworkBuildR
     const isGuaranteedAnchor = alive && guaranteedAnchorChessIds.has(unit.chessId);
 
     const id = `unit:${unit.chessId}`;
-    const tierColor = TIER_COLORS[unit.tier];
-    const tierFill = TIER_FILLS[unit.tier];
     const nodeSize = TIER_SIZES[unit.tier];
 
-    const badges: Array<{
-      text: string;
-      placement: 'right-top' | 'left-top' | 'right-bottom';
-      backgroundFill: string;
-      fill: string;
-      fontSize: number;
-      padding: [number, number];
-    }> = [];
+    // Compute clean deterministic initial anchor near unit's primary visible bond hub
+    const visibleBondIds = unit.bondIds.filter((bid) => includedNodeIds.has(`bond:${bid}`));
+    let anchorX = 0;
+    let anchorY = 0;
 
-    if (isMultiCore) {
-      badges.push({
-        text: '多',
-        placement: 'left-top',
-        backgroundFill: '#b45309',
-        fill: '#fef3c7',
-        fontSize: 8,
-        padding: [1, 3],
-      });
-    }
-    if (isStackerCore) {
-      badges.push({
-        text: '叠',
-        placement: 'right-top',
-        backgroundFill: '#ea580c',
-        fill: '#ffedd5',
-        fontSize: 8,
-        padding: [1, 3],
-      });
-    } else if (isGuaranteedAnchor) {
-      badges.push({
-        text: '必',
-        placement: 'right-top',
-        backgroundFill: '#ca8a04',
-        fill: '#fef9c3',
-        fontSize: 8,
-        padding: [1, 3],
-      });
+    if (visibleBondIds.length > 0) {
+      const primaryHubId = visibleBondIds[0]!;
+      const hubPos = bondAnchorMap.get(primaryHubId) ?? { x: 0, y: 0 };
+      const idx = bondUnitCounter.get(primaryHubId) ?? 0;
+      bondUnitCounter.set(primaryHubId, idx + 1);
+      const angle = (idx * 2.39996) % (Math.PI * 2); // golden angle spiral around hub
+      const radius = 56 + (idx % 4) * 20;
+      anchorX = Math.round(hubPos.x + Math.cos(angle) * radius);
+      anchorY = Math.round(hubPos.y + Math.sin(angle) * radius);
+    } else {
+      // Core-only units (no sub/special bond) in sub-bond skeleton mode: tidy central pocket
+      const cols = 7;
+      const col = coreOnlyIdx % cols;
+      const row = Math.floor(coreOnlyIdx / cols);
+      coreOnlyIdx += 1;
+      anchorX = Math.round((col - (cols - 1) / 2) * 58);
+      anchorY = Math.round((row - 1) * 58);
     }
 
     const meta: NetworkNodeMeta = {
       kind: 'unit',
       entityId: unit.chessId,
+      charId: unit.charId,
       label: unit.name,
       alive,
       banned: isBanned,
       tier: unit.tier,
+      coreBondIds: unit.coreBondIds,
       isMultiCore,
       isStackerCore,
       isGuaranteedAnchor,
+      anchorX,
+      anchorY,
     };
+
+    const imgSrc = spriteMap?.[id] ?? getUnitIconUrl(unit);
 
     nodes.push({
       id,
-      type: 'circle',
+      type: 'image',
       data: meta as unknown as Record<string, unknown>,
       style: {
+        x: anchorX,
+        y: anchorY,
+        src: imgSrc,
         size: nodeSize,
-        fill: tierFill,
-        stroke: tierColor,
-        lineWidth: isMultiCore ? 3.2 : 2.2,
         label: true,
         labelText: unit.name,
         labelFill: '#e2e8f0',
@@ -622,8 +708,6 @@ export function buildNetworkGraphData(input: NetworkBuilderInput): NetworkBuildR
         labelFontFamily: FONT_FAMILY,
         labelPlacement: 'bottom',
         labelOffsetY: 3,
-        badge: badges.length > 0,
-        badges,
       },
     });
     includedNodeIds.add(id);
@@ -679,7 +763,7 @@ export function buildNetworkGraphData(input: NetworkBuilderInput): NetworkBuildR
     edges.push(edge);
   };
 
-  // 4. Membership Edges (unit -> bond, firstBondId emphasized as retrieval anchor)
+  // 4. Membership Edges (unit -> visible bond hubs; soft when unfocused to keep canvas clean)
   if (edgeToggles.membership) {
     const bondCategoryMap = new Map(bundle.bonds.map((b) => [b.bondId, b.category]));
     for (const unit of bundle.units) {
@@ -710,17 +794,17 @@ export function buildNetworkGraphData(input: NetworkBuilderInput): NetworkBuildR
                 ? EDGE_PALETTE.membershipFirstCore
                 : EDGE_PALETTE.membershipFirst
               : EDGE_PALETTE.membership,
-            lineWidth: isFirstBond ? 2.0 : 0.9,
-            opacity: isFirstBond ? 0.72 : 0.35,
+            lineWidth: isFirstBond ? 1.8 : 0.85,
+            opacity: isFirstBond ? 0.62 : 0.28,
           },
         });
       }
     }
   }
 
-  // 5. Transfer Equip Edges (dashed cyan: 变形同构体 + giveBondId)
+  // 5. Transfer Equip Edges (shown when toggle is ON, or dynamically around a focused node)
   let transferEdgeCount = 0;
-  if (edgeToggles.transfer) {
+  if (edgeToggles.transfer || expandedEquips.length > 0) {
     const isomer = bundle.equips.find((e) => e.canGiveBond);
     const isomerNodeId = isomer ? `equip:${isomer.trapId}` : null;
 
@@ -730,21 +814,23 @@ export function buildNetworkGraphData(input: NetworkBuilderInput): NetworkBuildR
         if (eq.giveBondId) {
           const bondNodeId = `bond:${eq.giveBondId}`;
           const meta: NetworkEdgeMeta = { kind: 'transfer' };
-          pushEdge({
-            id: `tr:eq:${eq.trapId}->${eq.giveBondId}`,
-            source: eqNodeId,
-            target: bondNodeId,
-            type: 'line',
-            data: meta as unknown as Record<string, unknown>,
-            style: {
-              stroke: EDGE_PALETTE.transfer,
-              lineWidth: 1.8,
-              lineDash: [6, 4],
-              endArrow: true,
-              endArrowSize: 6,
-            },
-          });
-          transferEdgeCount += 1;
+          if (includedNodeIds.has(bondNodeId)) {
+            pushEdge({
+              id: `tr:eq:${eq.trapId}->${eq.giveBondId}`,
+              source: eqNodeId,
+              target: bondNodeId,
+              type: 'line',
+              data: meta as unknown as Record<string, unknown>,
+              style: {
+                stroke: EDGE_PALETTE.transfer,
+                lineWidth: 1.8,
+                lineDash: [6, 4],
+                endArrow: true,
+                endArrowSize: 6,
+              },
+            });
+            transferEdgeCount += 1;
+          }
 
           if (isomerNodeId && isomerNodeId !== eqNodeId && includedNodeIds.has(isomerNodeId)) {
             pushEdge({
@@ -764,7 +850,6 @@ export function buildNetworkGraphData(input: NetworkBuilderInput): NetworkBuildR
         }
       }
 
-      // Connect focused unit directly to isomer
       if (focusedUnitChessId && isomerNodeId && includedNodeIds.has(isomerNodeId)) {
         pushEdge({
           id: `tr:unit:${focusedUnitChessId}->iso`,
@@ -782,8 +867,7 @@ export function buildNetworkGraphData(input: NetworkBuilderInput): NetworkBuildR
         });
         transferEdgeCount += 1;
       }
-    } else {
-      // Unfocused overview: show concise transfer potential dashed bridges for key high-tier bond_self/allinrange stackers
+    } else if (edgeToggles.transfer) {
       const keyStackers = bundle.units
         .filter(
           (u) =>
@@ -828,10 +912,10 @@ export function buildNetworkGraphData(input: NetworkBuilderInput): NetworkBuildR
     }
   }
 
-  // 6. Retrieval Edges (100% guaranteed & >=50% opportunities + active highlightedRetrievalPath)
+  // 6. Retrieval Edges (active highlighted path always; full radar when toggle ON, or focused-unit only when focused)
   let retrievalEdgeCount = 0;
-  if (edgeToggles.retrieval || highlightedRetrievalPath) {
-    // Active reverse-search path always has highest priority
+  const showFocusedRetrieval = !edgeToggles.retrieval && Boolean(focusedUnitChessId);
+  if (edgeToggles.retrieval || highlightedRetrievalPath || showFocusedRetrieval) {
     if (highlightedRetrievalPath) {
       for (const step of highlightedRetrievalPath.steps) {
         const sId = `unit:${step.anchor.chessId}`;
@@ -879,8 +963,7 @@ export function buildNetworkGraphData(input: NetworkBuilderInput): NetworkBuildR
       }
     }
 
-    if (edgeToggles.retrieval) {
-      // Deduplicate by anchor->target keeping highest probability
+    if (edgeToggles.retrieval || showFocusedRetrieval) {
       const bestByPair = new Map<
         string,
         {
@@ -902,6 +985,13 @@ export function buildNetworkGraphData(input: NetworkBuilderInput): NetworkBuildR
         shopLevelL: number,
       ) => {
         if (anchorChessId === targetChessId) return;
+        if (
+          showFocusedRetrieval &&
+          anchorChessId !== focusedUnitChessId &&
+          targetChessId !== focusedUnitChessId
+        ) {
+          return;
+        }
         const key = `${anchorChessId}->${targetChessId}`;
         const prev = bestByPair.get(key);
         if (!prev || probability > prev.probability) {
@@ -939,7 +1029,6 @@ export function buildNetworkGraphData(input: NetworkBuilderInput): NetworkBuildR
         }
       }
 
-      // Prioritize edges touching focused unit, then 100% guaranteed, then highest probability (cap to keep canvas crisp)
       const sorted = Array.from(bestByPair.values()).sort((a, b) => {
         const aFocus =
           focusedUnitChessId &&
@@ -956,7 +1045,8 @@ export function buildNetworkGraphData(input: NetworkBuilderInput): NetworkBuildR
         return b.probability - a.probability;
       });
 
-      for (const item of sorted.slice(0, 28)) {
+      const limit = showFocusedRetrieval ? 12 : 28;
+      for (const item of sorted.slice(0, limit)) {
         const sId = `unit:${item.anchorChessId}`;
         const tId = `unit:${item.targetChessId}`;
         const pct = Math.round(item.probability * 100);
@@ -1000,9 +1090,10 @@ export function buildNetworkGraphData(input: NetworkBuilderInput): NetworkBuildR
     }
   }
 
-  // 7. Synergy Arcs (orange stacking topology links from real cap_mult/cap_add/extra_stack_pierce/grant_garrison)
+  // 7. Synergy Arcs (shown globally when toggle ON, or focused-unit neighborhood when focused)
   let synergyEdgeCount = 0;
-  if (edgeToggles.synergy) {
+  const showFocusedSynergy = !edgeToggles.synergy && Boolean(focusedUnitChessId);
+  if (edgeToggles.synergy || showFocusedSynergy) {
     const aliveUnits = bundle.units.filter(
       (u) =>
         !u.isHidden &&
@@ -1032,7 +1123,6 @@ export function buildNetworkGraphData(input: NetworkBuilderInput): NetworkBuildR
       let targets: UnitDef[] = [];
 
       if (g.filterBondIds && g.filterBondIds.length > 0) {
-        // e.g. 凛御银灰 filters kjeragShip / skillfulShip
         targets = stackerTargets.filter(
           (t) =>
             t.chessId !== amp.chessId &&
@@ -1040,7 +1130,6 @@ export function buildNetworkGraphData(input: NetworkBuilderInput): NetworkBuildR
             t.bondIds.some((bid) => g.filterBondIds!.includes(bid)),
         );
       } else if (g.directionMasks.includes('global_same_bond')) {
-        // e.g. 薇薇安娜 boosts all same-bond units globally
         targets = stackerTargets.filter(
           (t) =>
             t.chessId !== amp.chessId &&
@@ -1048,7 +1137,6 @@ export function buildNetworkGraphData(input: NetworkBuilderInput): NetworkBuildR
             t.bondIds.some((bid) => amp.bondIds.includes(bid)),
         );
       } else if (g.kind === 'extra_stack_pierce') {
-        // e.g. 阿米娅 -> 佩佩 & 华法琳 (classic 四合院 pierce synergy)
         targets = [pepe, warfarin].filter(
           (t): t is UnitDef => Boolean(t && t.chessId !== amp.chessId),
         );
@@ -1056,7 +1144,6 @@ export function buildNetworkGraphData(input: NetworkBuilderInput): NetworkBuildR
           targets = stackerTargets.filter((t) => t.tier >= 5).slice(0, 2);
         }
       } else if (g.kind === 'grant_garrison') {
-        // e.g. 华法琳 -> 佩佩 and top 5-6 tier skillful/core carries
         targets = stackerTargets
           .filter(
             (t) =>
@@ -1066,13 +1153,19 @@ export function buildNetworkGraphData(input: NetworkBuilderInput): NetworkBuildR
           )
           .slice(0, 3);
       } else {
-        // e.g. Mon3tr around_8 universal cap_mult
         targets = stackerTargets
           .filter((t) => t.chessId !== amp.chessId && t.tier >= 5)
           .slice(0, 3);
       }
 
       for (const target of targets.slice(0, 4)) {
+        if (
+          showFocusedSynergy &&
+          amp.chessId !== focusedUnitChessId &&
+          target.chessId !== focusedUnitChessId
+        ) {
+          continue;
+        }
         const meta: NetworkEdgeMeta = {
           kind: 'synergy',
           synergyLabel: label,
@@ -1101,13 +1194,13 @@ export function buildNetworkGraphData(input: NetworkBuilderInput): NetworkBuildR
     }
   }
 
-  // Compute declarative states and attach initial `states` to every node & edge
   const statesById = computeNetworkStates({
     nodes,
     edges,
     selectedEntity,
     highlightedRetrievalPath,
     bundle,
+    coreFilterBondId,
   });
 
   for (const node of nodes) {

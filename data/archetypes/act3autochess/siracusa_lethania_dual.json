@@ -1,6 +1,6 @@
 {
   "archetypeId": "siracusa_lethania_dual",
-  "title": "叙莱复奏双核精准奥术流",
+  "title": "叙拉古 · 莱塔尼亚",
   "origin": "community_extracted",
   "verificationStatus": "verified",
   "relatedArchetypeIds": [
@@ -285,5 +285,393 @@
         "00:55"
       ]
     }
-  ]
+  ],
+  "practicalEval": {
+    "economy": {
+      "nativeEconUnits": [
+        "char_4031_liesel",
+        "char_346_aosta",
+        "char_291_aglina",
+        "char_4047_pianst"
+      ],
+      "nativeEconBonds": [
+        "miraShip"
+      ],
+      "econDescription": "复奏整备区每回合首次主动刷新双叠叙拉古/莱塔尼亚，奥斯塔白嫖免费刷新，安洁莉娜按刷新次数叠层，车尔尼白嫖小鼓，形成低费滚雪球；无需外挂经济盟约即可稳定运转，若想进一步放大刷新收益可挂奇迹。",
+      "econSlotFlexibility": "medium",
+      "recommendedEconPlugins": [
+        "miraShip"
+      ]
+    },
+    "ceiling": {
+      "universalStackers": [
+        {
+          "charId": "char_4031_liesel",
+          "utilization": "full",
+          "note": "整备区即可触发首次主动刷新双叠，不占人口，是叙莱双盟约最稳定的每回合固定层数来源。"
+        },
+        {
+          "charId": "char_427_vigil",
+          "utilization": "full",
+          "note": "弱点伤害击倒双叠叙拉古与精准，与折光组成精准引擎，中期即可开始滚层。"
+        },
+        {
+          "charId": "char_1038_whitw2",
+          "utilization": "full",
+          "note": "精锐后击倒叠叙拉古并扩散给全体叙拉古，自带奥术吃薇薇安娜上限加成，是叙拉古层数主引擎。"
+        },
+        {
+          "charId": "char_180_amgoat",
+          "utilization": "full",
+          "note": "莱塔尼亚+奥术双户口，每叠2层提升攻与技力回复，转叙拉古正装后同时吃双盟约加成。"
+        }
+      ],
+      "supportAmplifiers": [
+        {
+          "charId": "char_4098_vvana",
+          "note": "全图同盟约干员叠层上限+7/精锐+14，直接抬高荒芜拉普兰德与黑键的击倒叠层上限。",
+          "targetCharId": "char_1038_whitw2"
+        },
+        {
+          "charId": "char_358_lisa",
+          "note": "站忍冬身后触发其获得时效果，每回合白嫖+6/12叙拉古；也可站车尔尼身后白嫖小鼓。",
+          "targetCharId": "char_4026_vulpis"
+        },
+        {
+          "charId": "char_202_demkni",
+          "note": "站折光身后复制其休整期结束时特质，额外触发一次莱塔尼亚+精准+3/6。",
+          "targetCharId": "char_499_kaitou"
+        }
+      ],
+      "nativeStackingPower": "high",
+      "nativeStackingNote": "复奏+奥斯塔+伺夜+折光+安洁莉娜+荒芜拉普兰德+薇薇安娜构成双盟约高密度叠层网，整备区与场上同时滚层，上限极高且成型稳定。"
+    }
+  },
+  "levelingGuide": [
+    {
+      "targetLevel": 3,
+      "timing": "第3~4回合",
+      "upgradeCondition": "已有拉普兰德+复奏+奥斯塔，且血量健康（≥70）时升3本找伺夜与车尔尼。",
+      "holdOrRollCondition": "若复奏未到手或血量低于60，先2本刷新找复奏与奥斯塔，利用免费刷新稳血再升。"
+    },
+    {
+      "targetLevel": 4,
+      "timing": "第5~6回合",
+      "upgradeCondition": "复奏已上场/整备区，且至少有一张伺夜或折光，升4本找艾雅法拉、黑键与安洁莉娜。",
+      "holdOrRollCondition": "若血量低于50或关键叠层手未齐，先4本前小刷一轮补伺夜/折光，再升4本。"
+    },
+    {
+      "targetLevel": 5,
+      "timing": "第8~9回合",
+      "upgradeCondition": "已有艾雅法拉或黑键，且经济≥20，升5本找薇薇安娜与铃兰。",
+      "holdOrRollCondition": "若薇薇安娜未出且血量告急，可先5本小刷找薇薇安娜/铃兰稳血，再考虑上6。"
+    },
+    {
+      "targetLevel": 6,
+      "timing": "第11回合",
+      "upgradeCondition": "薇薇安娜已上场，且荒芜拉普兰德至少有一张，升6本冲精锐荒芜拉普兰德与魔王。",
+      "holdOrRollCondition": "若荒芜拉普兰德未出且经济不足，先6本用寻呼模块定向捞荒芜拉普兰德，再补魔王。"
+    }
+  ],
+  "stageDrafting": {
+    "midGame": {
+      "summary": "4本阶段以复奏+伺夜+折光+艾雅法拉+安洁莉娜为核心，利用刷新红利叠叙拉古与精准，车尔尼白嫖小鼓供后续转职。",
+      "onBoard": [
+        {
+          "charId": "char_4031_liesel",
+          "note": "整备区也生效，但上场可吃精准/奥术加成，优先精锐。",
+          "preferRank": "elite"
+        },
+        {
+          "charId": "char_427_vigil",
+          "note": "弱点伤害击倒双叠叙拉古与精准，中期主力。",
+          "preferRank": "elite"
+        },
+        {
+          "charId": "char_499_kaitou",
+          "note": "休整期结束叠莱塔尼亚+精准，与伺夜组成精准引擎。",
+          "preferRank": "elite"
+        },
+        {
+          "charId": "char_180_amgoat",
+          "note": "莱塔尼亚+奥术主C，每叠2层提升攻与技力回复。",
+          "preferRank": "elite"
+        },
+        {
+          "charId": "char_291_aglina",
+          "note": "按刷新次数叠层，中期经济与层数双收益。",
+          "preferRank": "normal"
+        }
+      ],
+      "onBench": [
+        {
+          "charId": "char_4047_pianst",
+          "note": "白嫖莱塔尼亚小鼓，供荒芜拉普兰德转职。",
+          "preferRank": "either"
+        },
+        {
+          "charId": "char_4026_vulpis",
+          "note": "获得时自身盟约+6，可被铃兰触发。",
+          "preferRank": "either"
+        },
+        {
+          "charId": "char_346_aosta",
+          "note": "白嫖免费刷新，整备区即可生效。",
+          "preferRank": "either"
+        }
+      ],
+      "keyEquips": [
+        "chess_item_4_09_e_a",
+        "chess_item_3_01_e_a"
+      ]
+    },
+    "lateGame": {
+      "summary": "5本阶段上薇薇安娜与铃兰，薇薇安娜全图抬高叠层上限，铃兰站忍冬/车尔尼身后白嫖层数或小鼓，同时准备荒芜拉普兰德转莱塔尼亚。",
+      "onBoard": [
+        {
+          "charId": "char_4098_vvana",
+          "note": "全图同盟约叠层上限+7/14，核心上限放大器。",
+          "preferRank": "elite"
+        },
+        {
+          "charId": "char_358_lisa",
+          "note": "站忍冬身后触发获得时，每回合白嫖+6/12叙拉古。",
+          "preferRank": "either"
+        },
+        {
+          "charId": "char_1038_whitw2",
+          "note": "精锐后击倒叠叙拉古并扩散，主C兼叠层核。",
+          "preferRank": "elite"
+        },
+        {
+          "charId": "char_180_amgoat",
+          "note": "莱塔尼亚+奥术主C，转叙拉古正装后吃双盟约。",
+          "preferRank": "elite"
+        },
+        {
+          "charId": "char_427_vigil",
+          "note": "持续双叠叙拉古与精准。",
+          "preferRank": "elite"
+        }
+      ],
+      "onBench": [
+        {
+          "charId": "char_4026_vulpis",
+          "note": "站铃兰身前被触发获得时，白嫖叙拉古层数。",
+          "preferRank": "either"
+        },
+        {
+          "charId": "char_4047_pianst",
+          "note": "继续白嫖小鼓，供荒芜拉普兰德转莱塔尼亚。",
+          "preferRank": "either"
+        },
+        {
+          "charId": "char_4031_liesel",
+          "note": "整备区触发首次刷新双叠，不占人口。",
+          "preferRank": "elite"
+        }
+      ],
+      "keyEquips": [
+        "chess_item_4_09_e_a",
+        "chess_item_3_01_e_a",
+        "chess_item_6_03_e_a"
+      ]
+    },
+    "bossFight": {
+      "summary": "关底补齐3奥术（反隐+减法抗）与3精准（全远程无视30%双抗），艾雅法拉+荒芜拉普兰德全屏清场，铃兰技能覆盖主C身前一格挂减速与脆弱。",
+      "onBoard": [
+        {
+          "charId": "char_1038_whitw2",
+          "note": "主C，精锐后全叙拉古击倒叠层，关底爆发核心。",
+          "preferRank": "elite"
+        },
+        {
+          "charId": "char_180_amgoat",
+          "note": "主C，莱塔尼亚+奥术法爆，转叙拉古正装吃双加成。",
+          "preferRank": "elite"
+        },
+        {
+          "charId": "char_4098_vvana",
+          "note": "上限放大器，同时提供奥术层数。",
+          "preferRank": "elite"
+        },
+        {
+          "charId": "char_358_lisa",
+          "note": "技能覆盖主C身前一格，挂减速与脆弱。",
+          "preferRank": "either"
+        },
+        {
+          "charId": "char_427_vigil",
+          "note": "精准引擎，弱点伤害补刀。",
+          "preferRank": "elite"
+        },
+        {
+          "charId": "char_499_kaitou",
+          "note": "补精准与莱塔尼亚层数。",
+          "preferRank": "elite"
+        }
+      ],
+      "onBench": [
+        {
+          "charId": "char_4031_liesel",
+          "note": "整备区触发首次刷新双叠，不占人口。",
+          "preferRank": "elite"
+        },
+        {
+          "charId": "char_4047_pianst",
+          "note": "小鼓供转职，关底前已转职可换其他。",
+          "preferRank": "either"
+        },
+        {
+          "charId": "char_4026_vulpis",
+          "note": "被铃兰触发获得时，补叙拉古层数。",
+          "preferRank": "either"
+        }
+      ],
+      "keyEquips": [
+        "chess_item_2_09_e_a",
+        "chess_item_6_03_e_a",
+        "chess_item_6_10_e_a"
+      ]
+    }
+  },
+  "stackingBreakdown": {
+    "nativeStackers": [
+      {
+        "charId": "char_4031_liesel",
+        "mechanism": "每回合首次主动刷新使叙拉古与莱塔尼亚+3/精锐+6，整备区也生效。",
+        "preferRank": "elite",
+        "role": "stacker",
+        "note": "双盟约桥梁，不占人口，必留。"
+      },
+      {
+        "charId": "char_427_vigil",
+        "mechanism": "弱点伤害击倒双叠叙拉古与精准（白+2/8，金+4/16）。",
+        "preferRank": "elite",
+        "role": "stacker",
+        "note": "精准引擎核心，中期主力。"
+      },
+      {
+        "charId": "char_1038_whitw2",
+        "mechanism": "精锐后击倒叠叙拉古并扩散给全体叙拉古（+4/40）。",
+        "preferRank": "elite",
+        "role": "stacker",
+        "note": "叙拉古层数主引擎，自带奥术吃薇薇安娜上限。"
+      },
+      {
+        "charId": "char_180_amgoat",
+        "mechanism": "莱塔尼亚与奥术每叠2层提升攻与技力回复。",
+        "preferRank": "elite",
+        "role": "stacker",
+        "note": "双户口主C，转叙拉古正装后吃双盟约。"
+      },
+      {
+        "charId": "char_499_kaitou",
+        "mechanism": "休整期结束使莱塔尼亚+精准+3/6。",
+        "preferRank": "elite",
+        "role": "stacker",
+        "note": "精准引擎副手，与伺夜配合。"
+      }
+    ],
+    "supportAmplifiers": [
+      {
+        "charId": "char_4098_vvana",
+        "mechanism": "全图同盟约干员叠层上限+7/精锐+14。",
+        "preferRank": "elite",
+        "role": "cap_mult",
+        "note": "直接抬高荒芜拉普兰德与黑键上限，必上。"
+      },
+      {
+        "charId": "char_358_lisa",
+        "mechanism": "进入休整期触发身前一格干员获得时效果。",
+        "preferRank": "either",
+        "role": "grant_stacker",
+        "note": "站忍冬身后白嫖+6/12叙拉古，或站车尔尼身后白嫖小鼓。"
+      },
+      {
+        "charId": "char_202_demkni",
+        "mechanism": "站休整期结束时特质干员身后复制其特质。",
+        "preferRank": "either",
+        "role": "cap_mult",
+        "note": "站折光身后额外触发一次莱塔尼亚+精准+3/6。"
+      }
+    ],
+    "borrowedStackers": [
+      {
+        "charId": "char_4027_heyak",
+        "mechanism": "每次开技能使自身已激活盟约+4（每场至多8）。",
+        "preferRank": "either",
+        "role": "borrowed_stacker",
+        "borrowWindow": "4~5本过渡期，缺伺夜或折光时临时补精准/奥术层数。",
+        "replaceNote": "伺夜或折光到位后立即替换，不占终局人口。"
+      },
+      {
+        "charId": "char_4055_bgsnow",
+        "mechanism": "每次开技能使萨尔贡+精准+4（每回合至多16）。",
+        "preferRank": "either",
+        "role": "borrowed_stacker",
+        "borrowWindow": "5本缺精准层数时临时借用，补精准并过渡。",
+        "replaceNote": "精准层数达标或伺夜精锐后替换为薇薇安娜/铃兰。"
+      }
+    ]
+  },
+  "terminalBreakdown": {
+    "nativeTerminals": [
+      {
+        "charId": "char_1038_whitw2",
+        "note": "精锐后全叙拉古击倒叠层，转莱塔尼亚小鼓吃双盟约，关底主C。",
+        "preferRank": "elite",
+        "role": "main_carry",
+        "keyEquips": [
+          "chess_item_4_09_e_a",
+          "chess_item_6_10_e_a"
+        ]
+      },
+      {
+        "charId": "char_180_amgoat",
+        "note": "莱塔尼亚+奥术法爆主C，转叙拉古正装吃双盟约，与荒芜拉普兰德双核。",
+        "preferRank": "elite",
+        "role": "main_carry",
+        "keyEquips": [
+          "chess_item_3_01_e_a",
+          "chess_item_6_03_e_a"
+        ]
+      },
+      {
+        "charId": "char_4098_vvana",
+        "note": "上限放大器兼副C，提供奥术层数与全图上限。",
+        "preferRank": "elite",
+        "role": "sub_carry",
+        "keyEquips": [
+          "chess_item_6_08_e_a"
+        ]
+      }
+    ],
+    "transferTerminals": [
+      {
+        "charId": "char_1038_whitw2",
+        "equipId": "chess_item_4_09_e_a",
+        "targetBondId": "lethaniaShip",
+        "requiresIsomer": false,
+        "note": "荒芜拉普兰德转莱塔尼亚小鼓，同时吃叙拉古与莱塔尼亚双盟约，并享受薇薇安娜上限加成。",
+        "preferRank": "elite",
+        "role": "transfer_carry",
+        "keyEquips": [
+          "chess_item_6_10_e_a"
+        ]
+      },
+      {
+        "charId": "char_180_amgoat",
+        "equipId": "chess_item_3_01_e_a",
+        "targetBondId": "siracusaShip",
+        "requiresIsomer": false,
+        "note": "艾雅法拉转叙拉古正装，同时吃莱塔尼亚与叙拉古双盟约，与荒芜拉普兰德形成双核闭环。",
+        "preferRank": "elite",
+        "role": "transfer_carry",
+        "keyEquips": [
+          "chess_item_6_03_e_a"
+        ]
+      }
+    ]
+  }
 }

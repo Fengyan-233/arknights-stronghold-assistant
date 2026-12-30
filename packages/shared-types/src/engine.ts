@@ -7,9 +7,11 @@ import type {
   EquipDef,
   GarrisonDef,
   GarrisonStackKind,
+  HeuristicCategory,
   MechanicsConfig,
   MultiCapMultMode,
   StrongholdBundle,
+  TacticalHeuristic,
   UnitDef,
   UnitTier,
   VerificationStatus,
@@ -502,8 +504,37 @@ export interface ReverseSearchResult {
 }
 
 // ============================================================================
-// 5. Recommendation Engine Types (§4.5)
+// 5. Recommendation Engine Types (§4.5 - 2-Axis Practical Evaluation)
 // ============================================================================
+
+export type PracticalRatingTier = 'S' | 'A' | 'B' | 'C';
+export type RecommendSortMode = 'balanced' | 'formation' | 'ceiling';
+
+export interface PracticalSignal {
+  label: string;
+  kind: 'positive' | 'neutral' | 'negative' | 'banned';
+  detail?: string;
+  entityId?: string;
+}
+
+export interface DimensionEvalResult {
+  tier: PracticalRatingTier;
+  score: number;
+  summary: string;
+  signals: PracticalSignal[];
+}
+
+export interface PracticalArchetypeEval {
+  formation: DimensionEvalResult;
+  ceiling: DimensionEvalResult;
+  balancedScore: number;
+  econPluginsAlive: string[];
+  econPluginsBanned: string[];
+  universalStackersAlive: string[];
+  universalStackersBanned: string[];
+  supportAmplifiersAlive: string[];
+  supportAmplifiersBanned: string[];
+}
 
 export interface RecommendInput {
   bundle: StrongholdBundle;
@@ -511,6 +542,7 @@ export interface RecommendInput {
   modeId?: string;
   bannedBondIds?: string[];
   shopLevelL?: UnitTier;
+  sortBy?: RecommendSortMode;
   includeTheorycrafted?: boolean;
   includeNeedsReview?: boolean;
   includeDeprecated?: boolean;
@@ -540,6 +572,12 @@ export interface RecommendedArchetypeResult {
   card: ArchetypeCard;
   status: 'playable' | 'blocked';
   verificationBadge: VerificationStatus;
+  practical: PracticalArchetypeEval;
+  /**
+   * @deprecated Use `practical` (2-axis formation & ceiling evaluation).
+   * Kept populated for backward compatibility; `finalScore` is driven by
+   * `practical.balancedScore * governanceMultiplier`.
+   */
   score: ArchetypeScoreBreakdown;
   missingBonds: string[];
   missingUnits: string[];
@@ -556,4 +594,68 @@ export interface RecommendResult {
     title: string;
     reason: 'theorycrafted_filtered' | 'needs_review_filtered' | 'deprecated_filtered';
   }>;
+}
+
+// ============================================================================
+// 6. Tactical Heuristics Recall Engine Types
+// ============================================================================
+
+export interface HeuristicRecallInput {
+  bundle: StrongholdBundle;
+  banResult: BanSimulationResult;
+  archetypeId?: string;
+  focusBondIds?: string[];
+  focusUnitIds?: string[];
+  categories?: HeuristicCategory[];
+  stage?: TacticalHeuristic['stage'];
+  userHeuristics?: TacticalHeuristic[];
+  maxResults?: number;
+  verifiedOnly?: boolean;
+}
+
+export interface RecalledHeuristicEntry {
+  heuristic: TacticalHeuristic;
+  relevanceScore: number;
+  matchedReasons: string[];
+}
+
+export interface HeuristicRecallResult {
+  items: RecalledHeuristicEntry[];
+  heuristics: TacticalHeuristic[];
+  totalCandidates: number;
+  filteredByBanCount: number;
+  filteredOutByBanIds: string[];
+}
+
+// ============================================================================
+// 7. Bond Effect Formula & Unit Mechanics Compatibility Types (W2-ext)
+// ============================================================================
+
+export interface BondEvaluatedParam {
+  index: number;
+  base: number;
+  perStack: number;
+  valueAtStacks: number;
+  format?: string;
+  formulaText: string;
+  valueText: string;
+}
+
+export interface BondFormulaEvaluationResult {
+  bondId: string;
+  bondName: string;
+  noStack: boolean;
+  stacks: number;
+  formulaSummary: string;
+  renderedAtStacks: string;
+  params: BondEvaluatedParam[];
+  milestones: string[];
+}
+
+export interface UnitMechanicsCompatibility {
+  triggerTimings: string[];
+  canReceiveCapMult: boolean;
+  canBeCopiedBySaria: boolean;
+  canReceiveAmiyaPierce: boolean;
+  stackingSubjectNote: string;
 }

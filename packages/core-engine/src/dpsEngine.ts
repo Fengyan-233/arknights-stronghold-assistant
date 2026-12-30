@@ -1,3 +1,4 @@
+import { MAX_BOND_STACKS } from './bondFormulaEngine.js';
 import type {
   BondDef,
   DpsCalculationInput,
@@ -133,7 +134,7 @@ export function calculateDps(input: DpsCalculationInput): DpsCalculationResult {
     const bondDef = bondMap.get(bondEntry.bondId);
     const bb = bondEntry.blackboard ?? bondDef?.buffBlackboard ?? {};
     const label = bondEntry.bondName ?? bondDef?.name ?? bondEntry.bondId;
-    const stacks = Math.max(0, bondEntry.stacks);
+    const stacks = Math.min(MAX_BOND_STACKS, Math.max(0, bondEntry.stacks));
 
     // ATK scaling: (atk_base | base_atk) + stacks * atk_per_stack
     const atkBaseVal = bb['atk_base'] ?? bb['base_atk'];

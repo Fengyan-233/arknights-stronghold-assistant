@@ -11,7 +11,7 @@ from typing import Any
 
 import yaml
 
-from .paths import ARCHETYPES_DIR, DIST_DIR, OVERRIDES_DIR, SNAPSHOTS_DIR
+from .paths import ARCHETYPES_DIR, DIST_DIR, HEURISTICS_PATH, OVERRIDES_DIR, SNAPSHOTS_DIR
 
 TAG_RE = re.compile(r"<(?:[@$/][^>]*)>")
 PLACEHOLDER_RE = re.compile(r"\{(\d+)(?::([^}]+))?\}")
@@ -211,7 +211,38 @@ def build_bonds(
 
         bb = parse_numeric_bb_from_buffs(effect_buff_dict.get(effect_id))
         effect_desc = (effect_info_dict.get(effect_id) or {}).get("effectDesc")
+        raw_template = strip_rich_tags(effect_desc or raw.get("desc") or "")
         desc_rendered = render_bond_desc(effect_desc, raw.get("desc"), edp, bb)
+
+        # Extract exact placeholder formats from template (e.g. {0:0%}, {1:0.0%}, {2:0})
+        fmt_by_idx: dict[int, str] = {}
+        for m in PLACEHOLDER_RE.finditer(raw_template):
+            p_idx = int(m.group(1))
+            if m.group(2) and p_idx not in fmt_by_idx:
+                fmt_by_idx[p_idx] = m.group(2)
+
+        raw_param_infos = edp.get("descParamInfos") or []
+        effect_params: list[dict[str, Any]] = []
+        for p_idx, p_info in enumerate(raw_param_infos):
+            base_key = p_info.get("descParamBase")
+            per_key = p_info.get("descParamPerStack")
+            base_val = float(bb.get(base_key, 0.0)) if base_key else 0.0
+            per_val = float(bb.get(per_key, 0.0)) if per_key else 0.0
+            p_entry: dict[str, Any] = {
+                "index": p_idx,
+                "base": base_val,
+                "perStack": per_val,
+            }
+            if p_idx in fmt_by_idx:
+                p_entry["format"] = fmt_by_idx[p_idx]
+            if base_key:
+                p_entry["baseKey"] = str(base_key)
+            if per_key:
+                p_entry["perStackKey"] = str(per_key)
+            max_raw = p_info.get("descParamMax")
+            if isinstance(max_raw, (int, float)) and float(max_raw) > 0:
+                p_entry["maxValue"] = float(max_raw)
+            effect_params.append(p_entry)
 
         bond_obj: dict[str, Any] = {
             "bondId": bond_id,
@@ -226,6 +257,8 @@ def build_bonds(
             "weight": int(raw.get("weight") or 0),
             "buffBlackboard": bb,
             "descRendered": desc_rendered,
+            "effectTemplate": raw_template,
+            "effectParams": effect_params,
         }
         if bond_id in transfer_equips:
             bond_obj["transferEquipId"] = transfer_equips[bond_id][1]
@@ -826,12 +859,134 @@ def load_archetypes(
     return cards
 
 
+VALID_HEURISTIC_CATEGORIES = {
+    "borrowed_stacker",
+    "cross_bond_aim",
+    "economy_plugin",
+    "transfer_terminal",
+    "anti_pitfall",
+    "pivot_rule",
+}
+VALID_HEURISTIC_STAGES = {"early", "mid", "late", "boss", "any"}
+VALID_HEURISTIC_ORIGINS = {"manual", "community_extracted", "ai_discovered"}
+
+
+def load_and_validate_heuristics(
+    heuristics_path: Path | None,
+    *,
+    valid_char_ids: set[str],
+    valid_bond_ids: set[str],
+    valid_archetype_ids: set[str],
+) -> list[dict[str, Any]]:
+    """Load data/knowledge/heuristics.yaml and strictly validate all referenced IDs.
+
+    Raises ValueError immediately if any charId, bondId, or archetypeId does not exist
+    in the built bundle.
+    """
+    if heuristics_path is None or not Path(heuristics_path).exists():
+        return []
+
+    raw = yaml.safe_load(Path(heuristics_path).read_text(encoding="utf-8"))
+    if raw is None:
+        return []
+
+    entries = raw.get("heuristics") if isinstance(raw, dict) else raw
+    if not isinstance(entries, list):
+        raise ValueError(f"Invalid heuristics YAML structure in {heuristics_path}: expected list")
+
+    validated: list[dict[str, Any]] = []
+    seen_ids: set[str] = set()
+
+    for idx, item in enumerate(entries):
+        if not isinstance(item, dict):
+            raise ValueError(f"Heuristic entry #{idx} must be a mapping")
+
+        hid = str(item.get("id") or "").strip()
+        if not hid:
+            raise ValueError(f"Heuristic entry #{idx} missing required 'id'")
+        if hid in seen_ids:
+            raise ValueError(f"Duplicate heuristic id: {hid}")
+        seen_ids.add(hid)
+
+        category = str(item.get("category") or "").strip()
+        if category not in VALID_HEURISTIC_CATEGORIES:
+            raise ValueError(f"Heuristic '{hid}' has invalid category: {category!r}")
+
+        stage = str(item.get("stage") or "any").strip()
+        if stage not in VALID_HEURISTIC_STAGES:
+            raise ValueError(f"Heuristic '{hid}' has invalid stage: {stage!r}")
+
+        origin = str(item.get("origin") or "manual").strip()
+        if origin not in VALID_HEURISTIC_ORIGINS:
+            raise ValueError(f"Heuristic '{hid}' has invalid origin: {origin!r}")
+
+        title = str(item.get("title") or "").strip()
+        summary = str(item.get("summary") or "").strip()
+        detail = str(item.get("detail") or "").strip()
+        if not title or not summary or not detail:
+            raise ValueError(f"Heuristic '{hid}' must have non-empty title, summary, and detail")
+
+        def _str_list(field: str) -> list[str]:
+            val = item.get(field) or []
+            if not isinstance(val, list):
+                raise ValueError(f"Heuristic '{hid}' field '{field}' must be a list")
+            return [str(x).strip() for x in val if str(x).strip()]
+
+        req_units = _str_list("requiredAliveUnits")
+        req_bonds = _str_list("requiredAliveBonds")
+        rel_units = _str_list("relatedUnitIds")
+        rel_bonds = _str_list("relatedBondIds")
+        app_archs = _str_list("applicableArchetypeIds")
+
+        for uid in (*req_units, *rel_units):
+            if uid not in valid_char_ids:
+                raise ValueError(
+                    f"Heuristic '{hid}' references unknown charId/chessId: {uid!r}"
+                )
+        for bid in (*req_bonds, *rel_bonds):
+            if bid not in valid_bond_ids:
+                raise ValueError(
+                    f"Heuristic '{hid}' references unknown bondId: {bid!r}"
+                )
+        for aid in app_archs:
+            if aid not in valid_archetype_ids:
+                raise ValueError(
+                    f"Heuristic '{hid}' references unknown archetypeId: {aid!r}"
+                )
+
+        normalized: dict[str, Any] = {
+            "id": hid,
+            "category": category,
+            "title": title,
+            "summary": summary,
+            "detail": detail,
+            "requiredAliveUnits": req_units,
+            "requiredAliveBonds": req_bonds,
+            "relatedUnitIds": rel_units,
+            "relatedBondIds": rel_bonds,
+            "applicableArchetypeIds": app_archs,
+            "stage": stage,
+            "origin": origin,
+            "verified": bool(item.get("verified", False)),
+        }
+        if item.get("sourceNote"):
+            normalized["sourceNote"] = str(item["sourceNote"]).strip()
+
+        validated.append(normalized)
+
+    return validated
+
+
+_DEFAULT_HEURISTICS: object = object()
+
+
 def build_bundle(
     snapshot_dir: Path | None = None,
     overrides_dir: Path = OVERRIDES_DIR,
     dist_dir: Path = DIST_DIR,
     archetypes_dir: Path = ARCHETYPES_DIR,
     include_drafts: bool = True,
+    heuristics_path: Path | None | object = _DEFAULT_HEURISTICS,
 ) -> tuple[Path, Path]:
     """Build data/dist/bundle.json and data/dist/manifest.json from a snapshot.
 
@@ -864,6 +1019,27 @@ def build_bundle(
         archetypes_dir=archetypes_dir,
     )
 
+    if heuristics_path is _DEFAULT_HEURISTICS:
+        resolved_heuristics_path: Path | None = (
+            HEURISTICS_PATH
+            if Path(archetypes_dir).resolve() == ARCHETYPES_DIR.resolve()
+            else None
+        )
+    else:
+        resolved_heuristics_path = (
+            Path(heuristics_path) if isinstance(heuristics_path, (str, Path)) else None
+        )
+
+    valid_char_ids = {str(u["charId"]) for u in units} | {str(u["chessId"]) for u in units}
+    valid_bond_ids = {str(b["bondId"]) for b in bonds}
+    valid_archetype_ids = {str(a["archetypeId"]) for a in archetypes}
+    heuristics = load_and_validate_heuristics(
+        resolved_heuristics_path,
+        valid_char_ids=valid_char_ids,
+        valid_bond_ids=valid_bond_ids,
+        valid_archetype_ids=valid_archetype_ids,
+    )
+
     mechanics_config = dict(mechanics_overrides.get("mechanics_config") or {})
     patch_meta = (
         (mechanics_overrides.get("patch_meta") or {})
@@ -881,6 +1057,7 @@ def build_bundle(
         "strategies": strategies,
         "archetypes": archetypes,
         "transitionModules": [],
+        "heuristics": heuristics,
         "mechanicsConfig": mechanics_config,
     }
     body_sha256 = hashlib.sha256(

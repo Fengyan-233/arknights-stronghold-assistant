@@ -1,6 +1,6 @@
 {
   "archetypeId": "kjerag_freeze_control",
-  "title": "谢拉格灵知初雪冻结永控流",
+  "title": "谢拉格 · 精准 · 灵巧",
   "origin": "community_extracted",
   "verificationStatus": "verified",
   "relatedArchetypeIds": [
@@ -275,5 +275,389 @@
         "06:28"
       ]
     }
-  ]
+  ],
+  "practicalEval": {
+    "economy": {
+      "nativeEconUnits": [
+        "char_199_yak",
+        "char_4013_kjera",
+        "char_206_gnosis",
+        "char_4211_snhunt"
+      ],
+      "nativeEconBonds": [
+        "kjeragShip"
+      ],
+      "econDescription": "谢拉格本家经济以角峰买卖循环（每次触发升级至多+8谢）、耶拉白嫖不融冰、灵知获得时特刷定向检索为核心，雪猎获得时+4/+8谢精准提供早期层数。整体经济自洽但缺乏直接产钱手段，需依赖远见/奇迹/投资人外挂补足刷新与资金。",
+      "econSlotFlexibility": "medium",
+      "recommendedEconPlugins": [
+        "visiShip",
+        "miraShip",
+        "investShip"
+      ]
+    },
+    "ceiling": {
+      "universalStackers": [
+        {
+          "charId": "char_1046_sbell2",
+          "utilization": "full",
+          "note": "5阶冻结叠层引擎，攻击范围内每名敌人进入冻结使谢拉格+1/24（精锐+2/48），吃凛御银灰上限加成后单波暴涨"
+        },
+        {
+          "charId": "char_174_slbell",
+          "utilization": "full",
+          "note": "3阶冻结叠层与迅捷枢纽，攻击范围叠加极光/耶拉/不融冰寒冷持续产出谢拉格层数"
+        },
+        {
+          "charId": "char_4211_snhunt",
+          "utilization": "full",
+          "note": "2阶谢拉格+精准双叠核心，精锐获得时谢/精准+8，低本打Boss主C"
+        },
+        {
+          "charId": "char_332_archet",
+          "utilization": "partial",
+          "note": "3阶精准休整期叠层手，站初雪或雪猎身后在进入休整期时同步为双人已激活盟约+3/精锐+6"
+        }
+      ],
+      "supportAmplifiers": [
+        {
+          "charId": "char_1045_svash2",
+          "note": "凛御银灰站圣聆初雪身后，自身及身前一格谢拉格/灵巧叠层上限+75%/精锐+150%",
+          "targetCharId": "char_1046_sbell2"
+        },
+        {
+          "charId": "char_171_bldsk",
+          "note": "白华法琳站雪猎身后，战斗开始时赋予开启技能时叠层+1（每回合至多7层）特质",
+          "targetCharId": "char_4211_snhunt"
+        },
+        {
+          "charId": "char_002_amiya",
+          "note": "阿米娅站圣聆初雪身后，每次提升层数额外+1（不受上限影响），与白华法琳配合放大冻结叠层",
+          "targetCharId": "char_1046_sbell2"
+        }
+      ],
+      "nativeStackingPower": "high",
+      "nativeStackingNote": "谢拉格本家拥有初雪/圣聆初雪双冻结叠层引擎、雪猎双盟约叠层、灵知定向检索与极光/耶拉寒冷源，配合凛御银灰上限乘区与白华法琳/阿米娅增幅，原生叠层上限极高且不依赖外借叠层手。"
+    }
+  },
+  "levelingGuide": [
+    {
+      "targetLevel": 3,
+      "timing": "第3~4回合",
+      "upgradeCondition": "已有角峰+雪猎+初雪/极光基础骨架且血量健康（≥70），可升3本搜耶拉与空弦",
+      "holdOrRollCondition": "若角峰未精锐或雪猎层数偏低，可卡2本多搜一轮角峰/雪猎再升"
+    },
+    {
+      "targetLevel": 4,
+      "timing": "第5~6回合",
+      "upgradeCondition": "3本已有初雪+极光+耶拉，且资金≥8可升4本找灵知与白华法琳",
+      "holdOrRollCondition": "若血量低于50或灵知未出，可卡4本多搜一轮灵知/白华法琳再考虑升5"
+    },
+    {
+      "targetLevel": 5,
+      "timing": "第8~10回合",
+      "upgradeCondition": "灵知已上场且谢拉格层数≥80，升5本找凛御银灰与圣聆初雪",
+      "holdOrRollCondition": "若圣聆初雪或凛御银灰未出，可卡5本用寻呼模块/通讯机定向检索，暂不升6"
+    },
+    {
+      "targetLevel": 6,
+      "timing": "第11~13回合",
+      "upgradeCondition": "圣聆初雪+凛御银灰已成型且血量≥40，升6本补蕾缪安配不融冰转谢拉格或锏补终局输出",
+      "holdOrRollCondition": "若血量低于30或核心未齐，放弃升6，卡5本补强现有阵容"
+    }
+  ],
+  "stageDrafting": {
+    "midGame": {
+      "summary": "4本阶段以灵知+初雪+极光+耶拉为核心，铺冻结永控并叠谢拉格层数，雪猎站初雪身后双叠，空弦站初雪身后休整期同步叠层。",
+      "onBoard": [
+        {
+          "charId": "char_206_gnosis",
+          "note": "4本核心，提供群冻与冻结脆弱，获得时特刷谢拉格",
+          "preferRank": "elite"
+        },
+        {
+          "charId": "char_174_slbell",
+          "note": "冻结叠层枢纽，站主怪路线覆盖极光/灵知接敌点",
+          "preferRank": "elite"
+        },
+        {
+          "charId": "char_422_aurora",
+          "note": "对每名敌人首次伤害挂4秒寒冷，为初雪提供冻结计数",
+          "preferRank": "normal"
+        },
+        {
+          "charId": "char_4211_snhunt",
+          "note": "谢拉格+精准双叠兼输出，站初雪身后",
+          "preferRank": "elite"
+        },
+        {
+          "charId": "char_4013_kjera",
+          "note": "获得时白嫖不融冰，可站场提供寒冷源",
+          "preferRank": "normal"
+        }
+      ],
+      "onBench": [
+        {
+          "charId": "char_332_archet",
+          "note": "站初雪身后，休整期同步叠谢拉格+精准",
+          "preferRank": "elite"
+        },
+        {
+          "charId": "char_199_yak",
+          "note": "买卖循环叠谢拉格层数，整备区待命",
+          "preferRank": "either"
+        },
+        {
+          "charId": "char_171_bldsk",
+          "note": "白华法琳留胚，待雪猎/圣聆初雪上场后站身后",
+          "preferRank": "normal"
+        }
+      ],
+      "keyEquips": [
+        "chess_item_4_10_e_a",
+        "chess_item_3_02_e_a",
+        "chess_item_2_10_e_a"
+      ]
+    },
+    "lateGame": {
+      "summary": "5本阶段补凛御银灰与圣聆初雪，形成双冻结叠层引擎+上限乘区，白华法琳/阿米娅站圣聆初雪身后放大层数，雪猎+蕾缪安3精准破甲输出。",
+      "onBoard": [
+        {
+          "charId": "char_1046_sbell2",
+          "note": "5阶冻结叠层主引擎，站主怪路线覆盖冻结计数",
+          "preferRank": "elite"
+        },
+        {
+          "charId": "char_1045_svash2",
+          "note": "站圣聆初雪身后，提供谢拉格/灵巧叠层上限+75%/精锐+150%",
+          "preferRank": "elite"
+        },
+        {
+          "charId": "char_206_gnosis",
+          "note": "永控核心，群冻+冻结脆弱",
+          "preferRank": "elite"
+        },
+        {
+          "charId": "char_174_slbell",
+          "note": "副冻结叠层枢纽，覆盖极光/耶拉寒冷源",
+          "preferRank": "elite"
+        },
+        {
+          "charId": "char_4211_snhunt",
+          "note": "3精准破甲主C，站白华法琳身前",
+          "preferRank": "elite"
+        },
+        {
+          "charId": "char_422_aurora",
+          "note": "寒冷源，为双初雪提供冻结计数",
+          "preferRank": "normal"
+        }
+      ],
+      "onBench": [
+        {
+          "charId": "char_171_bldsk",
+          "note": "白华法琳站雪猎身后，赋予开启技能叠层+1特质",
+          "preferRank": "normal"
+        },
+        {
+          "charId": "char_002_amiya",
+          "note": "阿米娅站圣聆初雪身后，每次叠层额外+1",
+          "preferRank": "normal"
+        },
+        {
+          "charId": "char_332_archet",
+          "note": "休整期同步叠谢拉格+精准",
+          "preferRank": "elite"
+        }
+      ],
+      "keyEquips": [
+        "chess_item_4_10_e_a",
+        "chess_item_6_05_e_a",
+        "chess_item_6_03_e_a"
+      ]
+    },
+    "bossFight": {
+      "summary": "Boss战给灵知或圣聆初雪装配驱逐者防暴装备实现全程罚站；免冻/隐匿Boss依靠雪猎+蕾缪安3精准破甲与灵知脆弱强行灌死，凛御银灰站圣聆初雪身后拉满上限。",
+      "onBoard": [
+        {
+          "charId": "char_1046_sbell2",
+          "note": "主叠层兼副C，站Boss行进路线覆盖冻结计数",
+          "preferRank": "elite"
+        },
+        {
+          "charId": "char_1045_svash2",
+          "note": "站圣聆初雪身后，上限乘区拉满",
+          "preferRank": "elite"
+        },
+        {
+          "charId": "char_206_gnosis",
+          "note": "装配驱逐者防暴装备，群冻+冻结脆弱+传染冻结",
+          "preferRank": "elite"
+        },
+        {
+          "charId": "char_4211_snhunt",
+          "note": "3精准破甲主C，站白华法琳身前",
+          "preferRank": "elite"
+        },
+        {
+          "charId": "char_4193_lemuen",
+          "note": "6本终局主C，配不融冰转谢拉格，3精准破甲灌伤害",
+          "preferRank": "elite"
+        },
+        {
+          "charId": "char_174_slbell",
+          "note": "副冻结叠层，覆盖Boss路线",
+          "preferRank": "elite"
+        }
+      ],
+      "onBench": [
+        {
+          "charId": "char_171_bldsk",
+          "note": "白华法琳站雪猎身后",
+          "preferRank": "normal"
+        },
+        {
+          "charId": "char_002_amiya",
+          "note": "阿米娅站圣聆初雪身后",
+          "preferRank": "normal"
+        },
+        {
+          "charId": "char_332_archet",
+          "note": "休整期同步叠层",
+          "preferRank": "elite"
+        }
+      ],
+      "keyEquips": [
+        "chess_item_6_05_e_a",
+        "chess_item_4_10_e_a",
+        "chess_item_6_03_e_a"
+      ]
+    }
+  },
+  "stackingBreakdown": {
+    "nativeStackers": [
+      {
+        "charId": "char_1046_sbell2",
+        "mechanism": "攻击范围内每有一名敌人进入冻结使谢拉格+1/24（精锐+2/48）",
+        "preferRank": "elite",
+        "role": "stacker",
+        "note": "5阶核心冻结叠层引擎，吃凛御银灰上限加成后单波暴涨"
+      },
+      {
+        "charId": "char_174_slbell",
+        "mechanism": "攻击范围内每有一名敌人进入冻结使谢拉格+1（每回合至多16层）",
+        "preferRank": "elite",
+        "role": "stacker",
+        "note": "3阶冻结叠层与迅捷枢纽，覆盖极光/耶拉/不融冰寒冷源"
+      },
+      {
+        "charId": "char_4211_snhunt",
+        "mechanism": "获得时谢拉格+精准+4（精锐+8）",
+        "preferRank": "elite",
+        "role": "stacker",
+        "note": "2阶双盟约叠层核心兼低本打Boss主C"
+      },
+      {
+        "charId": "char_332_archet",
+        "mechanism": "进入休整期时使自身及身前一格干员已激活盟约+3（精锐+6）",
+        "preferRank": "elite",
+        "role": "stacker",
+        "note": "3阶精准休整期叠层手，站初雪或雪猎身后同步叠层"
+      }
+    ],
+    "supportAmplifiers": [
+      {
+        "charId": "char_1045_svash2",
+        "mechanism": "自身及身前一格谢拉格/灵巧叠层上限+75%/精锐+150%",
+        "preferRank": "elite",
+        "role": "cap_mult",
+        "note": "站圣聆初雪身后，上限乘区核心"
+      },
+      {
+        "charId": "char_171_bldsk",
+        "mechanism": "战斗开始时使身前一格干员获得开启技能时叠层+1（每回合至多7层）特质",
+        "preferRank": "normal",
+        "role": "cap_mult",
+        "note": "白华法琳站雪猎身后，优于金华法琳"
+      },
+      {
+        "charId": "char_002_amiya",
+        "mechanism": "身前一格干员提升盟约层数时每次额外+1（不受上限影响）",
+        "preferRank": "normal",
+        "role": "cap_mult",
+        "note": "站圣聆初雪身后，与白华法琳配合放大冻结叠层"
+      }
+    ],
+    "borrowedStackers": [
+      {
+        "charId": "char_4027_heyak",
+        "mechanism": "每次开启技能时使自身已激活盟约层数+4（每场至多8层）",
+        "preferRank": "either",
+        "role": "borrowed_stacker",
+        "borrowWindow": "第4~7回合，灵知/圣聆初雪未成型前过渡叠谢拉格",
+        "replaceNote": "圣聆初雪或凛御银灰上场后替换下场"
+      },
+      {
+        "charId": "char_4058_pepe",
+        "mechanism": "周围八格每有一名敌人或干员进入沉睡或眩晕时使自身及身后一格已激活盟约+1",
+        "preferRank": "either",
+        "role": "borrowed_stacker",
+        "borrowWindow": "第5~8回合，配合灵知群冻触发眩晕/沉睡叠层",
+        "replaceNote": "圣聆初雪成型后替换，佩佩转灵巧或谢拉格可留作副叠层"
+      },
+      {
+        "charId": "char_485_pallas",
+        "mechanism": "休整期结束时使自身及身前一格干员已激活盟约+9",
+        "preferRank": "either",
+        "role": "borrowed_stacker",
+        "borrowWindow": "第6~9回合，休整期无条件稳叠谢拉格",
+        "replaceNote": "凛御银灰或圣聆初雪上场后替换"
+      }
+    ]
+  },
+  "terminalBreakdown": {
+    "nativeTerminals": [
+      {
+        "charId": "char_4211_snhunt",
+        "note": "3精准无视30%双抗+谢拉格寒冷增伤，低本打Boss主C",
+        "preferRank": "elite",
+        "role": "main_carry",
+        "keyEquips": [
+          "chess_item_3_02_e_a",
+          "chess_item_6_08_e_a"
+        ]
+      },
+      {
+        "charId": "char_1046_sbell2",
+        "note": "冻结叠层兼副C，装配驱逐者防暴装备实现全程罚站",
+        "preferRank": "elite",
+        "role": "sub_carry",
+        "keyEquips": [
+          "chess_item_6_05_e_a"
+        ]
+      },
+      {
+        "charId": "char_206_gnosis",
+        "note": "永控核心，群冻+冻结脆弱+传染冻结",
+        "preferRank": "elite",
+        "role": "sub_carry",
+        "keyEquips": [
+          "chess_item_6_05_e_a"
+        ]
+      }
+    ],
+    "transferTerminals": [
+      {
+        "charId": "char_4193_lemuen",
+        "equipId": "chess_item_4_10_e_a",
+        "targetBondId": "kjeragShip",
+        "requiresIsomer": true,
+        "note": "6本终局主C，配不融冰转谢拉格，3精准破甲灌伤害，需变形同构体补谢拉格层数",
+        "preferRank": "elite",
+        "role": "transfer_carry",
+        "keyEquips": [
+          "chess_item_6_08_e_a"
+        ]
+      }
+    ]
+  }
 }

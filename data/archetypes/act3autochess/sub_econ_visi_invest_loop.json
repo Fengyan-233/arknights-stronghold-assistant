@@ -1,6 +1,6 @@
 {
   "archetypeId": "sub_econ_visi_invest_loop",
-  "title": "远见+投资人+奇迹 跨阵营经济倒转流",
+  "title": "远见 · 投资人 · 奇迹",
   "origin": "community_extracted",
   "verificationStatus": "verified",
   "relatedArchetypeIds": [
@@ -325,5 +325,291 @@
         "01:20"
       ]
     }
-  ]
+  ],
+  "practicalEval": {
+    "economy": {
+      "nativeEconUnits": [],
+      "nativeEconBonds": [],
+      "econDescription": "",
+      "econSlotFlexibility": "medium",
+      "recommendedEconPlugins": []
+    },
+    "ceiling": {
+      "universalStackers": [],
+      "supportAmplifiers": [],
+      "nativeStackingPower": "medium",
+      "nativeStackingNote": ""
+    }
+  },
+  "levelingGuide": [
+    {
+      "targetLevel": 2,
+      "timing": "1~7回合",
+      "upgradeCondition": "",
+      "holdOrRollCondition": ""
+    },
+    {
+      "targetLevel": 4,
+      "timing": "8~9回合",
+      "upgradeCondition": "",
+      "holdOrRollCondition": ""
+    },
+    {
+      "targetLevel": 5,
+      "timing": "10~13回合",
+      "upgradeCondition": "",
+      "holdOrRollCondition": ""
+    },
+    {
+      "targetLevel": 6,
+      "timing": "14回合后",
+      "upgradeCondition": "",
+      "holdOrRollCondition": ""
+    }
+  ],
+  "stageDrafting": {
+    "midGame": {
+      "summary": "二本慢蹲凑对子，抓锡人渡桥云迹星极星源，零核心激活三投资人，稳血攒奇迹层。",
+      "onBoard": [
+        {
+          "charId": "char_4151_tinman",
+          "note": "投资人核心，获得时投资人+4，零核心凑3投资人。",
+          "preferRank": "either"
+        },
+        {
+          "charId": "char_4147_mitm",
+          "note": "远见锚点，获得时远见+2，休整结束给自身及前一格叠层。",
+          "preferRank": "either"
+        },
+        {
+          "charId": "char_4165_ctrail",
+          "note": "奇迹启动核心，开技叠已激活盟约+3/精锐+6，双金冲100层。",
+          "preferRank": "elite"
+        },
+        {
+          "charId": "char_274_astesi",
+          "note": "奇迹叠层，两张合精锐加速奇迹层数。",
+          "preferRank": "elite"
+        },
+        {
+          "charId": "char_135_halo",
+          "note": "整备区使层数最多盟约+2，零核心补层。",
+          "preferRank": "either"
+        }
+      ],
+      "onBench": [
+        {
+          "charId": "char_4228_closur",
+          "note": "投资人叠层核心，休整结束每获得1干员投资人+2/精锐+4，留胚等上5本。",
+          "preferRank": "elite"
+        },
+        {
+          "charId": "char_264_f12yin",
+          "note": "投资人挂件，零核心凑3投资人，场下待命。",
+          "preferRank": "either"
+        },
+        {
+          "charId": "char_002_amiya",
+          "note": "奇迹突破核心，整备区即可激活奇迹，身前一格叠层额外+1/精锐+2。",
+          "preferRank": "elite"
+        }
+      ],
+      "keyEquips": [
+        "chess_item_2_10_e_a",
+        "chess_item_3_11_e_a",
+        "chess_item_2_05_e_a"
+      ]
+    },
+    "lateGame": {
+      "summary": "冲100奇迹150远见328奇迹，上6本买逻各斯启动无限经济倒转，缪尔赛思产球补乘区。",
+      "onBoard": [
+        {
+          "charId": "char_4133_logos",
+          "note": "6阶倒转印钞终端，获得时奥术+10/远见+5，150远见降价后买进净赚。",
+          "preferRank": "either"
+        },
+        {
+          "charId": "char_4228_closur",
+          "note": "投资人叠层核心，休整结束每获得1干员投资人+2/精锐+4，冲100层。",
+          "preferRank": "elite"
+        },
+        {
+          "charId": "char_4165_ctrail",
+          "note": "奇迹启动核心，开技叠已激活盟约+3/精锐+6，冲328层全免刷新。",
+          "preferRank": "elite"
+        },
+        {
+          "charId": "char_332_archet",
+          "note": "精准+远见枢纽，进休整期自身及前一格盟约+3/精锐+6。",
+          "preferRank": "elite"
+        },
+        {
+          "charId": "char_249_mlyss",
+          "note": "6阶免疫Ban协防，获得时白给变形同构体，批量产球补乘区。",
+          "preferRank": "either"
+        }
+      ],
+      "onBench": [
+        {
+          "charId": "char_002_amiya",
+          "note": "奇迹突破核心，整备区激活奇迹，身前一格叠层额外+1/精锐+2无上限。",
+          "preferRank": "elite"
+        },
+        {
+          "charId": "char_4147_mitm",
+          "note": "远见锚点，休整结束自身及前一格盟约+2，留场下补层。",
+          "preferRank": "either"
+        },
+        {
+          "charId": "char_135_halo",
+          "note": "整备区使层数最多盟约+2，零核心补层。",
+          "preferRank": "either"
+        }
+      ],
+      "keyEquips": [
+        "chess_item_6_03_e_a",
+        "chess_item_3_02_e_a",
+        "chess_item_5_06_e_a"
+      ]
+    },
+    "bossFight": {
+      "summary": "逻各斯帕拉斯双终端，空弦转灵巧补乘区，缪尔赛思产球，阿米娅整备区激活奇迹。",
+      "onBoard": [
+        {
+          "charId": "char_4133_logos",
+          "note": "奥术+远见双盟约终端，控攻速506~581六帧区间。",
+          "preferRank": "either"
+        },
+        {
+          "charId": "char_485_pallas",
+          "note": "休整结束自身及前一格盟约+9，万能叠层终端。",
+          "preferRank": "either"
+        },
+        {
+          "charId": "char_332_archet",
+          "note": "转灵巧补乘区，装备灵巧涡轮手套，需变形同构体。",
+          "preferRank": "elite"
+        },
+        {
+          "charId": "char_4193_lemuen",
+          "note": "精准+迅捷每5层攻击力+1%，副终端。",
+          "preferRank": "either"
+        },
+        {
+          "charId": "char_249_mlyss",
+          "note": "批量产变形同构体，补奥术/精准乘区。",
+          "preferRank": "either"
+        }
+      ],
+      "onBench": [
+        {
+          "charId": "char_002_amiya",
+          "note": "整备区激活奇迹，身前一格叠层额外+1/精锐+2无上限。",
+          "preferRank": "elite"
+        },
+        {
+          "charId": "char_264_f12yin",
+          "note": "投资人挂件，零核心凑3投资人，场下待命。",
+          "preferRank": "either"
+        },
+        {
+          "charId": "char_4147_mitm",
+          "note": "远见锚点，休整结束自身及前一格盟约+2。",
+          "preferRank": "either"
+        }
+      ],
+      "keyEquips": [
+        "chess_item_2_10_e_a",
+        "chess_item_3_02_e_a",
+        "chess_item_6_03_e_a"
+      ]
+    }
+  },
+  "stackingBreakdown": {
+    "nativeStackers": [
+      {
+        "charId": "char_4165_ctrail",
+        "mechanism": "",
+        "note": "开技叠自身已激活盟约+3/精锐+6，双金冲100奇迹。"
+      },
+      {
+        "charId": "char_4228_closur",
+        "mechanism": "",
+        "note": "休整结束每获得1干员投资人+2/精锐+4，上限16/32。"
+      },
+      {
+        "charId": "char_332_archet",
+        "mechanism": "",
+        "note": "进休整期自身及前一格盟约+3/精锐+6，远见枢纽。"
+      }
+    ],
+    "supportAmplifiers": [
+      {
+        "charId": "char_002_amiya",
+        "mechanism": "",
+        "note": "身前一格叠层额外+1/精锐+2且无上限，整备区激活奇迹。"
+      },
+      {
+        "charId": "char_4147_mitm",
+        "mechanism": "",
+        "note": "休整结束自身及前一格盟约+2，远见锚点。"
+      },
+      {
+        "charId": "char_135_halo",
+        "mechanism": "",
+        "note": "整备区使层数最多盟约+2，零核心补层。"
+      },
+      {
+        "charId": "char_171_bldsk",
+        "mechanism": "",
+        "note": "战斗开始给前一格开技叠层特质，配空弦四合院。"
+      }
+    ],
+    "borrowedStackers": [
+      {
+        "charId": "char_4133_logos",
+        "mechanism": "",
+        "borrowWindow": "6本后",
+        "replaceNote": "获得时奥术+10/远见+5，150远见降价后买进净赚，启动无限倒转。"
+      },
+      {
+        "charId": "char_249_mlyss",
+        "mechanism": "",
+        "borrowWindow": "6本后",
+        "replaceNote": "获得时白给变形同构体，批量产球补奥术/精准乘区。"
+      }
+    ]
+  },
+  "terminalBreakdown": {
+    "nativeTerminals": [
+      {
+        "charId": "char_4133_logos",
+        "note": "奥术+远见双盟约终端，控攻速506~581六帧区间。"
+      },
+      {
+        "charId": "char_485_pallas",
+        "note": "休整结束自身及前一格盟约+9，万能叠层终端。"
+      },
+      {
+        "charId": "char_4193_lemuen",
+        "note": "精准+迅捷每5层攻击力+1%，副终端。"
+      }
+    ],
+    "transferTerminals": [
+      {
+        "charId": "char_332_archet",
+        "equipId": "chess_item_2_10_e_a",
+        "targetBondId": "skillfulShip",
+        "requiresIsomer": true,
+        "note": "空弦转灵巧补乘区。"
+      },
+      {
+        "charId": "char_4133_logos",
+        "equipId": "chess_item_3_02_e_a",
+        "targetBondId": "preciShip",
+        "requiresIsomer": true,
+        "note": "逻各斯转精准吃精准乘区。"
+      }
+    ]
+  }
 }

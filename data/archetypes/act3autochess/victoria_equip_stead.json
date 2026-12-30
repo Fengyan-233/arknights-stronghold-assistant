@@ -1,6 +1,6 @@
 {
   "archetypeId": "victoria_equip_stead",
-  "title": "维多利亚装备重锤驱动流",
+  "title": "维多利亚 · 坚守 · 精准",
   "origin": "community_extracted",
   "verificationStatus": "verified",
   "relatedArchetypeIds": [
@@ -276,5 +276,362 @@
         "10:46"
       ]
     }
-  ]
+  ],
+  "practicalEval": {
+    "economy": {
+      "nativeEconUnits": [
+        "char_4162_cathy",
+        "char_4072_ironmn",
+        "char_1042_phatm2"
+      ],
+      "nativeEconBonds": [
+        "visiShip"
+      ],
+      "econDescription": "维多利亚装备流本质是经济驱动型盟约：凯瑟琳获得时发重锤、白铁休整期点金装备、酒神每回合白嫖装备，三者构成装备供给闭环；空弦+凯瑟琳双开远见提供额外资金润滑。前期需大量购买1费廉价装备喂给全员触发涤火杰西卡叠层，经济压力集中在4~5本搜卡期，需靠远见/奇迹/投资人外挂补足。",
+      "econSlotFlexibility": "medium",
+      "recommendedEconPlugins": [
+        "visiShip",
+        "miraShip",
+        "investShip"
+      ]
+    },
+    "ceiling": {
+      "universalStackers": [
+        {
+          "charId": "char_1034_jesca2",
+          "utilization": "full",
+          "note": "本家唯一叠层引擎，休整期结束按场上持装人数叠维多利亚+坚守，精锐后每名+4，上限极高"
+        },
+        {
+          "charId": "char_202_demkni",
+          "utilization": "full",
+          "note": "站涤火杰西卡身后复制其休整期特质，单回合可额外产出32~64层维多利亚+坚守"
+        },
+        {
+          "charId": "char_332_archet",
+          "utilization": "full",
+          "note": "休整期使自身及身前一格已激活盟约+3/精锐+6，站杰西卡身后同步补维多利亚与精准"
+        },
+        {
+          "charId": "char_1019_siege2",
+          "utilization": "partial",
+          "note": "按场上不同阶维多利亚干员数叠维多利亚+2/4，补充叠层兼关底爆发"
+        }
+      ],
+      "supportAmplifiers": [
+        {
+          "charId": "char_4179_monstr",
+          "note": "周围八格战斗叠层上限+30%/60%；注意对纯<休整期结束时>的涤火杰西卡与塞雷娅无效，须先由华法琳赋予战斗特质或覆盖烛煌/借用战斗叠层手才生效"
+        },
+        {
+          "charId": "char_002_amiya",
+          "note": "战斗中每次叠层额外+1/+2且突破上限；注意对休整期涤火杰西卡原生无效，仅在先挂华法琳赋能或对烛煌/借用战斗叠层手时生效"
+        },
+        {
+          "charId": "char_171_bldsk",
+          "targetCharId": "char_1034_jesca2",
+          "note": "白华法琳(1/7)给涤火杰西卡赋予战斗开技能叠层特质后，方可接阿米娅与Mon3tr进一步拉高维多利亚/坚守层数（严禁盲目合金）"
+        }
+      ],
+      "nativeStackingPower": "high",
+      "nativeStackingNote": "涤火杰西卡+塞雷娅复制+空弦+维娜四重叠层，配合全员穿装机制，单回合可稳定产出50~100层维多利亚+坚守，属顶级叠层效率。"
+    }
+  },
+  "levelingGuide": [
+    {
+      "targetLevel": 3,
+      "timing": "第4回合",
+      "upgradeCondition": "场上已有慕斯/摆渡人/蛇屠箱等低费稳血单位，且至少持有1~2件廉价装备",
+      "holdOrRollCondition": "若血量健康且已抓到凯瑟琳或空弦，可暂缓升3本先D一轮找齐维多利亚低费叠层胚子"
+    },
+    {
+      "targetLevel": 4,
+      "timing": "第5~6回合",
+      "upgradeCondition": "场上全员至少穿1件装备，且已拥有凯瑟琳或空弦之一作为检索锚点",
+      "holdOrRollCondition": "若血量低于40或尚未凑齐全员穿装，优先在3本D出凯瑟琳发重锤再升4本"
+    },
+    {
+      "targetLevel": 5,
+      "timing": "第8~9回合",
+      "upgradeCondition": "已找到精锐涤火杰西卡且场上全员挂满装备，维多利亚层数≥50",
+      "holdOrRollCondition": "若杰西卡未精锐或装备缺口大，留在4本继续D白铁与杰西卡，勿盲目升5"
+    },
+    {
+      "targetLevel": 6,
+      "timing": "第11回合后",
+      "upgradeCondition": "已拥有塞雷娅+维娜·维多利亚，且经济允许搜酒神与蕾缪安",
+      "holdOrRollCondition": "若关底Boss前血量告急，可停在5本补强现有阵容，用通讯机定向捞6本关键卡而非硬升"
+    }
+  ],
+  "stageDrafting": {
+    "midGame": {
+      "summary": "4本核心期：全力搜涤火杰西卡与白铁，全员穿廉价装备触发杰西卡叠层，塞雷娅站杰西卡身后复制特质，空弦站杰西卡身后同步补精准与维多利亚。",
+      "onBoard": [
+        {
+          "charId": "char_1034_jesca2",
+          "note": "核心叠层引擎，必须精锐",
+          "preferRank": "elite"
+        },
+        {
+          "charId": "char_202_demkni",
+          "note": "站杰西卡身后复制休整期特质",
+          "preferRank": "either"
+        },
+        {
+          "charId": "char_332_archet",
+          "note": "站杰西卡身后补精准+维多利亚",
+          "preferRank": "elite"
+        },
+        {
+          "charId": "char_4072_ironmn",
+          "note": "休整期点金装备，优先喂终极/电流重锤",
+          "preferRank": "either"
+        },
+        {
+          "charId": "char_4162_cathy",
+          "note": "发重锤+远见经济",
+          "preferRank": "elite"
+        }
+      ],
+      "onBench": [
+        {
+          "charId": "char_185_frncat",
+          "note": "维多利亚锚点，休整期+3层",
+          "preferRank": "either"
+        },
+        {
+          "charId": "char_150_snakek",
+          "note": "坚守叠层胚子，可替换上场",
+          "preferRank": "either"
+        }
+      ],
+      "keyEquips": [
+        "chess_item_1_01_e_a",
+        "chess_item_1_02_e_a",
+        "chess_item_3_02_e_a"
+      ]
+    },
+    "lateGame": {
+      "summary": "5~6本成型期：补塞雷娅、维娜·维多利亚、酒神与蕾缪安，凑6维多利亚+3精准+3坚守，白铁持续点金终极维式重锤与电流重锤。",
+      "onBoard": [
+        {
+          "charId": "char_1034_jesca2",
+          "note": "叠层核心兼副C",
+          "preferRank": "elite"
+        },
+        {
+          "charId": "char_202_demkni",
+          "note": "复制杰西卡特质",
+          "preferRank": "either"
+        },
+        {
+          "charId": "char_1019_siege2",
+          "note": "维多利亚补充叠层+关底爆发",
+          "preferRank": "elite"
+        },
+        {
+          "charId": "char_4193_lemuen",
+          "note": "精准终端主C，转维多利亚吃增伤",
+          "preferRank": "elite"
+        },
+        {
+          "charId": "char_1042_phatm2",
+          "note": "每回合白嫖装备喂杰西卡",
+          "preferRank": "either"
+        },
+        {
+          "charId": "char_4072_ironmn",
+          "note": "点金终极/电流重锤",
+          "preferRank": "either"
+        }
+      ],
+      "onBench": [
+        {
+          "charId": "char_332_archet",
+          "note": "可轮换上场补精准",
+          "preferRank": "elite"
+        },
+        {
+          "charId": "char_185_frncat",
+          "note": "维多利亚锚点",
+          "preferRank": "either"
+        }
+      ],
+      "keyEquips": [
+        "chess_item_6_11_e_a",
+        "chess_item_5_07_e_a",
+        "chess_item_3_02_e_a"
+      ]
+    },
+    "bossFight": {
+      "summary": "关底切6维多利亚+3精准+3坚守，蕾缪安转维多利亚享受增伤×加攻零稀释乘算，电流重锤30%无视双抗融化Boss，白铁炮台反摆离Boss一格防秒碎。",
+      "onBoard": [
+        {
+          "charId": "char_4193_lemuen",
+          "note": "主C，转维多利亚吃6维增伤",
+          "preferRank": "elite"
+        },
+        {
+          "charId": "char_1019_siege2",
+          "note": "副C，6维爆发",
+          "preferRank": "elite"
+        },
+        {
+          "charId": "char_1034_jesca2",
+          "note": "副C兼叠层",
+          "preferRank": "elite"
+        },
+        {
+          "charId": "char_202_demkni",
+          "note": "坚守分摊40%伤害+40%脆弱",
+          "preferRank": "either"
+        },
+        {
+          "charId": "char_4072_ironmn",
+          "note": "炮台反摆离Boss一格",
+          "preferRank": "either"
+        },
+        {
+          "charId": "char_1042_phatm2",
+          "note": "补装备",
+          "preferRank": "either"
+        }
+      ],
+      "onBench": [
+        {
+          "charId": "char_332_archet",
+          "note": "可替换上场补精准",
+          "preferRank": "elite"
+        },
+        {
+          "charId": "char_185_frncat",
+          "note": "维多利亚锚点",
+          "preferRank": "either"
+        }
+      ],
+      "keyEquips": [
+        "chess_item_6_11_e_a",
+        "chess_item_5_07_e_a",
+        "chess_item_1_01_e_a"
+      ]
+    }
+  },
+  "stackingBreakdown": {
+    "nativeStackers": [
+      {
+        "charId": "char_1034_jesca2",
+        "mechanism": "休整期结束按场上持装人数叠维多利亚+坚守各+2/精锐+4",
+        "preferRank": "elite",
+        "role": "stacker",
+        "note": "本家唯一叠层引擎，必须精锐并保证全员穿装"
+      },
+      {
+        "charId": "char_202_demkni",
+        "mechanism": "站杰西卡身后复制其休整期特质",
+        "preferRank": "either",
+        "role": "grant_stacker",
+        "note": "单回合可额外产出32~64层"
+      },
+      {
+        "charId": "char_332_archet",
+        "mechanism": "休整期使自身及身前一格已激活盟约+3/精锐+6",
+        "preferRank": "elite",
+        "role": "stacker",
+        "note": "站杰西卡身后同步补维多利亚与精准"
+      },
+      {
+        "charId": "char_1019_siege2",
+        "mechanism": "按场上不同阶维多利亚干员数叠维多利亚+2/4",
+        "preferRank": "elite",
+        "role": "stacker",
+        "note": "补充叠层兼关底爆发"
+      }
+    ],
+    "supportAmplifiers": [
+      {
+        "charId": "char_4179_monstr",
+        "mechanism": "周围八格战斗叠层上限+30%/60%",
+        "preferRank": "either",
+        "role": "cap_mult",
+        "note": "仅对带华法琳战斗特质的干员或烛煌/借用战斗叠层手生效，对原生休整期杰西卡无效"
+      },
+      {
+        "charId": "char_002_amiya",
+        "mechanism": "身前一格干员战斗中每次叠层额外+1/+2（无视上限）",
+        "preferRank": "elite",
+        "role": "extra_pierce",
+        "note": "须配合华法琳赋战斗特质或外借战斗叠层手，对原生休整期杰西卡无效"
+      },
+      {
+        "charId": "char_171_bldsk",
+        "mechanism": "战斗开始赋予身前一格开技能叠层+1/7（精锐+2/14）特质",
+        "preferRank": "normal",
+        "role": "grant_stacker",
+        "note": "白华法琳(1/7)配阿米娅常优于金华法琳(2/14)"
+      }
+    ],
+    "borrowedStackers": [
+      {
+        "charId": "char_4027_heyak",
+        "mechanism": "战斗中开技能使自身已激活盟约+4",
+        "preferRank": "either",
+        "role": "borrowed_stacker",
+        "borrowWindow": "3~4本过渡期，精准未成型时",
+        "replaceNote": "精准成型后由空弦/迷迭香/蕾缪安替换"
+      },
+      {
+        "charId": "char_4058_pepe",
+        "mechanism": "周围八格敌人/干员沉睡眩晕时叠层",
+        "preferRank": "either",
+        "role": "borrowed_stacker",
+        "borrowWindow": "4~5本过渡期，缺本家叠层手时",
+        "replaceNote": "涤火杰西卡精锐后替换"
+      },
+      {
+        "charId": "char_485_pallas",
+        "mechanism": "休整期使自身及身前一格已激活盟约+9",
+        "preferRank": "either",
+        "role": "borrowed_stacker",
+        "borrowWindow": "5本过渡期，塞雷娅未到时",
+        "replaceNote": "塞雷娅到位后替换"
+      }
+    ]
+  },
+  "terminalBreakdown": {
+    "nativeTerminals": [
+      {
+        "charId": "char_4193_lemuen",
+        "note": "精准终端主C，转维多利亚吃6维增伤×精准加攻零稀释乘算",
+        "preferRank": "elite",
+        "role": "main_carry",
+        "keyEquips": [
+          "chess_item_1_01_e_a",
+          "chess_item_3_02_e_a"
+        ]
+      },
+      {
+        "charId": "char_1019_siege2",
+        "note": "6维爆发副C，配合电流重锤30%无视双抗",
+        "preferRank": "elite",
+        "role": "sub_carry",
+        "keyEquips": [
+          "chess_item_6_11_e_a"
+        ]
+      }
+    ],
+    "transferTerminals": [
+      {
+        "charId": "char_4193_lemuen",
+        "equipId": "chess_item_1_01_e_a",
+        "targetBondId": "victoriaShip",
+        "requiresIsomer": false,
+        "note": "蕾缪安转维多利亚，享受6维增伤与精准加攻双乘区",
+        "preferRank": "elite",
+        "role": "transfer_carry",
+        "keyEquips": [
+          "chess_item_3_02_e_a"
+        ]
+      }
+    ]
+  }
 }

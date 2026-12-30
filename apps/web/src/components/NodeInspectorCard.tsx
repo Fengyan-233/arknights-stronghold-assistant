@@ -27,6 +27,8 @@ import {
   selectResolvedEntity,
   selectTransferEquipsByBond,
 } from '../store/selectors';
+import { BondFormulaBox } from './BondFormulaBox';
+import { BondIcon } from './EntityIcons';
 
 export interface NodeInspectorCardProps {
   bundle: StrongholdBundle;
@@ -427,6 +429,7 @@ export function NodeInspectorCard({
         <div className="flex items-start justify-between gap-2">
           <div>
             <div className="flex flex-wrap items-center gap-1.5">
+              <BondIcon bond={bond} size="sm" banned={isBanned} />
               <h3 className="text-sm font-bold text-slate-100">{bond.name}</h3>
               <span className="rounded bg-[#38bdf8]/15 px-1.5 py-0.5 text-[10px] text-[#38bdf8]">
                 {categoryLabel}
@@ -471,9 +474,7 @@ export function NodeInspectorCard({
           </button>
         </div>
 
-        <p className="mt-2.5 rounded-lg border border-[#243247] bg-[#0b0f17]/75 p-2.5 text-[11px] leading-relaxed text-slate-200">
-          {bond.descRendered}
-        </p>
+        <BondFormulaBox bond={bond} defaultStacks={100} banned={isBanned} className="mt-2.5" />
 
         {/* Transfer equip */}
         <div className="mt-2.5 flex flex-wrap items-center justify-between gap-2 rounded-lg border border-[#243247]/80 bg-[#0b0f17]/50 px-2.5 py-2 text-[11px]">
@@ -499,7 +500,7 @@ export function NodeInspectorCard({
             className="inline-flex min-h-[34px] flex-1 items-center justify-center gap-1.5 rounded-lg border border-[#38bdf8]/40 bg-[#38bdf8]/10 px-2.5 py-1.5 text-[11px] font-medium text-[#38bdf8] transition hover:bg-[#38bdf8]/20"
           >
             <GitBranch className="h-3.5 w-3.5" />
-            切入思维导图
+            查看玩法攻略
           </button>
           {!bond.immuneToBan && !isModeInactive && (
             <>

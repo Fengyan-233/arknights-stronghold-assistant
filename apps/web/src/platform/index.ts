@@ -66,3 +66,25 @@ export {
   type IconCacheStats,
   type IconSyncResult,
 } from './iconCache';
+
+export {
+  type BondIconInput,
+  BUNDLED_ICON_MANIFEST,
+  clearIconImageCache,
+  getActiveIconManifest,
+  getBondIconFallbackUrl,
+  getBondIconUrl,
+  getCachedIconImage,
+  getUnitIconFallbackUrl,
+  getUnitIconUrl,
+  hasBundledBondIcon,
+  hasBundledUnitIcon,
+  type IconManifest,
+  type PreloadIconEntry,
+  type PreloadIconResult,
+  preloadIconImage,
+  preloadIconImages,
+  registerIconManifest,
+  resetIconManifest,
+  type UnitIconInput,
+} from './iconRegistry';

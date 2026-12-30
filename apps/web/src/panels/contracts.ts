@@ -2,8 +2,10 @@ import type {
   BanSimulationResult,
   ForwardRadarResult,
   RecommendResult,
+  RecommendSortMode,
   RetrievalChainPath,
   StrongholdBundle,
+  TacticalHeuristic,
   UnitTier,
 } from '@weishu/shared-types';
 
@@ -16,7 +18,7 @@ import type {
 
 export type PanelTabId = 'overview' | 'stacking' | 'dps' | 'retrieval' | 'recommend';
 
-export type GraphMode = 'network' | 'mindmap';
+export type GraphMode = 'network' | 'matrix' | 'guide';
 
 export type NetworkLayoutType = 'force' | 'radial' | 'dagre';
 
@@ -61,6 +63,11 @@ export interface StrongholdCanvasProps {
   onOpenMindmapFor: (focusId: string | null) => void;
   onImportStackingPreset?: (unitIds: string[]) => void;
   onImportDpsPreset?: (charId: string) => void;
+  showCoreHubs?: boolean;
+  coreFilterBondId?: string | null;
+  onToggleShowCoreHubs?: () => void;
+  onChangeCoreFilterBondId?: (bondId: string | null) => void;
+  onChangeGraphMode?: (mode: GraphMode) => void;
   className?: string;
 }
 
@@ -97,9 +104,16 @@ export interface RecommendPanelProps {
   banResult: BanSimulationResult;
   recommendResult: RecommendResult;
   includeTheorycrafted: boolean;
+  sortBy: RecommendSortMode;
+  userHeuristics: TacticalHeuristic[];
   aiConfig: AiConfig;
   onToggleIncludeTheorycrafted: (include?: boolean) => void;
-  onOpenMindmap: (focusId: string) => void;
+  onChangeSortBy: (mode: RecommendSortMode) => void;
+  onAddUserHeuristic: (h: TacticalHeuristic) => void;
+  onOpenHeuristicsDrawer: () => void;
+  onOpenGuide: (focusId: string) => void;
+  /** @deprecated Use `onOpenGuide` instead. */
+  onOpenMindmap?: (focusId: string) => void;
   onImportStacking: (unitIds: string[]) => void;
   onImportDps: (charId: string) => void;
   onOpenAiSettings: () => void;

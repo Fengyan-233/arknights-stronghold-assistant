@@ -1,6 +1,6 @@
 {
   "archetypeId": "kjerag_swift_snhunt_tocka",
-  "title": "迅捷雪猎冻河机关枪",
+  "title": "谢拉格 · 迅捷 · 乌萨斯",
   "origin": "manual",
   "verificationStatus": "theorycrafted",
   "pregameRequirements": [
@@ -254,5 +254,368 @@
       "url": "https://prts.wiki/w/卫戍协议·规程",
       "publishedAt": "2026-12-04T12:00:00+08:00"
     }
-  ]
+  ],
+  "practicalEval": {
+    "economy": {
+      "nativeEconUnits": [
+        "char_4244_tocka",
+        "char_4211_snhunt"
+      ],
+      "nativeEconBonds": [
+        "swiftShip"
+      ],
+      "econDescription": "本流派无原生经济盟约，依赖迅捷层数带来的SP循环与冻河/雪猎的击杀收益。冻河（乌萨斯+迅捷）与雪猎（谢拉格+精准）本身不产资金，但迅捷层数≥40后全员回15SP可加速技能循环，间接提升清场效率。经济外挂位需从远见/奇迹/投资人中择一，优先远见（低人口挂2远见每10层稳拿2资金）或奇迹（免费刷新滚雪球）。",
+      "econSlotFlexibility": "medium",
+      "recommendedEconPlugins": [
+        "visiShip",
+        "miraShip",
+        "investShip"
+      ]
+    },
+    "ceiling": {
+      "universalStackers": [
+        {
+          "charId": "char_4211_snhunt",
+          "utilization": "full",
+          "note": "2阶机关枪主C，2技能10~14SP瞬发连弩+裂云兽3秒寒冷，需≥40层迅捷或转职迅捷启动永动"
+        },
+        {
+          "charId": "char_4244_tocka",
+          "utilization": "full",
+          "note": "5阶核心（第一盟约乌萨斯），局外手切2技能取消雪猎自动开技后摇，同时叠乌萨斯+迅捷"
+        },
+        {
+          "charId": "char_174_slbell",
+          "utilization": "full",
+          "note": "3阶唯一谢拉格+迅捷双栖枢纽，攻击范围冻结叠谢拉格（白+1/16，金+2/32），与雪猎形成冻结正反馈"
+        },
+        {
+          "charId": "char_113_cqbw",
+          "utilization": "full",
+          "note": "4阶纯迅捷叠层引擎，持续叠加稳定+12/精锐+24迅捷层数，加速迈过40→229层100%永动线"
+        }
+      ],
+      "supportAmplifiers": [
+        {
+          "charId": "char_1045_svash2",
+          "targetCharId": "char_174_slbell",
+          "note": "5阶谢拉格/灵巧战斗上限增幅（自身及身前一格+75%/精锐+150%），站初雪或圣聆初雪身后（面朝目标）；对原生雪猎无效除非先由华法琳赋特质"
+        },
+        {
+          "charId": "char_4179_monstr",
+          "targetCharId": "char_4244_tocka",
+          "note": "Mon3tr周围八格战斗叠层上限+30%/60%（免疫Ban），覆盖冻河或初雪（对仅<获得时>的原生雪猎无效，除非先挂华法琳）"
+        },
+        {
+          "charId": "char_202_demkni",
+          "targetCharId": "char_113_cqbw",
+          "note": "塞雷娅上场站W身后（面朝W）复制其<休整期结束时>迅捷+12/+24（注意：无法复制战斗期叠层的初雪）"
+        },
+        {
+          "charId": "char_002_amiya",
+          "targetCharId": "char_4244_tocka",
+          "note": "阿米娅站冻河或初雪身后，战斗中每次叠层额外+1/+2且无视上限（对原生雪猎无效除非先挂华法琳）"
+        }
+      ],
+      "nativeStackingPower": "high",
+      "nativeStackingNote": "谢拉格+迅捷双核叠层，初雪冻结叠谢拉格、W稳定叠迅捷、冻河击杀叠乌萨斯+迅捷，配合凛御银灰上限增幅，原生上限极高，但依赖冻河2技能与乌萨斯盟约存活。"
+    }
+  },
+  "levelingGuide": [
+    {
+      "targetLevel": 4,
+      "timing": "第5~6回合",
+      "upgradeCondition": "场上已有雪猎（至少白板）与初雪，且迅捷层数≥20或谢拉格层数≥30，资金≥8时升本。",
+      "holdOrRollCondition": "若雪猎未精锐或初雪未到手，优先在3本刷新找雪猎/初雪/青枳，暂缓升本。"
+    },
+    {
+      "targetLevel": 5,
+      "timing": "第7~8回合",
+      "upgradeCondition": "4本已用陨星锚点捞到W，且迅捷层数≥40（解锁全员回15SP），资金≥12时升5本。",
+      "holdOrRollCondition": "若W未到手或迅捷层数<30，继续在4本刷新找W/灵知，不强行升5。"
+    },
+    {
+      "targetLevel": 6,
+      "timing": "第9~10回合",
+      "upgradeCondition": "5本已用乌萨斯锚点（折桠/烈夏）捞到冻河，且谢拉格层数≥80，资金≥16时升6本。",
+      "holdOrRollCondition": "若冻河未到手或乌萨斯被Ban，放弃升6，转向传统6谢拉格冻结流或妮芙迅捷流。"
+    }
+  ],
+  "stageDrafting": {
+    "midGame": {
+      "summary": "4本阶段以陨星为迅捷锚点寻呼捞W，同时用灵知特刷谢拉格找初雪/雪猎精锐；场上保持雪猎+初雪+W+青枳+陨星，青枳站雪猎身后双叠。",
+      "onBoard": [
+        {
+          "charId": "char_4211_snhunt",
+          "note": "主C，2技能连弩输出，需尽快精锐保模组",
+          "preferRank": "elite"
+        },
+        {
+          "charId": "char_174_slbell",
+          "note": "谢拉格+迅捷双栖枢纽，冻结叠层",
+          "preferRank": "elite"
+        },
+        {
+          "charId": "char_113_cqbw",
+          "note": "迅捷叠层引擎，休整期结束+12迅捷",
+          "preferRank": "normal"
+        },
+        {
+          "charId": "char_488_buildr",
+          "note": "站雪猎身后，休整期结束使身后一格+3层",
+          "preferRank": "normal"
+        },
+        {
+          "charId": "char_219_meteo",
+          "note": "迅捷锚点，战斗中开技能叠迅捷/灵巧",
+          "preferRank": "normal"
+        }
+      ],
+      "onBench": [
+        {
+          "charId": "char_206_gnosis",
+          "note": "特刷谢拉格，找雪猎/初雪精锐",
+          "preferRank": "normal"
+        },
+        {
+          "charId": "char_199_yak",
+          "note": "谢拉格锚点，5本寻呼定向补圣聆初雪/凛御银灰",
+          "preferRank": "either"
+        }
+      ],
+      "keyEquips": [
+        "chess_item_4_01_e_a",
+        "chess_item_3_04_e_a"
+      ]
+    },
+    "lateGame": {
+      "summary": "5本阶段以折桠/烈夏为乌萨斯锚点定向捞冻河，同时补圣聆初雪与凛御银灰；场上雪猎+初雪+冻河+W+凛御银灰+青枳，凛御银灰站初雪身后（面朝初雪）增幅上限。",
+      "onBoard": [
+        {
+          "charId": "char_4211_snhunt",
+          "note": "主C，2技能连弩永动",
+          "preferRank": "elite"
+        },
+        {
+          "charId": "char_4244_tocka",
+          "note": "5阶核心，2技能取消雪猎后摇，叠乌萨斯+迅捷",
+          "preferRank": "elite"
+        },
+        {
+          "charId": "char_174_slbell",
+          "note": "冻结叠谢拉格，与雪猎正反馈",
+          "preferRank": "elite"
+        },
+        {
+          "charId": "char_113_cqbw",
+          "note": "迅捷叠层引擎，冲229层永动线",
+          "preferRank": "elite"
+        },
+        {
+          "charId": "char_1045_svash2",
+          "note": "站初雪/圣聆初雪身后（面朝目标），谢拉格战斗上限+75%/150%",
+          "preferRank": "elite"
+        },
+        {
+          "charId": "char_488_buildr",
+          "note": "站雪猎身后双叠",
+          "preferRank": "normal"
+        }
+      ],
+      "onBench": [
+        {
+          "charId": "char_1046_sbell2",
+          "note": "圣聆初雪，副C补控场与谢拉格层数",
+          "preferRank": "elite"
+        },
+        {
+          "charId": "char_199_yak",
+          "note": "谢拉格锚点，寻呼补圣聆初雪/凛御银灰",
+          "preferRank": "either"
+        }
+      ],
+      "keyEquips": [
+        "chess_item_4_01_e_a",
+        "chess_item_3_04_e_a",
+        "chess_item_6_03_e_a"
+      ]
+    },
+    "bossFight": {
+      "summary": "Boss战保留雪猎+冻河+初雪+W+凛御银灰+圣聆初雪，若Boss免冻结则下初雪换妮芙/锏补直伤；冻河2技能确保雪猎自动开技取消后摇，迅捷层数≥40保证SP循环。",
+      "onBoard": [
+        {
+          "charId": "char_4211_snhunt",
+          "note": "主C，2技能连弩高频输出",
+          "preferRank": "elite"
+        },
+        {
+          "charId": "char_4244_tocka",
+          "note": "核心，2技能取消雪猎后摇",
+          "preferRank": "elite"
+        },
+        {
+          "charId": "char_174_slbell",
+          "note": "冻结叠层，若Boss免冻结可换下",
+          "preferRank": "elite"
+        },
+        {
+          "charId": "char_113_cqbw",
+          "note": "迅捷叠层，保证SP循环",
+          "preferRank": "elite"
+        },
+        {
+          "charId": "char_1045_svash2",
+          "note": "站初雪/圣聆初雪身后（面朝目标）提供上限增幅（对原生雪猎无效）",
+          "preferRank": "elite"
+        },
+        {
+          "charId": "char_4146_nymph",
+          "note": "免冻结Boss时补控场与迅捷层数",
+          "preferRank": "elite"
+        }
+      ],
+      "onBench": [
+        {
+          "charId": "char_1046_sbell2",
+          "note": "副C，补谢拉格层数与控场",
+          "preferRank": "elite"
+        },
+        {
+          "charId": "char_4116_blkkgt",
+          "note": "锏，免冻结Boss时补直伤",
+          "preferRank": "elite"
+        }
+      ],
+      "keyEquips": [
+        "chess_item_6_03_e_a",
+        "chess_item_6_08_e_a",
+        "chess_item_3_04_e_a"
+      ]
+    }
+  },
+  "stackingBreakdown": {
+    "nativeStackers": [
+      {
+        "charId": "char_4211_snhunt",
+        "mechanism": "获得时谢拉格+精准+4；2技能连弩高频触发裂云兽寒冷，配合初雪冻结叠谢拉格",
+        "preferRank": "elite",
+        "role": "stacker",
+        "note": "主C兼叠层，需精锐保模组"
+      },
+      {
+        "charId": "char_4244_tocka",
+        "mechanism": "战斗中攻击范围击杀叠乌萨斯+1（每场至多16），同时叠迅捷（kill_count:2待实测）",
+        "preferRank": "elite",
+        "role": "stacker",
+        "note": "5阶核心，局外手切2技能"
+      },
+      {
+        "charId": "char_174_slbell",
+        "mechanism": "攻击范围敌人冻结叠谢拉格+1（每回合至多16），白+1/金+2",
+        "preferRank": "elite",
+        "role": "stacker",
+        "note": "谢拉格+迅捷双栖枢纽"
+      },
+      {
+        "charId": "char_113_cqbw",
+        "mechanism": "休整期结束使迅捷+12（精锐+24）",
+        "preferRank": "elite",
+        "role": "stacker",
+        "note": "纯迅捷叠层引擎，冲229层永动线"
+      }
+    ],
+    "supportAmplifiers": [
+      {
+        "charId": "char_1045_svash2",
+        "mechanism": "自身及身前一格谢拉格/灵巧干员每场战斗叠层上限+75%/150%",
+        "preferRank": "elite",
+        "role": "cap_mult",
+        "note": "站初雪或圣聆初雪身后（面朝目标）放大上限；对原生雪猎无效除非先挂华法琳"
+      },
+      {
+        "charId": "char_4179_monstr",
+        "mechanism": "周围八格干员每场战斗叠层上限+30%/60%",
+        "preferRank": "either",
+        "role": "cap_mult",
+        "note": "协防免疫Ban，放冻河/初雪周围（对原生雪猎无效除非挂华法琳）"
+      },
+      {
+        "charId": "char_202_demkni",
+        "mechanism": "上场复制身前一格<休整期结束时>特质（如W的+12/+24迅捷）",
+        "preferRank": "either",
+        "role": "copy_trigger",
+        "note": "协防免疫Ban，站W身后（面朝W）复制叠层；不可复制初雪"
+      },
+      {
+        "charId": "char_002_amiya",
+        "mechanism": "身前一格干员战斗中叠层额外+1/+2（不受上限影响）",
+        "preferRank": "elite",
+        "role": "extra_pierce",
+        "note": "站冻河或初雪身后放大高频击倒/冻结叠层（对原生雪猎无效）"
+      }
+    ],
+    "borrowedStackers": [
+      {
+        "charId": "char_4027_heyak",
+        "mechanism": "战斗中开技能使自身已激活盟约+4（每场至多8）",
+        "preferRank": "either",
+        "role": "borrowed_stacker",
+        "borrowWindow": "4本前过渡，缺W或初雪时临时叠迅捷/精准",
+        "replaceNote": "W或初雪到手后立即替换"
+      },
+      {
+        "charId": "char_4058_pepe",
+        "mechanism": "周围八格敌人/干员沉睡或眩晕时使自身及身后一格叠层+1",
+        "preferRank": "either",
+        "role": "borrowed_stacker",
+        "borrowWindow": "5本前过渡，配合初雪冻结触发",
+        "replaceNote": "冻河或凛御银灰到手后替换"
+      },
+      {
+        "charId": "char_332_archet",
+        "mechanism": "进入休整期使自身及身前一格已激活盟约+3",
+        "preferRank": "either",
+        "role": "borrowed_stacker",
+        "borrowWindow": "3~4本过渡，缺青枳时临时叠层",
+        "replaceNote": "青枳或W到手后替换"
+      }
+    ]
+  },
+  "terminalBreakdown": {
+    "nativeTerminals": [
+      {
+        "charId": "char_4211_snhunt",
+        "note": "2技能连弩主C，需≥40层迅捷或转职迅捷启动永动",
+        "preferRank": "elite",
+        "role": "main_carry",
+        "keyEquips": [
+          "chess_item_6_08_e_a",
+          "chess_item_3_04_e_a"
+        ]
+      },
+      {
+        "charId": "char_1046_sbell2",
+        "note": "圣聆初雪副C，补控场与谢拉格层数",
+        "preferRank": "elite",
+        "role": "sub_carry",
+        "keyEquips": [
+          "chess_item_6_03_e_a"
+        ]
+      }
+    ],
+    "transferTerminals": [
+      {
+        "charId": "char_4211_snhunt",
+        "equipId": "chess_item_3_04_e_a",
+        "targetBondId": "swiftShip",
+        "requiresIsomer": false,
+        "note": "雪猎转职迅捷后直接获得迅捷盟约，加速永动启动，是机关枪闭环的关键转职",
+        "preferRank": "elite",
+        "role": "transfer_carry",
+        "keyEquips": [
+          "chess_item_6_08_e_a"
+        ]
+      }
+    ]
+  }
 }

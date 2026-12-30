@@ -1,6 +1,6 @@
 {
   "archetypeId": "lethania_arcane_mira",
-  "title": "莱塔尼亚奥术奇迹召唤法爆流",
+  "title": "莱塔尼亚 · 奥术 · 奇迹",
   "origin": "community_extracted",
   "verificationStatus": "verified",
   "relatedArchetypeIds": [
@@ -227,5 +227,381 @@
         "05:15"
       ]
     }
-  ]
+  ],
+  "practicalEval": {
+    "economy": {
+      "nativeEconUnits": [
+        "char_4031_liesel",
+        "char_135_halo",
+        "char_4203_kichi",
+        "char_472_pasngr"
+      ],
+      "nativeEconBonds": [
+        "miraShip"
+      ],
+      "econDescription": "奇迹盟约提供免费刷新与精锐吉星特招，复奏在整备区白嫖莱塔尼亚层数，星源整备区叠最高盟约，异客休整期产装备/经济。整体经济依赖奇迹免费刷新滚雪球，但无直接产钱干员，需外挂远见或投资人补足资金流。",
+      "econSlotFlexibility": "medium",
+      "recommendedEconPlugins": [
+        "visiShip",
+        "investShip"
+      ]
+    },
+    "ceiling": {
+      "universalStackers": [
+        {
+          "charId": "char_4027_heyak",
+          "utilization": "full",
+          "note": "开技叠奥术，每场至多8层，是奥术层数主要来源之一"
+        },
+        {
+          "charId": "char_4058_pepe",
+          "utilization": "partial",
+          "note": "可转莱塔尼亚吃薇薇安娜上限，但需沉睡/眩晕触发，本流派触发手段有限"
+        },
+        {
+          "charId": "char_485_pallas",
+          "utilization": "partial",
+          "note": "休整期结束叠自身及身前一格，可临时补层但非本家"
+        }
+      ],
+      "supportAmplifiers": [
+        {
+          "charId": "char_4098_vvana",
+          "note": "全图同盟约干员战斗期叠层上限+7/精锐+14，大幅抬升黑键与纯烬艾雅法拉上限",
+          "targetCharId": "char_4046_ebnhlz"
+        },
+        {
+          "charId": "char_002_amiya",
+          "note": "站黑键身后，每次叠层额外+1/精锐+2且无视上限",
+          "targetCharId": "char_4046_ebnhlz"
+        },
+        {
+          "charId": "char_4179_monstr",
+          "note": "周围八格叠层上限+30%，可覆盖纯烬艾雅法拉与黑键",
+          "targetCharId": "char_1016_agoat2"
+        },
+        {
+          "charId": "char_171_bldsk",
+          "note": "白华法琳(1/7)配阿米娅常优于金华法琳(2/14)，给薇薇安娜开技能叠层",
+          "targetCharId": "char_4098_vvana"
+        }
+      ],
+      "nativeStackingPower": "high",
+      "nativeStackingNote": "莱塔尼亚+奥术双盟约叠层，黑键击倒+14/28、艾雅法拉每2层加攻速攻击、薇薇安娜上限+7/14、阿米娅额外+1/+2，配合奇迹免费刷新与精锐吉星，上限极高。"
+    }
+  },
+  "levelingGuide": [
+    {
+      "targetLevel": 4,
+      "timing": "第5~6回合",
+      "upgradeCondition": "场上已有地灵/复奏/折光等低阶莱塔尼亚，且血量健康（>60）或经济≥20时升4本找艾雅法拉、黑键、霍尔海雅",
+      "holdOrRollCondition": "若血量危险或关键低阶卡未齐，先停留在3本刷车尔尼与复奏，保证战力后再升"
+    },
+    {
+      "targetLevel": 5,
+      "timing": "第8~9回合",
+      "upgradeCondition": "已拥有艾雅法拉或黑键至少一张，且奇迹层数接近100或已解锁免费刷新，升5本抓薇薇安娜、阿米娅、纯烬艾雅法拉",
+      "holdOrRollCondition": "若经济不足或核心4本卡未精锐，可先刷一轮补强再升"
+    },
+    {
+      "targetLevel": 6,
+      "timing": "第11~12回合",
+      "upgradeCondition": "5本核心（薇薇安娜/阿米娅/纯烬艾雅法拉）至少有两张，且场上战力足以应对当前波次，升6本找逻各斯、遥、魔王",
+      "holdOrRollCondition": "若血量低于30或Boss波临近，优先提升场上干员精锐度而非强行升6"
+    }
+  ],
+  "stageDrafting": {
+    "midGame": {
+      "summary": "4本阶段以艾雅法拉、黑键、霍尔海雅为核心，配合复奏/星源在整备区叠层，尽早冲100奇迹解锁免费刷新必出最高阶。",
+      "onBoard": [
+        {
+          "charId": "char_180_amgoat",
+          "note": "主C，吃莱塔尼亚+奥术双叠层",
+          "preferRank": "elite"
+        },
+        {
+          "charId": "char_4046_ebnhlz",
+          "note": "击倒叠层核心，站场抢击倒",
+          "preferRank": "elite"
+        },
+        {
+          "charId": "char_4027_heyak",
+          "note": "开技叠奥术，过渡叠层手",
+          "preferRank": "normal"
+        },
+        {
+          "charId": "char_183_skgoat",
+          "note": "击倒叠莱塔尼亚，低阶过渡",
+          "preferRank": "normal"
+        }
+      ],
+      "onBench": [
+        {
+          "charId": "char_4031_liesel",
+          "note": "整备区生效，首次刷新+3/6莱塔尼亚",
+          "preferRank": "elite"
+        },
+        {
+          "charId": "char_135_halo",
+          "note": "整备区叠最高盟约+2",
+          "preferRank": "normal"
+        },
+        {
+          "charId": "char_4203_kichi",
+          "note": "精锐后售出特招5阶，找核心",
+          "preferRank": "elite"
+        }
+      ],
+      "keyEquips": [
+        "chess_item_4_09_e_a",
+        "chess_item_3_07_e_a"
+      ]
+    },
+    "lateGame": {
+      "summary": "5~6本成型6莱塔尼亚+3奥术，薇薇安娜放大上限，阿米娅站黑键身后，纯烬艾雅法拉与逻各斯双法爆。",
+      "onBoard": [
+        {
+          "charId": "char_180_amgoat",
+          "note": "主C，火山爆发",
+          "preferRank": "elite"
+        },
+        {
+          "charId": "char_4046_ebnhlz",
+          "note": "叠层核心，站阿米娅前",
+          "preferRank": "elite"
+        },
+        {
+          "charId": "char_4098_vvana",
+          "note": "上限放大器，全图+7/14",
+          "preferRank": "elite"
+        },
+        {
+          "charId": "char_002_amiya",
+          "note": "站黑键身后，额外+1/+2",
+          "preferRank": "elite"
+        },
+        {
+          "charId": "char_1016_agoat2",
+          "note": "副C，击倒叠莱塔尼亚+聚合",
+          "preferRank": "elite"
+        },
+        {
+          "charId": "char_4133_logos",
+          "note": "奥术副核，转职莱塔尼亚后双法蒸",
+          "preferRank": "elite"
+        }
+      ],
+      "onBench": [
+        {
+          "charId": "char_4031_liesel",
+          "note": "整备区叠层",
+          "preferRank": "elite"
+        },
+        {
+          "charId": "char_135_halo",
+          "note": "整备区叠最高盟约",
+          "preferRank": "normal"
+        },
+        {
+          "charId": "char_4203_kichi",
+          "note": "精锐特招5阶补强",
+          "preferRank": "elite"
+        }
+      ],
+      "keyEquips": [
+        "chess_item_4_09_e_a",
+        "chess_item_3_07_e_a",
+        "chess_item_6_03_e_a"
+      ]
+    },
+    "bossFight": {
+      "summary": "6莱塔尼亚召唤海承伤并触发全员+20攻速，3奥术减抗破隐匿，精锐艾雅法拉与转职逻各斯法爆融化Boss。",
+      "onBoard": [
+        {
+          "charId": "char_180_amgoat",
+          "note": "主C，火山秒杀",
+          "preferRank": "elite"
+        },
+        {
+          "charId": "char_4133_logos",
+          "note": "转职莱塔尼亚，双法蒸",
+          "preferRank": "elite"
+        },
+        {
+          "charId": "char_4098_vvana",
+          "note": "上限放大器",
+          "preferRank": "elite"
+        },
+        {
+          "charId": "char_002_amiya",
+          "note": "站黑键/艾雅法拉身后",
+          "preferRank": "elite"
+        },
+        {
+          "charId": "char_4046_ebnhlz",
+          "note": "叠层核心",
+          "preferRank": "elite"
+        },
+        {
+          "charId": "char_1016_agoat2",
+          "note": "副C，击倒叠层",
+          "preferRank": "elite"
+        }
+      ],
+      "onBench": [
+        {
+          "charId": "char_4031_liesel",
+          "note": "整备区叠层",
+          "preferRank": "elite"
+        },
+        {
+          "charId": "char_135_halo",
+          "note": "整备区叠最高盟约",
+          "preferRank": "normal"
+        }
+      ],
+      "keyEquips": [
+        "chess_item_4_09_e_a",
+        "chess_item_3_07_e_a",
+        "chess_item_6_03_e_a"
+      ]
+    }
+  },
+  "stackingBreakdown": {
+    "nativeStackers": [
+      {
+        "charId": "char_4046_ebnhlz",
+        "mechanism": "击倒叠莱塔尼亚+1/14，精锐+2/28",
+        "preferRank": "elite",
+        "role": "stacker",
+        "note": "核心叠层手，搭配召唤物海抢击倒"
+      },
+      {
+        "charId": "char_180_amgoat",
+        "mechanism": "每叠2/1层双盟约提升技力回复与攻击力",
+        "preferRank": "elite",
+        "role": "stacker",
+        "note": "既是叠层手也是主C"
+      },
+      {
+        "charId": "char_1016_agoat2",
+        "mechanism": "击倒叠莱塔尼亚+聚合+2/2",
+        "preferRank": "elite",
+        "role": "stacker",
+        "note": "副叠层手，注意第一盟约是聚合"
+      },
+      {
+        "charId": "char_4031_liesel",
+        "mechanism": "首次刷新+3/6莱塔尼亚，整备区生效",
+        "preferRank": "elite",
+        "role": "stacker",
+        "note": "低阶枢纽，白嫖层数"
+      },
+      {
+        "charId": "char_499_kaitou",
+        "mechanism": "休整期结束+3莱塔尼亚+精准",
+        "preferRank": "normal",
+        "role": "stacker",
+        "note": "低阶过渡叠层"
+      }
+    ],
+    "supportAmplifiers": [
+      {
+        "charId": "char_4098_vvana",
+        "mechanism": "全图同盟约干员战斗期叠层上限+7/14",
+        "preferRank": "elite",
+        "role": "cap_mult",
+        "note": "核心上限放大器"
+      },
+      {
+        "charId": "char_002_amiya",
+        "mechanism": "身前一格每次叠层额外+1/+2且无视上限",
+        "preferRank": "elite",
+        "role": "extra_pierce",
+        "note": "站黑键或纯烬艾雅法拉身后"
+      },
+      {
+        "charId": "char_4179_monstr",
+        "mechanism": "周围八格叠层上限+30%",
+        "preferRank": "normal",
+        "role": "cap_mult",
+        "note": "可覆盖主叠层手"
+      },
+      {
+        "charId": "char_171_bldsk",
+        "mechanism": "使身前一格获得开技叠层+1/7特质",
+        "preferRank": "normal",
+        "role": "cap_mult",
+        "note": "白华法琳(1/7)配阿米娅常优于金华法琳(2/14)"
+      }
+    ],
+    "borrowedStackers": [
+      {
+        "charId": "char_4027_heyak",
+        "mechanism": "开技叠奥术+4，每场至多8层",
+        "preferRank": "either",
+        "role": "borrowed_stacker",
+        "borrowWindow": "4本至终局",
+        "replaceNote": "后期可被逻各斯/纯烬艾雅法拉替代，但奥术层数仍可保留"
+      },
+      {
+        "charId": "char_4058_pepe",
+        "mechanism": "沉睡/眩晕触发叠自身及身后一格盟约",
+        "preferRank": "either",
+        "role": "borrowed_stacker",
+        "borrowWindow": "中期过渡",
+        "replaceNote": "需转莱塔尼亚吃薇薇安娜上限，触发条件苛刻，后期可换黑键"
+      },
+      {
+        "charId": "char_485_pallas",
+        "mechanism": "休整期结束叠自身及身前一格+9",
+        "preferRank": "either",
+        "role": "borrowed_stacker",
+        "borrowWindow": "中期过渡",
+        "replaceNote": "后期换薇薇安娜或阿米娅"
+      }
+    ]
+  },
+  "terminalBreakdown": {
+    "nativeTerminals": [
+      {
+        "charId": "char_180_amgoat",
+        "note": "术士羊，4本易精锐，火山爆发主C",
+        "preferRank": "elite",
+        "role": "main_carry",
+        "keyEquips": [
+          "chess_item_4_09_e_a"
+        ]
+      },
+      {
+        "charId": "char_4133_logos",
+        "note": "奥术副核，转职莱塔尼亚后双法蒸",
+        "preferRank": "elite",
+        "role": "main_carry",
+        "keyEquips": [
+          "chess_item_4_09_e_a"
+        ]
+      },
+      {
+        "charId": "char_1016_agoat2",
+        "note": "纯烬艾雅法拉，击倒叠层副C",
+        "preferRank": "elite",
+        "role": "sub_carry"
+      }
+    ],
+    "transferTerminals": [
+      {
+        "charId": "char_4133_logos",
+        "equipId": "chess_item_4_09_e_a",
+        "targetBondId": "lethaniaShip",
+        "requiresIsomer": false,
+        "note": "逻各斯转莱塔尼亚，吃6莱乐部攻速与薇薇安娜上限，双法蒸核心",
+        "preferRank": "elite",
+        "role": "transfer_carry",
+        "keyEquips": [
+          "chess_item_4_09_e_a"
+        ]
+      }
+    ]
+  }
 }

@@ -13,11 +13,13 @@ from typing import Any
 
 import pytest
 
+from weishu_pipeline.cli import main as cli_main
 from weishu_pipeline.m3_models import WatermarkConfig, load_watermark_config
 from weishu_pipeline.paths import DIST_DIR, OVERRIDES_DIR
 from weishu_pipeline.validators.anti_hallucination import (
     save_to_review_queue,
     validate_archetype_draft,
+    validate_heuristics_list,
 )
 from weishu_pipeline.validators.merger import (
     merge_archetype_cards,
@@ -52,7 +54,7 @@ def _make_valid_four_courtyard_draft() -> dict[str, Any]:
     """Realistic draft using community slang & Chinese names to test full L3 pipeline."""
     return {
         "archetypeId": "arch_sargon_skillful_courtyard",
-        "title": "四合院灵巧萨尔贡转职叠层流",
+        "title": "萨尔贡 · 灵巧 · 谢拉格",
         "origin": "community_extracted",
         "verificationStatus": "verified",
         "pregameRequirements": ["建议局外携带佩佩与凛御银灰"],
@@ -89,8 +91,8 @@ def _make_valid_four_courtyard_draft() -> dict[str, Any]:
                 {"charId": "兔兔", "preferRank": "elite", "role": "extra_pierce"},
             ],
             "positionTopology": [
-                {"fromCharId": "凛御银灰", "toCharId": "佩佩", "relation": "back_of"},
-                {"fromCharId": "华法琳", "toCharId": "佩佩", "relation": "back_of"},
+                {"fromCharId": "凛御银灰", "toCharId": "佩佩", "relation": "front_of"},
+                {"fromCharId": "华法琳", "toCharId": "佩佩", "relation": "front_of"},
             ],
         },
         "transferAndRetrieval": {
@@ -511,7 +513,7 @@ def test_single_core_implicit_ban_trap_detected_and_auto_enriched(
 ) -> None:
     draft = {
         "archetypeId": "arch_kjerag_swift_machinegun",
-        "title": "迅捷雪猎冻河机关枪",
+        "title": "谢拉格 · 迅捷 · 乌萨斯",
         "origin": "agent_synthesized",
         "verificationStatus": "verified",  # should be downgraded to theorycrafted!
         "meta": {
@@ -745,3 +747,230 @@ def test_merge_archetype_cards_fuses_sources_and_records_conflict_notes(
     assert written[0].name == "arch_sargon_skillful_courtyard.json"
     reloaded = json.loads(written[0].read_text(encoding="utf-8"))
     assert reloaded == merged
+
+
+# ---------------------------------------------------------------------------
+# 10. W5 Rich Practical Guide Fields, Heuristics List & promote-draft CLI
+# ---------------------------------------------------------------------------
+
+
+def test_validate_w5_rich_fields_and_reject_invalid_ids(
+    bundle: dict[str, Any],
+    watermark: WatermarkConfig,
+    normalizer: EntityNormalizer,
+) -> None:
+    draft = _make_valid_four_courtyard_draft()
+    draft["practicalEval"] = {
+        "economy": {
+            "nativeEconUnits": ["异客"],
+            "nativeEconBonds": ["投资人"],
+            "econDescription": "异客产币浓茶，外挂远奇投平滑升本",
+            "econSlotFlexibility": "medium",
+            "recommendedEconPlugins": ["远见", "奇迹", "投资人"],
+        },
+        "ceiling": {
+            "universalStackers": [
+                {"charId": "佩佩", "utilization": "full", "note": "双轴叠层核心"}
+            ],
+            "supportAmplifiers": [
+                {"charId": "Mon3tr", "targetCharId": "佩佩", "note": "周围8格上限乘区"},
+                {"charId": "血魔", "targetCharId": "佩佩", "note": "留白华法琳"},
+            ],
+            "nativeStackingPower": "high",
+            "nativeStackingNote": "四合院百层上限",
+        },
+    }
+    draft["levelingGuide"] = [
+        {
+            "targetLevel": 4,
+            "timing": "第5~6回合",
+            "upgradeCondition": "血量健康直接上4找华法琳",
+            "holdOrRollCondition": "连败小搜稳场",
+        },
+        {
+            "targetLevel": 5,
+            "timing": "第8~9回合",
+            "upgradeCondition": "拿到白华法琳后速5找佩佩与凛御银灰",
+            "holdOrRollCondition": "5本搜齐四合院闭环再上6",
+        },
+    ]
+    draft["stageDrafting"] = {
+        "midGame": {
+            "summary": "4本找白华法琳与异客过渡",
+            "onBoard": [{"charId": "华法琳", "preferRank": "白", "note": "严禁合金"}],
+            "onBench": [{"charId": "老鲤", "preferRank": "either", "note": "整备区产钱"}],
+            "keyEquips": ["萨尔贡浓茶"],
+        },
+        "lateGame": {
+            "summary": "5本凑齐四合院",
+            "onBoard": [{"charId": "佩佩", "preferRank": "精锐", "note": "主叠层手"}],
+            "onBench": [{"charId": "凛御银灰", "preferRank": "either", "note": "凑精锐"}],
+            "keyEquips": ["变形同构体"],
+        },
+        "bossFight": {
+            "summary": "终局转职收割",
+            "onBoard": [{"charId": "锏", "preferRank": "elite", "note": "终局主C"}],
+            "onBench": [{"charId": "老鲤", "preferRank": "either", "note": "整备产钱"}],
+            "keyEquips": ["谢拉格不融冰"],
+        },
+    }
+    draft["stackingBreakdown"] = {
+        "nativeStackers": [
+            {"charId": "佩佩", "preferRank": "elite", "role": "stacker", "mechanism": "睡晕双上限"}
+        ],
+        "supportAmplifiers": [
+            {"charId": "兔兔", "preferRank": "elite", "role": "extra_pierce", "mechanism": "穿上限+2"}
+        ],
+        "borrowedStackers": [
+            {
+                "charId": "霍尔海雅",
+                "preferRank": "either",
+                "role": "borrowed_stacker",
+                "mechanism": "开技能叠层",
+                "borrowWindow": "4~5本过渡",
+                "replaceNote": "四合院成型后替换",
+            }
+        ],
+    }
+    draft["terminalBreakdown"] = {
+        "nativeTerminals": [
+            {"charId": "佩佩", "preferRank": "elite", "role": "main_carry", "note": "高攻速收割"}
+        ],
+        "transferTerminals": [
+            {
+                "charId": "佩佩",
+                "preferRank": "elite",
+                "role": "transfer_carry",
+                "equipId": "不融冰",
+                "targetBondId": "谢拉格",
+                "requiresIsomer": True,
+                "note": "转谢拉格拿独立增伤",
+            }
+        ],
+    }
+
+    res = validate_archetype_draft(draft, bundle, watermark, normalizer=normalizer)
+    assert res.passed is True, res.issues
+    assert res.issues == []
+    assert res.card is not None
+    assert res.card["practicalEval"]["economy"]["recommendedEconPlugins"] == [
+        "visiShip",
+        "miraShip",
+        "investShip",
+    ]
+    assert res.card["terminalBreakdown"]["transferTerminals"][0]["equipId"] == "chess_item_4_10_e_a"
+    assert res.card["stageDrafting"]["midGame"]["onBoard"][0]["preferRank"] == "normal"
+
+    # Reject non-econ bond in recommendedEconPlugins
+    bad_econ = copy.deepcopy(draft)
+    bad_econ["practicalEval"]["economy"]["recommendedEconPlugins"] = ["炎"]
+    res_bad_econ = validate_archetype_draft(bad_econ, bundle, watermark, normalizer=normalizer)
+    assert res_bad_econ.passed is False
+    assert any(i.code == "INVALID_ECON_PLUGIN" for i in res_bad_econ.issues)
+
+    # Reject hallucinated charId in stageDrafting and mismatched transferTerminal equip
+    bad_rich = copy.deepcopy(draft)
+    bad_rich["stageDrafting"]["midGame"]["onBoard"].append({"charId": "不存在干员", "note": "x"})
+    bad_rich["terminalBreakdown"]["transferTerminals"][0]["equipId"] = "萨尔贡浓茶"
+    res_bad_rich = validate_archetype_draft(bad_rich, bundle, watermark, normalizer=normalizer)
+    assert res_bad_rich.passed is False
+    assert any(i.code == "UNRESOLVED_ENTITY" for i in res_bad_rich.issues)
+    assert any(i.code == "INVALID_TRANSFER_EQUIP" for i in res_bad_rich.issues)
+
+
+def test_validate_heuristics_list_normalizes_and_filters_invalid(
+    bundle: dict[str, Any],
+    normalizer: EntityNormalizer,
+) -> None:
+    entries = [
+        {
+            "id": "h_test_valid",
+            "category": "cross_bond_aim",
+            "title": "铃兰对仇白测试",
+            "summary": "省流",
+            "detail": "详情",
+            "requiredAliveUnits": ["铃兰", "仇白"],
+            "requiredAliveBonds": ["叙拉古", "炎"],
+            "relatedUnitIds": ["铃兰"],
+            "relatedBondIds": ["炎"],
+            "applicableArchetypeIds": ["yan_kjerag_dual_cap"],
+            "stage": "mid",
+            "origin": "community_extracted",
+            "verified": True,
+        },
+        {
+            "id": "h_test_bad",
+            "category": "anti_pitfall",
+            "title": "非法干员测试",
+            "summary": "省流",
+            "detail": "详情",
+            "requiredAliveUnits": ["胡编干员"],
+            "requiredAliveBonds": [],
+            "relatedUnitIds": [],
+            "relatedBondIds": [],
+            "applicableArchetypeIds": [],
+            "stage": "any",
+            "origin": "manual",
+            "verified": True,
+        },
+    ]
+    valid, issues = validate_heuristics_list(entries, bundle, normalizer=normalizer)
+    assert len(valid) == 1
+    assert valid[0]["requiredAliveUnits"] == ["char_358_lisa", "char_4082_qiubai"]
+    assert valid[0]["requiredAliveBonds"] == ["siracusaShip", "yanShip"]
+    assert len(issues) == 1
+    assert issues[0].code == "UNRESOLVED_ENTITY"
+
+
+def test_cli_promote_draft_success_and_failure(
+    tmp_path: Path,
+) -> None:
+    drafts_dir = tmp_path / "drafts"
+    out_dir = tmp_path / "verified"
+    drafts_dir.mkdir(parents=True, exist_ok=True)
+
+    valid_draft = _make_valid_four_courtyard_draft()
+    valid_draft["archetypeId"] = "draft_promote_test"
+    valid_draft["origin"] = "agent_synthesized"
+    valid_draft["verificationStatus"] = "theorycrafted"
+    draft_file = drafts_dir / "draft_promote_test.json"
+    draft_file.write_text(json.dumps(valid_draft, ensure_ascii=False), encoding="utf-8")
+
+    rc = cli_main(
+        [
+            "promote-draft",
+            "draft_promote_test",
+            "--drafts-dir",
+            str(drafts_dir),
+            "--out-dir",
+            str(out_dir),
+        ]
+    )
+    assert rc == 0
+    assert not draft_file.exists()
+    promoted_file = out_dir / "draft_promote_test.json"
+    assert promoted_file.exists()
+    promoted = json.loads(promoted_file.read_text(encoding="utf-8"))
+    assert promoted["verificationStatus"] == "verified"
+    assert promoted["meta"]["status"] == "active"
+
+    # Invalid draft must fail with exit code 1 and not write output
+    bad_draft = _make_valid_four_courtyard_draft()
+    bad_draft["archetypeId"] = "draft_bad_test"
+    bad_draft["banConstraints"]["mustAliveBonds"].append("不存在盟约")
+    bad_file = drafts_dir / "draft_bad_test.json"
+    bad_file.write_text(json.dumps(bad_draft, ensure_ascii=False), encoding="utf-8")
+
+    rc_bad = cli_main(
+        [
+            "promote-draft",
+            "draft_bad_test",
+            "--drafts-dir",
+            str(drafts_dir),
+            "--out-dir",
+            str(out_dir),
+        ]
+    )
+    assert rc_bad == 1
+    assert bad_file.exists()
+    assert not (out_dir / "draft_bad_test.json").exists()

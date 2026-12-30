@@ -22,6 +22,16 @@ export type BundleManifest = DataBundleManifest;
 
 export type BondCategory = 'core' | 'sub_combat' | 'sub_bench' | 'special';
 
+export interface BondFormulaParam {
+  index: number;
+  format?: string;
+  base: number;
+  perStack: number;
+  baseKey?: string;
+  perStackKey?: string;
+  maxValue?: number;
+}
+
 export interface BondDef {
   bondId: string;
   name: string;
@@ -36,6 +46,8 @@ export interface BondDef {
   transferEquipId?: string;
   buffBlackboard: Record<string, number>;
   descRendered: string;
+  effectTemplate?: string;
+  effectParams?: BondFormulaParam[];
 }
 
 export type GarrisonStackKind =
@@ -180,6 +192,104 @@ export interface StrategyDef {
   mechanicsNotes?: string;
 }
 
+export type HeuristicCategory =
+  | 'borrowed_stacker'
+  | 'cross_bond_aim'
+  | 'economy_plugin'
+  | 'transfer_terminal'
+  | 'anti_pitfall'
+  | 'pivot_rule';
+
+export interface TacticalHeuristic {
+  id: string;
+  category: HeuristicCategory;
+  title: string;
+  summary: string;
+  detail: string;
+  requiredAliveUnits: string[];
+  requiredAliveBonds: string[];
+  relatedUnitIds: string[];
+  relatedBondIds: string[];
+  applicableArchetypeIds: string[];
+  stage: 'early' | 'mid' | 'late' | 'boss' | 'any';
+  origin: 'manual' | 'community_extracted' | 'ai_discovered';
+  verified: boolean;
+  sourceNote?: string;
+}
+
+export type EconPluginBondId = 'visiShip' | 'miraShip' | 'investShip';
+
+export interface ArchetypePracticalEval {
+  economy: {
+    nativeEconUnits: string[];
+    nativeEconBonds: string[];
+    econDescription: string;
+    econSlotFlexibility: 'high' | 'medium' | 'low';
+    recommendedEconPlugins: EconPluginBondId[];
+  };
+  ceiling: {
+    universalStackers: Array<{
+      charId: string;
+      utilization: 'full' | 'partial';
+      note: string;
+    }>;
+    supportAmplifiers: Array<{
+      charId: string;
+      targetCharId?: string;
+      note: string;
+    }>;
+    nativeStackingPower: 'high' | 'medium' | 'low';
+    nativeStackingNote: string;
+  };
+}
+
+export interface LevelingGuideStep {
+  targetLevel: number;
+  timing: string;
+  upgradeCondition: string;
+  holdOrRollCondition: string;
+}
+
+export interface StageBoardUnitSlot {
+  charId: string;
+  preferRank?: 'normal' | 'elite' | 'either';
+  note: string;
+}
+
+export interface StageBoardPlan {
+  summary: string;
+  onBoard: StageBoardUnitSlot[];
+  onBench: StageBoardUnitSlot[];
+  keyEquips?: string[];
+}
+
+export interface StackerGuideEntry {
+  charId: string;
+  preferRank?: 'normal' | 'elite' | 'either';
+  role?: string;
+  mechanism: string;
+  note?: string;
+}
+
+export interface BorrowedStackerGuideEntry extends StackerGuideEntry {
+  borrowWindow: string;
+  replaceNote: string;
+}
+
+export interface TerminalGuideEntry {
+  charId: string;
+  preferRank?: 'normal' | 'elite' | 'either';
+  role?: string;
+  keyEquips?: string[];
+  note: string;
+}
+
+export interface TransferTerminalGuideEntry extends TerminalGuideEntry {
+  equipId: string;
+  targetBondId: string;
+  requiresIsomer: boolean;
+}
+
 export type ArchetypeOrigin = 'community_extracted' | 'manual' | 'agent_synthesized';
 export type VerificationStatus = 'verified' | 'needs_review' | 'theorycrafted';
 export type ArchetypeLifecycleStatus = 'active' | 'needs_review' | 'deprecated';
@@ -259,6 +369,22 @@ export interface ArchetypeCard {
     pitfalls: string[];
     bossCounters: Array<{ bossId?: string; tip: string }>;
   };
+  practicalEval?: ArchetypePracticalEval;
+  levelingGuide?: LevelingGuideStep[];
+  stageDrafting?: {
+    midGame: StageBoardPlan;
+    lateGame: StageBoardPlan;
+    bossFight: StageBoardPlan;
+  };
+  stackingBreakdown?: {
+    nativeStackers: StackerGuideEntry[];
+    supportAmplifiers: StackerGuideEntry[];
+    borrowedStackers: BorrowedStackerGuideEntry[];
+  };
+  terminalBreakdown?: {
+    nativeTerminals: TerminalGuideEntry[];
+    transferTerminals: TransferTerminalGuideEntry[];
+  };
   sources: Array<{
     platform: 'bilibili' | 'nga' | 'heybox' | 'prts' | 'agent_synthesis';
     author: string;
@@ -317,5 +443,6 @@ export interface StrongholdBundle {
   strategies: StrategyDef[];
   archetypes: ArchetypeCard[];
   transitionModules?: TransitionModule[];
+  heuristics?: TacticalHeuristic[];
   mechanicsConfig: MechanicsConfig;
 }

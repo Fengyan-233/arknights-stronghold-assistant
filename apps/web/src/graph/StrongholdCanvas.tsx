@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useMemo, useRef } from 'react';
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import {
   CanvasEvent,
   Graph,
@@ -12,34 +12,33 @@ import type { NetworkLayoutType, StrongholdCanvasProps } from '../panels/contrac
 import { useStrongholdStore } from '../store/useStrongholdStore';
 import { GraphToolbar } from './GraphToolbar';
 import {
-  buildMindmapGraphData,
-  type MindmapNodeMeta,
-} from './mindmapBuilder';
-import {
   buildNetworkGraphData,
   parseGraphNodeId,
   toGraphNodeId,
 } from './networkBuilder';
 import {
+  buildNetworkSpriteMap,
   CANVAS_BG,
-  MINDMAP_EDGE_STATES,
-  MINDMAP_NODE_STATES,
   NETWORK_EDGE_STATES,
   NETWORK_NODE_STATES,
 } from './theme';
 
+const MIN_ZOOM = 0.18;
+const MAX_ZOOM = 3.2;
+
 function getNetworkLayoutOptions(
   layoutType: NetworkLayoutType,
   focusNodeId?: string | null,
+  showCoreHubs = false,
 ): LayoutOptions {
   if (layoutType === 'radial') {
     return {
       type: 'radial',
-      unitRadius: 150,
-      linkDistance: 135,
+      unitRadius: 155,
+      linkDistance: 140,
       preventOverlap: true,
       strictRadial: false,
-      nodeSize: 44,
+      nodeSize: 48,
       maxIteration: 300,
       focusNode: focusNodeId ?? undefined,
     };
@@ -49,23 +48,36 @@ function getNetworkLayoutOptions(
       type: 'antv-dagre',
       rankdir: 'TB',
       ranker: 'tight-tree',
-      nodesep: 24,
-      ranksep: 76,
+      nodesep: 28,
+      ranksep: 82,
     };
   }
-  // Default: fast deterministic d3-force without slow tick stutter
+  // Partitioned deterministic d3-force: gentle anchor forces keep sub_bench (top),
+  // sub_combat (middle ring), special (bottom), and core-only pocket cleanly separated
   return {
     type: 'd3-force',
     preventOverlap: true,
     collide: {
       radius: (d: { data?: Record<string, unknown> }) =>
-        d.data?.kind === 'bond' ? 38 : d.data?.kind === 'equip' ? 24 : 23,
-      strength: 0.9,
-      iterations: 2,
+        d.data?.kind === 'bond' ? 42 : d.data?.kind === 'equip' ? 26 : 26,
+      strength: 0.92,
+      iterations: 3,
     },
     manyBody: {
       strength: (d: { data?: Record<string, unknown> }) =>
-        d.data?.kind === 'bond' ? -360 : -140,
+        d.data?.kind === 'bond' ? (showCoreHubs ? -340 : -420) : -125,
+    },
+    x: {
+      x: (d: { data?: Record<string, unknown> }) =>
+        typeof d.data?.anchorX === 'number' ? d.data.anchorX : 0,
+      strength: (d: { data?: Record<string, unknown> }) =>
+        d.data?.kind === 'bond' ? 0.55 : 0.18,
+    },
+    y: {
+      y: (d: { data?: Record<string, unknown> }) =>
+        typeof d.data?.anchorY === 'number' ? d.data.anchorY : 0,
+      strength: (d: { data?: Record<string, unknown> }) =>
+        d.data?.kind === 'bond' ? 0.55 : 0.18,
     },
     link: {
       distance: (e: { data?: Record<string, unknown> }) => {
@@ -73,32 +85,19 @@ function getNetworkLayoutOptions(
         if (k === 'transfer') return 95;
         if (k === 'synergy') return 145;
         if (k === 'retrieval') return 160;
-        return e.data?.isFirstBond ? 92 : 122;
+        return e.data?.isFirstBond ? 86 : 112;
       },
       strength: (e: { data?: Record<string, unknown> }) =>
-        e.data?.kind === 'membership' ? 0.55 : 0.18,
+        e.data?.kind === 'membership' ? 0.52 : 0.16,
     },
-    alphaDecay: 0.055,
+    alphaDecay: 0.06,
     animation: false,
-  };
-}
-
-function getMindmapLayoutOptions(): LayoutOptions {
-  return {
-    type: 'compact-box',
-    direction: 'LR',
-    getWidth: (d: { data?: Record<string, unknown> }) =>
-      typeof d.data?.boxWidth === 'number' ? d.data.boxWidth : 244,
-    getHeight: (d: { data?: Record<string, unknown> }) =>
-      typeof d.data?.boxHeight === 'number' ? d.data.boxHeight : 44,
-    getVGap: () => 12,
-    getHGap: () => 56,
   };
 }
 
 /**
  * Preserves existing rendered coordinates of nodes during incremental network updates
- * (e.g. Ban pruning without hiding or expanding on-demand equip diamond nodes around focus)
+ * (Ban pruning, sprite hydration, core filter highlight, on-demand equip expansion)
  * so the canvas stays 100% stable and completes updates in <50ms without re-layout jitter.
  */
 function preserveExistingPositions(
@@ -137,10 +136,9 @@ function preserveExistingPositions(
       }
     }
 
-    // Place newly expanded on-demand equip nodes cleanly around the focused node
     if (id.startsWith('equip:') && focusPos) {
       const angle = (newEquipIdx * Math.PI * 2) / 6 - Math.PI / 4;
-      const radius = 84 + (newEquipIdx % 2) * 18;
+      const radius = 88 + (newEquipIdx % 2) * 18;
       newEquipIdx += 1;
       return {
         ...node,
@@ -185,68 +183,128 @@ function safeDestroyGraph(graph: Graph | null): void {
 }
 
 /**
- * AntV G6 v5 Pure-Canvas Graph & Mindmap Workbench (`StrongholdCanvas`).
- * Strict red line: Canvas renderer ONLY — ZERO HTML/React nodes inside G6.
+ * AntV G6 v5 Pure-Canvas Tactical Network Workbench (`StrongholdCanvas`).
+ * Strict red lines:
+ * - Pure Canvas renderer ONLY — ZERO HTML/React DOM nodes inside G6.
+ * - Real PRTS WebP avatars + top-left core faction badges composited offscreen via Canvas.
+ * - Default Sub-Bond Partitioned Skeleton (`showCoreHubs = false`) with Core Faction highlight filter.
+ * - Native 2-finger mobile pinch-to-zoom preserving 1-finger pan & tap.
  */
 export function StrongholdCanvas(props: StrongholdCanvasProps) {
   const {
     bundle,
     banResult,
     forwardRadar,
-    recommendResult,
     graphMode,
     networkLayout,
     hideBannedNodes,
     edgeToggles,
     selectedEntity,
     lockedWantBondIds,
-    mindmapFocusId,
     highlightedRetrievalPath,
-    shopLevelL,
     onSelectEntity,
     onToggleWantBond,
-    onOpenMindmapFor,
-    onImportStackingPreset,
-    onImportDpsPreset,
+    showCoreHubs: showCoreHubsProp,
+    coreFilterBondId: coreFilterBondIdProp,
+    onToggleShowCoreHubs: onToggleShowCoreHubsProp,
+    onChangeCoreFilterBondId: onChangeCoreFilterBondIdProp,
+    onChangeGraphMode: onChangeGraphModeProp,
     className,
   } = props;
 
-  // Store UI control setters used by the floating GraphToolbar HUD
-  const setGraphMode = useStrongholdStore((s) => s.setGraphMode);
+  // Store UI control setters & state fallbacks
+  const storeSetGraphMode = useStrongholdStore((s) => s.setGraphMode);
   const setNetworkLayout = useStrongholdStore((s) => s.setNetworkLayout);
   const setHideBannedNodes = useStrongholdStore((s) => s.setHideBannedNodes);
+  const storeShowCoreHubs = useStrongholdStore((s) => s.showCoreHubs);
+  const storeSetShowCoreHubs = useStrongholdStore((s) => s.setShowCoreHubs);
+  const storeCoreFilterBondId = useStrongholdStore((s) => s.coreFilterBondId);
+  const storeSetCoreFilterBondId = useStrongholdStore((s) => s.setCoreFilterBondId);
   const toggleEdgeLayer = useStrongholdStore((s) => s.toggleEdgeLayer);
   const setHighlightedRetrievalPath = useStrongholdStore((s) => s.setHighlightedRetrievalPath);
+
+  const showCoreHubs = showCoreHubsProp ?? storeShowCoreHubs;
+  const coreFilterBondId =
+    coreFilterBondIdProp !== undefined ? coreFilterBondIdProp : storeCoreFilterBondId;
+
+  const handleChangeGraphMode = onChangeGraphModeProp ?? storeSetGraphMode;
+  const handleToggleShowCoreHubs = useCallback(() => {
+    if (onToggleShowCoreHubsProp) {
+      onToggleShowCoreHubsProp();
+    } else {
+      storeSetShowCoreHubs(!showCoreHubs);
+    }
+  }, [onToggleShowCoreHubsProp, storeSetShowCoreHubs, showCoreHubs]);
+
+  const handleChangeCoreFilterBondId = useCallback(
+    (bondId: string | null) => {
+      if (onChangeCoreFilterBondIdProp) {
+        onChangeCoreFilterBondIdProp(bondId);
+      } else {
+        storeSetCoreFilterBondId(bondId);
+      }
+    },
+    [onChangeCoreFilterBondIdProp, storeSetCoreFilterBondId],
+  );
 
   const containerRef = useRef<HTMLDivElement | null>(null);
   const graphRef = useRef<Graph | null>(null);
   const lastLayoutSigRef = useRef<string>('');
   const renderSeqRef = useRef<number>(0);
 
-  // Latest callbacks in ref so G6 event listeners never re-bind or close over stale props
+  // Offscreen composited Canvas sprites (unit portraits + top-left core badges & bond emblems)
+  const [spriteMap, setSpriteMap] = useState<Record<string, string>>({});
+
+  const guaranteedAnchorChessIds = useMemo(
+    () => new Set(forwardRadar.guaranteed.map((op) => op.anchor.chessId)),
+    [forwardRadar.guaranteed],
+  );
+
+  useEffect(() => {
+    let active = true;
+    void buildNetworkSpriteMap({
+      bundle,
+      banResult,
+      lockedWantBondIds,
+      guaranteedAnchorChessIds,
+    }).then((nextSprites) => {
+      if (active && Object.keys(nextSprites).length > 0) {
+        setSpriteMap(nextSprites);
+      }
+    });
+    return () => {
+      active = false;
+    };
+  }, [bundle, banResult, lockedWantBondIds, guaranteedAnchorChessIds]);
+
   const handlersRef = useRef({
-    graphMode,
     selectedEntity,
     onSelectEntity,
     onToggleWantBond,
-    onOpenMindmapFor,
-    onImportStackingPreset,
-    onImportDpsPreset,
   });
   handlersRef.current = {
-    graphMode,
     selectedEntity,
     onSelectEntity,
     onToggleWantBond,
-    onOpenMindmapFor,
-    onImportStackingPreset,
-    onImportDpsPreset,
   };
 
-  // Build Modal 1 (Network) or Modal 2 (Mindmap) pure-Canvas G6 v5 graph data
-  const networkBuild = useMemo(() => {
-    if (graphMode !== 'network') return null;
-    return buildNetworkGraphData({
+  // Build pure-Canvas G6 v5 graph data
+  const networkBuild = useMemo(
+    () =>
+      buildNetworkGraphData({
+        bundle,
+        banResult,
+        forwardRadar,
+        hideBannedNodes,
+        edgeToggles,
+        selectedEntity,
+        lockedWantBondIds,
+        highlightedRetrievalPath,
+        showCoreHubs,
+        coreFilterBondId,
+        spriteMap,
+      }),
+    [
       bundle,
       banResult,
       forwardRadar,
@@ -255,49 +313,18 @@ export function StrongholdCanvas(props: StrongholdCanvasProps) {
       selectedEntity,
       lockedWantBondIds,
       highlightedRetrievalPath,
-    });
-  }, [
-    graphMode,
-    bundle,
-    banResult,
-    forwardRadar,
-    hideBannedNodes,
-    edgeToggles,
-    selectedEntity,
-    lockedWantBondIds,
-    highlightedRetrievalPath,
-  ]);
-
-  const mindmapBuild = useMemo(() => {
-    if (graphMode !== 'mindmap') return null;
-    return buildMindmapGraphData({
-      bundle,
-      banResult,
-      forwardRadar,
-      recommendResult,
-      mindmapFocusId,
-      selectedEntity,
-      lockedWantBondIds,
-      shopLevelL,
-    });
-  }, [
-    graphMode,
-    bundle,
-    banResult,
-    forwardRadar,
-    recommendResult,
-    mindmapFocusId,
-    selectedEntity,
-    lockedWantBondIds,
-    shopLevelL,
-  ]);
+      showCoreHubs,
+      coreFilterBondId,
+      spriteMap,
+    ],
+  );
 
   const coreBonds = useMemo(
     () => bundle.bonds.filter((b) => b.category === 'core'),
     [bundle.bonds],
   );
 
-  // Initialize single AntV G6 v5 pure Canvas instance on mount + ResizeObserver
+  // Initialize single AntV G6 v5 pure Canvas instance on mount + ResizeObserver + Mobile Pinch-to-Zoom
   useEffect(() => {
     const container = containerRef.current;
     if (!container) return;
@@ -311,8 +338,8 @@ export function StrongholdCanvas(props: StrongholdCanvasProps) {
       height,
       background: CANVAS_BG,
       autoFit: 'view',
-      padding: [48, 32, 48, 32],
-      zoomRange: [0.18, 3.2],
+      padding: [76, 32, 52, 32],
+      zoomRange: [MIN_ZOOM, MAX_ZOOM],
       animation: false,
       behaviors: ['drag-canvas', 'zoom-canvas', 'drag-element'],
       node: {
@@ -328,29 +355,6 @@ export function StrongholdCanvas(props: StrongholdCanvasProps) {
       const nodeId = evt.target?.id ? String(evt.target.id) : '';
       if (!nodeId) return;
       const h = handlersRef.current;
-
-      if (h.graphMode === 'mindmap') {
-        try {
-          const datum = graph.getNodeData(nodeId);
-          const meta = datum?.data as unknown as MindmapNodeMeta | undefined;
-          const action = meta?.action;
-          if (!action || action.type === 'none') return;
-
-          if (action.type === 'import_stacking') {
-            h.onImportStackingPreset?.(action.unitIds);
-          } else if (action.type === 'import_dps') {
-            h.onImportDpsPreset?.(action.charId);
-          } else if (action.type === 'pivot_mindmap') {
-            h.onOpenMindmapFor(action.focusId);
-          } else if (action.type === 'select_entity') {
-            h.onSelectEntity(action.entity);
-          }
-        } catch {
-          // Node may have been replaced mid-click
-        }
-        return;
-      }
-
       const entity = parseGraphNodeId(nodeId);
       if (!entity) return;
       if (
@@ -366,7 +370,6 @@ export function StrongholdCanvas(props: StrongholdCanvasProps) {
 
     graph.on(NodeEvent.CONTEXT_MENU, (evt: IElementEvent) => {
       const h = handlersRef.current;
-      if (h.graphMode !== 'network') return;
       const nodeId = evt.target?.id ? String(evt.target.id) : '';
       const entity = parseGraphNodeId(nodeId);
       if (entity?.kind === 'bond') {
@@ -377,7 +380,7 @@ export function StrongholdCanvas(props: StrongholdCanvasProps) {
 
     graph.on(CanvasEvent.CLICK, () => {
       const h = handlersRef.current;
-      if (h.graphMode === 'network' && h.selectedEntity) {
+      if (h.selectedEntity) {
         h.onSelectEntity(null);
       }
     });
@@ -385,7 +388,78 @@ export function StrongholdCanvas(props: StrongholdCanvasProps) {
     graphRef.current = graph;
     lastLayoutSigRef.current = '';
 
-    let rafId = 0;
+    // Native 2-finger mobile pinch-to-zoom handler (preserves 1-finger drag-canvas & tap-node)
+    let pinching = false;
+    let pinchStartDist = 0;
+    let pinchStartZoom = 1;
+    let pinchRafId = 0;
+    let pendingZoom: { zoom: number; midpoint: [number, number] } | null = null;
+
+    const getTouchMetrics = (touches: TouchList) => {
+      const t0 = touches[0]!;
+      const t1 = touches[1]!;
+      const dx = t1.clientX - t0.clientX;
+      const dy = t1.clientY - t0.clientY;
+      const dist = Math.hypot(dx, dy);
+      const rect = container.getBoundingClientRect();
+      const midpoint: [number, number] = [
+        (t0.clientX + t1.clientX) / 2 - rect.left,
+        (t0.clientY + t1.clientY) / 2 - rect.top,
+      ];
+      return { dist, midpoint };
+    };
+
+    const onTouchStart = (e: TouchEvent) => {
+      if (e.touches.length === 2 && graphRef.current && graphRef.current.rendered && !graphRef.current.destroyed) {
+        e.preventDefault();
+        const { dist } = getTouchMetrics(e.touches);
+        if (dist > 8) {
+          pinching = true;
+          pinchStartDist = dist;
+          pinchStartZoom = graphRef.current.getZoom();
+        }
+      }
+    };
+
+    const onTouchMove = (e: TouchEvent) => {
+      if (!pinching || e.touches.length !== 2) return;
+      const g = graphRef.current;
+      if (!g || !g.rendered || g.destroyed) return;
+      e.preventDefault();
+
+      const { dist, midpoint } = getTouchMetrics(e.touches);
+      if (pinchStartDist <= 0 || dist <= 0) return;
+
+      const scaleRatio = dist / pinchStartDist;
+      const nextZoom = Math.min(MAX_ZOOM, Math.max(MIN_ZOOM, pinchStartZoom * scaleRatio));
+      pendingZoom = { zoom: nextZoom, midpoint };
+
+      if (!pinchRafId) {
+        pinchRafId = requestAnimationFrame(() => {
+          pinchRafId = 0;
+          const payload = pendingZoom;
+          pendingZoom = null;
+          const activeGraph = graphRef.current;
+          if (payload && activeGraph && activeGraph.rendered && !activeGraph.destroyed) {
+            void activeGraph.zoomTo(payload.zoom, false, payload.midpoint);
+          }
+        });
+      }
+    };
+
+    const onTouchEnd = (e: TouchEvent) => {
+      if (e.touches.length < 2) {
+        pinching = false;
+        pinchStartDist = 0;
+      }
+    };
+
+    container.addEventListener('touchstart', onTouchStart, { passive: false });
+    container.addEventListener('touchmove', onTouchMove, { passive: false });
+    container.addEventListener('touchend', onTouchEnd, { passive: true });
+    container.addEventListener('touchcancel', onTouchEnd, { passive: true });
+
+    let resizeRafId = 0;
     const resizeObserver = new ResizeObserver((entries) => {
       const entry = entries[0];
       if (!entry || !graphRef.current || graphRef.current.destroyed) return;
@@ -393,8 +467,8 @@ export function StrongholdCanvas(props: StrongholdCanvasProps) {
       const nextH = Math.floor(entry.contentRect.height);
       if (nextW < 50 || nextH < 50) return;
 
-      cancelAnimationFrame(rafId);
-      rafId = requestAnimationFrame(() => {
+      cancelAnimationFrame(resizeRafId);
+      resizeRafId = requestAnimationFrame(() => {
         const g = graphRef.current;
         if (g && g.rendered && !g.destroyed) {
           g.resize(nextW, nextH);
@@ -404,7 +478,12 @@ export function StrongholdCanvas(props: StrongholdCanvasProps) {
     resizeObserver.observe(container);
 
     return () => {
-      cancelAnimationFrame(rafId);
+      cancelAnimationFrame(resizeRafId);
+      cancelAnimationFrame(pinchRafId);
+      container.removeEventListener('touchstart', onTouchStart);
+      container.removeEventListener('touchmove', onTouchMove);
+      container.removeEventListener('touchend', onTouchEnd);
+      container.removeEventListener('touchcancel', onTouchEnd);
       resizeObserver.disconnect();
       renderSeqRef.current += 1;
       safeDestroyGraph(graph);
@@ -413,10 +492,10 @@ export function StrongholdCanvas(props: StrongholdCanvasProps) {
     };
   }, []);
 
-  // Synchronize graph data, layout, and <50ms incremental state updates
+  // Synchronize graph data, layout, and <50ms incremental state/sprite updates
   useEffect(() => {
     const graph = graphRef.current;
-    if (!graph || graph.destroyed) return;
+    if (!graph || graph.destroyed || graphMode !== 'network') return;
 
     let cancelled = false;
     const seq = ++renderSeqRef.current;
@@ -424,85 +503,61 @@ export function StrongholdCanvas(props: StrongholdCanvasProps) {
     const run = async () => {
       if (cancelled || graph.destroyed || seq !== renderSeqRef.current) return;
       try {
-        if (graphMode === 'mindmap' && mindmapBuild) {
-          const layoutSig = `mindmap:${mindmapBuild.target.kind}:${mindmapBuild.target.id}:${bundle.manifest.bundleVersion}:${banResult.effectiveBannedBondIds.join(',')}:${shopLevelL}`;
-          if (layoutSig === lastLayoutSigRef.current && graph.rendered) {
-            return;
-          }
+        const layoutSig = `network:${networkLayout}:core=${showCoreHubs ? 1 : 0}:hide=${
+          hideBannedNodes ? 1 : 0
+        }:banned=${
+          hideBannedNodes ? banResult.effectiveBannedBondIds.join(',') : 'all'
+        }:bundle=${bundle.manifest.bundleVersion}`;
 
+        const needsFullLayout = layoutSig !== lastLayoutSigRef.current || !graph.rendered;
+
+        const focusNodeId = selectedEntity
+          ? selectedEntity.kind === 'unit'
+            ? (() => {
+                const u = bundle.units.find(
+                  (x) => x.chessId === selectedEntity.id || x.charId === selectedEntity.id,
+                );
+                return u ? `unit:${u.chessId}` : null;
+              })()
+            : toGraphNodeId(selectedEntity)
+          : null;
+
+        if (needsFullLayout) {
           safeStopLayout(graph);
-          graph.setNode({ state: MINDMAP_NODE_STATES });
-          graph.setEdge({ state: MINDMAP_EDGE_STATES });
-          graph.setBehaviors(['drag-canvas', 'zoom-canvas']);
-          graph.setLayout(getMindmapLayoutOptions());
-          graph.setData(mindmapBuild.data);
+          graph.setNode({ state: NETWORK_NODE_STATES });
+          graph.setEdge({ state: NETWORK_EDGE_STATES });
+          graph.setBehaviors(['drag-canvas', 'zoom-canvas', 'drag-element']);
+          graph.setLayout(getNetworkLayoutOptions(networkLayout, focusNodeId, showCoreHubs));
+          graph.setData(networkBuild.data);
 
           await graph.render();
           if (cancelled || seq !== renderSeqRef.current || graph.destroyed) return;
 
           lastLayoutSigRef.current = layoutSig;
+          await graph.setElementState(networkBuild.statesById, false);
+          if (cancelled || seq !== renderSeqRef.current || graph.destroyed) return;
           await graph.fitView({ when: 'always', direction: 'both' }, false);
-          return;
-        }
+        } else {
+          const { patched, allExistingHadPositions } = preserveExistingPositions(
+            graph,
+            networkBuild.data,
+            focusNodeId,
+          );
 
-        if (graphMode === 'network' && networkBuild) {
-          // Structural signature that requires full layout recomputation
-          const layoutSig = `network:${networkLayout}:hide=${hideBannedNodes ? 1 : 0}:bannedCount=${
-            hideBannedNodes ? banResult.effectiveBannedBondIds.join(',') : 'all'
-          }:bundle=${bundle.manifest.bundleVersion}`;
-
-          const needsFullLayout = layoutSig !== lastLayoutSigRef.current || !graph.rendered;
-
-          const focusNodeId = selectedEntity
-            ? selectedEntity.kind === 'unit'
-              ? (() => {
-                  const u = bundle.units.find(
-                    (x) => x.chessId === selectedEntity.id || x.charId === selectedEntity.id,
-                  );
-                  return u ? `unit:${u.chessId}` : null;
-                })()
-              : toGraphNodeId(selectedEntity)
-            : null;
-
-          if (needsFullLayout) {
+          if (allExistingHadPositions) {
+            graph.setData(patched);
+            await graph.draw();
+            if (cancelled || seq !== renderSeqRef.current || graph.destroyed) return;
+            await graph.setElementState(networkBuild.statesById, false);
+          } else {
             safeStopLayout(graph);
-            graph.setNode({ state: NETWORK_NODE_STATES });
-            graph.setEdge({ state: NETWORK_EDGE_STATES });
-            graph.setBehaviors(['drag-canvas', 'zoom-canvas', 'drag-element']);
-            graph.setLayout(getNetworkLayoutOptions(networkLayout, focusNodeId));
             graph.setData(networkBuild.data);
-
             await graph.render();
             if (cancelled || seq !== renderSeqRef.current || graph.destroyed) return;
-
-            lastLayoutSigRef.current = layoutSig;
             await graph.setElementState(networkBuild.statesById, false);
-            if (cancelled || seq !== renderSeqRef.current || graph.destroyed) return;
-            await graph.fitView({ when: 'always', direction: 'both' }, false);
-          } else {
-            // Fast-path (<50ms): preserve node coordinates & draw without re-running force layout!
-            const { patched, allExistingHadPositions } = preserveExistingPositions(
-              graph,
-              networkBuild.data,
-              focusNodeId,
-            );
-
-            if (allExistingHadPositions) {
-              graph.setData(patched);
-              await graph.draw();
-              if (cancelled || seq !== renderSeqRef.current || graph.destroyed) return;
-              await graph.setElementState(networkBuild.statesById, false);
-            } else {
-              safeStopLayout(graph);
-              graph.setData(networkBuild.data);
-              await graph.render();
-              if (cancelled || seq !== renderSeqRef.current || graph.destroyed) return;
-              await graph.setElementState(networkBuild.statesById, false);
-            }
           }
         }
       } catch (err) {
-        // Ignore expected cancellation/teardown errors when StrictMode unmounts mid-render
         if (!cancelled && !graph.destroyed && seq === renderSeqRef.current) {
           console.error('[StrongholdCanvas] G6 render error:', err);
         }
@@ -522,16 +577,14 @@ export function StrongholdCanvas(props: StrongholdCanvasProps) {
   }, [
     graphMode,
     networkLayout,
+    showCoreHubs,
     hideBannedNodes,
     bundle,
     banResult,
-    shopLevelL,
     selectedEntity,
     networkBuild,
-    mindmapBuild,
   ]);
 
-  // Viewport toolbar controls
   const handleZoomIn = useCallback(() => {
     const g = graphRef.current;
     if (g && g.rendered && !g.destroyed) {
@@ -555,44 +608,34 @@ export function StrongholdCanvas(props: StrongholdCanvasProps) {
 
   const handleResetFocus = useCallback(() => {
     onSelectEntity(null);
+    handleChangeCoreFilterBondId(null);
     setHighlightedRetrievalPath(null);
     const g = graphRef.current;
     if (g && g.rendered && !g.destroyed) {
       void g.fitView({ when: 'always', direction: 'both' }, { duration: 180 });
     }
-  }, [onSelectEntity, setHighlightedRetrievalPath]);
+  }, [onSelectEntity, handleChangeCoreFilterBondId, setHighlightedRetrievalPath]);
 
   const handleToggleHideBanned = useCallback(() => {
     setHideBannedNodes(!hideBannedNodes);
   }, [hideBannedNodes, setHideBannedNodes]);
-
-  const handleSelectMindmapBond = useCallback(
-    (bondId: string) => {
-      onOpenMindmapFor(bondId);
-    },
-    [onOpenMindmapFor],
-  );
-
-  const aliveNodeCount =
-    graphMode === 'network'
-      ? networkBuild?.stats.totalNodes ?? 0
-      : mindmapBuild?.nodeCount ?? 0;
 
   return (
     <div
       className={`relative h-full w-full overflow-hidden bg-[#0b0f17] select-none ${className ?? ''}`}
       onContextMenu={(e) => e.preventDefault()}
     >
-      {/* Pure Canvas Mount Point for AntV G6 v5 */}
+      {/* Pure Canvas Mount Point for AntV G6 v5 (`touch-none` enables native 2-finger pinch-to-zoom) */}
       <div
         ref={containerRef}
         data-testid="stronghold-g6-canvas"
-        className="h-full w-full"
+        style={{ touchAction: 'none' }}
+        className="h-full w-full touch-none"
       />
 
       {/* Active Retrieval Path Banner Pill */}
-      {graphMode === 'network' && highlightedRetrievalPath && (
-        <div className="pointer-events-auto absolute top-14 left-1/2 z-10 flex -translate-x-1/2 items-center gap-2 rounded-full border border-amber-400/60 bg-amber-950/90 px-3 py-1 text-xs font-medium text-amber-200 shadow-lg backdrop-blur-md">
+      {highlightedRetrievalPath && (
+        <div className="pointer-events-auto absolute top-24 left-1/2 z-10 flex -translate-x-1/2 items-center gap-2 rounded-full border border-amber-400/60 bg-amber-950/90 px-3 py-1 text-xs font-medium text-amber-200 shadow-lg backdrop-blur-md">
           <span>
             检索路径高亮:{' '}
             {highlightedRetrievalPath.steps
@@ -616,19 +659,22 @@ export function StrongholdCanvas(props: StrongholdCanvasProps) {
         graphMode={graphMode}
         networkLayout={networkLayout}
         hideBannedNodes={hideBannedNodes}
+        showCoreHubs={showCoreHubs}
+        coreFilterBondId={coreFilterBondId}
         edgeToggles={edgeToggles}
         coreBonds={coreBonds}
         bannedBondIds={banResult.effectiveBannedBondIds}
-        mindmapTargetId={mindmapBuild?.target.id ?? mindmapFocusId}
-        mindmapTitle={mindmapBuild?.target.title}
-        aliveNodeCount={aliveNodeCount}
+        aliveNodeCount={networkBuild.stats.totalNodes}
         guaranteedRetrievalCount={forwardRadar.guaranteed.length}
-        hasActiveFocus={Boolean(selectedEntity || highlightedRetrievalPath)}
-        onChangeGraphMode={setGraphMode}
+        hasActiveFocus={Boolean(
+          selectedEntity || highlightedRetrievalPath || coreFilterBondId,
+        )}
+        onChangeGraphMode={handleChangeGraphMode}
         onChangeNetworkLayout={setNetworkLayout}
         onToggleHideBanned={handleToggleHideBanned}
+        onToggleShowCoreHubs={handleToggleShowCoreHubs}
+        onChangeCoreFilterBondId={handleChangeCoreFilterBondId}
         onToggleEdgeLayer={toggleEdgeLayer}
-        onSelectMindmapBond={handleSelectMindmapBond}
         onZoomIn={handleZoomIn}
         onZoomOut={handleZoomOut}
         onFitView={handleFitView}

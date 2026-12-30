@@ -1,6 +1,6 @@
 {
   "archetypeId": "sargon_raid_skillful",
-  "title": "萨尔贡灵巧突袭速攻流",
+  "title": "萨尔贡 · 突袭 · 灵巧",
   "origin": "community_extracted",
   "verificationStatus": "verified",
   "relatedArchetypeIds": [
@@ -282,5 +282,286 @@
         "09:51"
       ]
     }
-  ]
+  ],
+  "practicalEval": {
+    "economy": {
+      "nativeEconUnits": [],
+      "nativeEconBonds": [],
+      "econDescription": "",
+      "econSlotFlexibility": "medium",
+      "recommendedEconPlugins": []
+    },
+    "ceiling": {
+      "universalStackers": [],
+      "supportAmplifiers": [],
+      "nativeStackingPower": "medium",
+      "nativeStackingNote": ""
+    }
+  },
+  "levelingGuide": [
+    {
+      "targetLevel": 2,
+      "timing": "1~2回合",
+      "upgradeCondition": "",
+      "holdOrRollCondition": ""
+    },
+    {
+      "targetLevel": 4,
+      "timing": "3~4回合",
+      "upgradeCondition": "",
+      "holdOrRollCondition": ""
+    },
+    {
+      "targetLevel": 5,
+      "timing": "5~6回合",
+      "upgradeCondition": "",
+      "holdOrRollCondition": ""
+    },
+    {
+      "targetLevel": 6,
+      "timing": "7回合后",
+      "upgradeCondition": "",
+      "holdOrRollCondition": ""
+    }
+  ],
+  "stageDrafting": {
+    "midGame": {
+      "summary": "4本搜赫德雷、异客、华法琳，速冲突袭50层，佩佩核心双叠。",
+      "onBoard": [
+        {
+          "charId": "char_4088_hodrer",
+          "note": "突袭叠层引擎，部署叠突袭+4/16，速冲50层阈值。",
+          "preferRank": "elite"
+        },
+        {
+          "charId": "char_472_pasngr",
+          "note": "萨尔贡后勤，休整期产浓茶、盟约之币，供史尔特尔转职。",
+          "preferRank": "either"
+        },
+        {
+          "charId": "char_171_bldsk",
+          "note": "白华法琳朝向佩佩，开技叠层；1金1白可同向叠加。",
+          "preferRank": "normal"
+        },
+        {
+          "charId": "char_4058_pepe",
+          "note": "萨尔贡+灵巧双叠核心，佩戴突袭手雷自触发晕眩双叠。",
+          "preferRank": "elite"
+        },
+        {
+          "charId": "char_4139_papyrs",
+          "note": "莎草站佩佩身前，回技力辅助叠层。",
+          "preferRank": "normal"
+        }
+      ],
+      "onBench": [
+        {
+          "charId": "char_127_estell",
+          "note": "1费萨尔贡打工，凑3萨尔贡减升本费。",
+          "preferRank": "normal"
+        },
+        {
+          "charId": "char_347_jaksel",
+          "note": "1费突袭打工，前期过渡。",
+          "preferRank": "normal"
+        },
+        {
+          "charId": "char_333_sidero",
+          "note": "2费突袭理财，原价卖。",
+          "preferRank": "normal"
+        }
+      ],
+      "keyEquips": [
+        "chess_item_3_10_e_a",
+        "chess_item_2_04_e_a",
+        "chess_item_2_10_e_a"
+      ]
+    },
+    "lateGame": {
+      "summary": "5本找佩佩、鸿雪，6本合精锐真言、史尔特尔，帕拉斯叠层。",
+      "onBoard": [
+        {
+          "charId": "char_4058_pepe",
+          "note": "核心双叠，突袭手雷晕眩自触发。",
+          "preferRank": "elite"
+        },
+        {
+          "charId": "char_350_surtr",
+          "note": "接浓茶转萨尔贡，部署叠突袭/不屈，切后排。",
+          "preferRank": "elite"
+        },
+        {
+          "charId": "char_4204_mantra",
+          "note": "6萨加攻核心，每5层+1%攻，吃满攻速。",
+          "preferRank": "elite"
+        },
+        {
+          "charId": "char_485_pallas",
+          "note": "站佩佩身后，休整期+9/18萨尔贡与灵巧。",
+          "preferRank": "elite"
+        },
+        {
+          "charId": "char_4055_bgsnow",
+          "note": "开技叠萨尔贡/精准+4，副输出。",
+          "preferRank": "elite"
+        }
+      ],
+      "onBench": [
+        {
+          "charId": "char_002_amiya",
+          "note": "站佩佩身后，每次叠层额外+1/+2。",
+          "preferRank": "normal"
+        },
+        {
+          "charId": "char_472_pasngr",
+          "note": "产浓茶、盟约之币，供转职。",
+          "preferRank": "either"
+        },
+        {
+          "charId": "char_171_bldsk",
+          "note": "白华法琳朝向佩佩叠层。",
+          "preferRank": "normal"
+        }
+      ],
+      "keyEquips": [
+        "chess_item_3_10_e_a",
+        "chess_item_2_04_e_a",
+        "chess_item_5_03_e_a"
+      ]
+    },
+    "bossFight": {
+      "summary": "真言主C，史尔特尔切Boss，佩佩控场，鸿雪副输出。",
+      "onBoard": [
+        {
+          "charId": "char_4204_mantra",
+          "note": "主C，6萨加攻，吃满攻速。",
+          "preferRank": "elite"
+        },
+        {
+          "charId": "char_350_surtr",
+          "note": "转萨尔贡，突袭瞬移切Boss。",
+          "preferRank": "elite"
+        },
+        {
+          "charId": "char_4058_pepe",
+          "note": "控场晕眩，双叠维持。",
+          "preferRank": "elite"
+        },
+        {
+          "charId": "char_4055_bgsnow",
+          "note": "副输出，开技叠层。",
+          "preferRank": "elite"
+        },
+        {
+          "charId": "char_485_pallas",
+          "note": "辅助叠层，给佩佩攻速。",
+          "preferRank": "elite"
+        }
+      ],
+      "onBench": [
+        {
+          "charId": "char_002_amiya",
+          "note": "叠层辅助。",
+          "preferRank": "normal"
+        },
+        {
+          "charId": "char_472_pasngr",
+          "note": "产浓茶供转职。",
+          "preferRank": "either"
+        }
+      ],
+      "keyEquips": [
+        "chess_item_3_10_e_a",
+        "chess_item_2_04_e_a",
+        "chess_item_5_03_e_a"
+      ]
+    }
+  },
+  "stackingBreakdown": {
+    "nativeStackers": [
+      {
+        "charId": "char_4058_pepe",
+        "mechanism": "",
+        "note": "佩佩戴突袭手雷，普攻晕眩自触发周围八格双叠。"
+      },
+      {
+        "charId": "char_4088_hodrer",
+        "mechanism": "",
+        "note": "部署叠突袭+4/16，速冲50层解锁全员+50攻速。"
+      },
+      {
+        "charId": "char_350_surtr",
+        "mechanism": "",
+        "note": "接浓茶转萨尔贡，部署叠突袭/不屈+4/16。"
+      }
+    ],
+    "supportAmplifiers": [
+      {
+        "charId": "char_171_bldsk",
+        "mechanism": "",
+        "note": "白华法琳朝向佩佩，开技叠层；1金1白可同向叠加。"
+      },
+      {
+        "charId": "char_485_pallas",
+        "mechanism": "",
+        "note": "站佩佩身后，休整期+9/18萨尔贡与灵巧。"
+      },
+      {
+        "charId": "char_002_amiya",
+        "mechanism": "",
+        "note": "站佩佩身后，每次叠层额外+1/+2。"
+      },
+      {
+        "charId": "char_472_pasngr",
+        "mechanism": "",
+        "note": "休整期产浓茶、盟约之币，供史尔特尔转职。"
+      }
+    ],
+    "borrowedStackers": [
+      {
+        "charId": "char_1045_svash2",
+        "mechanism": "",
+        "borrowWindow": "4~5本谢拉格未Ban时",
+        "replaceNote": "谢拉格被Ban则用帕拉斯+薇薇安娜替代，损失约1.6%叠层。"
+      },
+      {
+        "charId": "char_4098_vvana",
+        "mechanism": "",
+        "borrowWindow": "5本后灵巧层数不足时",
+        "replaceNote": "转职灵巧后站佩佩身后，提供上限+7/+14。"
+      }
+    ]
+  },
+  "terminalBreakdown": {
+    "nativeTerminals": [
+      {
+        "charId": "char_4204_mantra",
+        "note": "6萨加攻核心，每5层+1%攻，吃满490攻速。"
+      },
+      {
+        "charId": "char_350_surtr",
+        "note": "转萨尔贡后突袭瞬移切后排与Boss。"
+      },
+      {
+        "charId": "char_4055_bgsnow",
+        "note": "开技叠萨尔贡/精准+4，副输出。"
+      }
+    ],
+    "transferTerminals": [
+      {
+        "charId": "char_350_surtr",
+        "equipId": "chess_item_2_04_e_a",
+        "targetBondId": "sargonShip",
+        "requiresIsomer": true,
+        "note": "浓茶转萨尔贡，吃6萨攻速与突袭双收益。"
+      },
+      {
+        "charId": "char_4058_pepe",
+        "equipId": "chess_item_3_10_e_a",
+        "targetBondId": "raidShip",
+        "requiresIsomer": true,
+        "note": "突袭手雷使普攻晕眩，稳定自触发双叠。"
+      }
+    ]
+  }
 }

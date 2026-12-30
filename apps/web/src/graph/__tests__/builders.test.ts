@@ -40,8 +40,8 @@ function makeContext(bannedBondIds: string[] = [], shopLevelL: 1 | 2 | 3 | 4 | 5
   return { banResult, forwardRadar, recommendResult };
 }
 
-describe('networkBuilder (AntV G6 v5 Pure Canvas Modal 1)', () => {
-  it('builds 26 bond hubs + 142 visible non-DIY units with zero equip nodes and zero HTML nodes when unfocused', () => {
+describe('networkBuilder (AntV G6 v5 Pure Canvas W3 Sub-Bond Skeleton + Full Mode)', () => {
+  it('defaults to showCoreHubs=false (16 sub/special bond hubs + 142 visible units, pure-Canvas image nodes, zero HTML)', () => {
     const { banResult, forwardRadar } = makeContext();
     const result = buildNetworkGraphData({
       bundle,
@@ -57,27 +57,35 @@ describe('networkBuilder (AntV G6 v5 Pure Canvas Modal 1)', () => {
     const nodes = result.data.nodes ?? [];
     const edges = result.data.edges ?? [];
 
-    expect(result.stats.bondNodes).toBe(26);
+    // 26 total bonds minus 10 core hubs = 16 sub/special hubs
+    expect(result.stats.bondNodes).toBe(16);
     expect(result.stats.unitNodes).toBe(142);
     expect(result.stats.equipNodes).toBe(0);
-    expect(nodes.length).toBe(168);
-    expect(edges.length).toBeGreaterThan(200);
+    expect(nodes.length).toBe(158);
 
-    // Ensure disconnected DIY slots are excluded from the default network graph
+    // Core hubs are omitted in default skeleton mode
+    expect(nodes.some((n) => n.id === 'bond:yanShip')).toBe(false);
+    expect(nodes.some((n) => n.id === 'bond:kjeragShip')).toBe(false);
+    // Economy sub_bench & sub_combat hubs are present
+    expect(nodes.some((n) => n.id === 'bond:visiShip')).toBe(true);
+    expect(nodes.some((n) => n.id === 'bond:skillfulShip')).toBe(true);
+
+    // Disconnected DIY slots are excluded
     const diyChessIds = new Set(bundle.units.filter((u) => u.isDiySlot).map((u) => `unit:${u.chessId}`));
     expect(nodes.some((n) => diyChessIds.has(String(n.id)))).toBe(false);
 
-    // Pure Canvas red line: NEVER 'html' nodes
+    // Pure Canvas red line: NEVER 'html' nodes; all bond & unit nodes use 'image' with bundled local icons
     expect(nodes.every((n) => n.type !== 'html')).toBe(true);
-    expect(nodes.filter((n) => n.type === 'circle').length).toBe(168);
+    expect(nodes.filter((n) => n.type === 'image').length).toBe(158);
 
-    // Bond labels include remaining alive count, e.g. "谢拉格 (10)"
-    const kjeragNode = nodes.find((n) => n.id === 'bond:kjeragShip');
-    expect(kjeragNode).toBeDefined();
-    expect(kjeragNode?.style?.labelText).toMatch(/^谢拉格 \(\d+\)$/);
+    // Clean default edges: unfocused view with DEFAULT_EDGE_TOGGLES has only membership edges
+    expect(edges.length).toBeGreaterThan(100);
+    expect(result.stats.transferEdges).toBe(0);
+    expect(result.stats.retrievalEdges).toBe(0);
+    expect(result.stats.synergyEdges).toBe(0);
   });
 
-  it('marks firstBondId membership edges distinctly as retrieval anchors', () => {
+  it('supports showCoreHubs=true (all 26 bond hubs + 142 visible units = 168 nodes)', () => {
     const { banResult, forwardRadar } = makeContext();
     const result = buildNetworkGraphData({
       bundle,
@@ -88,6 +96,62 @@ describe('networkBuilder (AntV G6 v5 Pure Canvas Modal 1)', () => {
       selectedEntity: null,
       lockedWantBondIds: [],
       highlightedRetrievalPath: null,
+      showCoreHubs: true,
+    });
+
+    const nodes = result.data.nodes ?? [];
+    expect(result.stats.bondNodes).toBe(26);
+    expect(result.stats.unitNodes).toBe(142);
+    expect(result.stats.equipNodes).toBe(0);
+    expect(nodes.length).toBe(168);
+
+    // Bond labels include remaining alive count, e.g. "谢拉格 (10)"
+    const kjeragNode = nodes.find((n) => n.id === 'bond:kjeragShip');
+    expect(kjeragNode).toBeDefined();
+    expect(kjeragNode?.style?.labelText).toMatch(/^谢拉格 \(\d+\)$/);
+  });
+
+  it('highlights matching core faction units & connected sub-bonds when coreFilterBondId is set, dimming others', () => {
+    const { banResult, forwardRadar } = makeContext();
+    const result = buildNetworkGraphData({
+      bundle,
+      banResult,
+      forwardRadar,
+      hideBannedNodes: false,
+      edgeToggles: DEFAULT_EDGE_TOGGLES,
+      selectedEntity: null,
+      lockedWantBondIds: [],
+      highlightedRetrievalPath: null,
+      showCoreHubs: false,
+      coreFilterBondId: 'yanShip',
+    });
+
+    const qiubai = bundle.units.find((u) => u.charId === 'char_4082_qiubai')!;
+    const pepe = bundle.units.find((u) => u.charId === 'char_4058_pepe')!;
+
+    // 仇白 belongs to yanShip -> highlighted (focused, not dimmed)
+    expect(result.statesById[`unit:${qiubai.chessId}`]).toContain('focused');
+    expect(result.statesById[`unit:${qiubai.chessId}`]).not.toContain('dimmed');
+
+    // 佩佩 belongs to sargonShip (not yanShip) -> dimmed
+    expect(result.statesById[`unit:${pepe.chessId}`]).toContain('dimmed');
+
+    // 仇白's connected sub-bond (skillfulShip) stays bright (not dimmed)
+    expect(result.statesById['bond:skillfulShip']).not.toContain('dimmed');
+  });
+
+  it('marks firstBondId membership edges distinctly as retrieval anchors in full bond mode', () => {
+    const { banResult, forwardRadar } = makeContext();
+    const result = buildNetworkGraphData({
+      bundle,
+      banResult,
+      forwardRadar,
+      hideBannedNodes: false,
+      edgeToggles: DEFAULT_EDGE_TOGGLES,
+      selectedEntity: null,
+      lockedWantBondIds: [],
+      highlightedRetrievalPath: null,
+      showCoreHubs: true,
     });
 
     const pepe = bundle.units.find((u) => u.charId === 'char_4058_pepe')!;
@@ -120,6 +184,7 @@ describe('networkBuilder (AntV G6 v5 Pure Canvas Modal 1)', () => {
       selectedEntity: { kind: 'bond', id: 'kjeragShip' },
       lockedWantBondIds: [],
       highlightedRetrievalPath: null,
+      showCoreHubs: true,
     });
 
     const equipNodes = (bondFocusResult.data.nodes ?? []).filter(
@@ -142,6 +207,7 @@ describe('networkBuilder (AntV G6 v5 Pure Canvas Modal 1)', () => {
       selectedEntity: null,
       lockedWantBondIds: ['sargonShip'],
       highlightedRetrievalPath: null,
+      showCoreHubs: true,
     });
 
     expect(translucentResult.statesById['bond:kjeragShip']).toContain('banned');
@@ -152,7 +218,6 @@ describe('networkBuilder (AntV G6 v5 Pure Canvas Modal 1)', () => {
     expect(translucentResult.statesById[`unit:${degen.chessId}`]).toContain('alive');
     expect(translucentResult.statesById[`unit:${degen.chessId}`]).not.toContain('banned');
 
-    // Hide banned mode removes banned bond & purely-banned units cleanly
     const hiddenResult = buildNetworkGraphData({
       bundle,
       banResult,
@@ -162,6 +227,7 @@ describe('networkBuilder (AntV G6 v5 Pure Canvas Modal 1)', () => {
       selectedEntity: null,
       lockedWantBondIds: [],
       highlightedRetrievalPath: null,
+      showCoreHubs: true,
     });
 
     const hiddenNodeIds = new Set((hiddenResult.data.nodes ?? []).map((n) => n.id));
@@ -170,7 +236,7 @@ describe('networkBuilder (AntV G6 v5 Pure Canvas Modal 1)', () => {
     expect(hiddenResult.stats.unitNodes).toBeLessThan(142);
   });
 
-  it('highlights 1-2 hop neighborhood on focus, dims distant nodes, and runs state updates in <50ms', () => {
+  it('highlights 1-2 hop neighborhood on focus, reveals dynamic synergy arcs, and runs state updates in <50ms', () => {
     const { banResult, forwardRadar } = makeContext();
     const pepe = bundle.units.find((u) => u.charId === 'char_4058_pepe')!;
 
@@ -183,6 +249,7 @@ describe('networkBuilder (AntV G6 v5 Pure Canvas Modal 1)', () => {
       selectedEntity: { kind: 'unit', id: pepe.chessId },
       lockedWantBondIds: [],
       highlightedRetrievalPath: null,
+      showCoreHubs: true,
     });
 
     const pepeNodeId = `unit:${pepe.chessId}`;
@@ -194,7 +261,7 @@ describe('networkBuilder (AntV G6 v5 Pure Canvas Modal 1)', () => {
     ).length;
     expect(dimmedCount).toBeGreaterThan(50);
 
-    // Synergy arcs include 凛御银灰 -> 佩佩
+    // Even when global synergy toggle is off, focusing 佩佩 reveals 凛御银灰 -> 佩佩 synergy arc
     const svash2 = bundle.units.find((u) => u.charId === 'char_1045_svash2')!;
     const hasSvashPepeSynergy = (result.data.edges ?? []).some(
       (e) =>
@@ -204,7 +271,6 @@ describe('networkBuilder (AntV G6 v5 Pure Canvas Modal 1)', () => {
     );
     expect(hasSvashPepeSynergy).toBe(true);
 
-    // Performance check: computeNetworkStates completes well under 50ms
     const t0 = performance.now();
     computeNetworkStates({
       nodes: result.data.nodes ?? [],
@@ -264,7 +330,7 @@ describe('networkBuilder (AntV G6 v5 Pure Canvas Modal 1)', () => {
   });
 });
 
-describe('mindmapBuilder (AntV G6 v5 Pure Canvas Modal 2)', () => {
+describe('mindmapBuilder (Legacy Pure Canvas Mindmap Builder)', () => {
   it('synthesizes a rich 5-branch Core Bond mindmap when bundle.archetypes is empty', () => {
     const emptyBundle: StrongholdBundle = { ...bundle, archetypes: [] };
     const { banResult, forwardRadar } = makeContext();
@@ -296,12 +362,10 @@ describe('mindmapBuilder (AntV G6 v5 Pure Canvas Modal 2)', () => {
       '避坑与转阵分支',
     ]);
 
-    // Pure Canvas rect nodes only — zero HTML nodes
     expect(nodes.length).toBeGreaterThan(15);
     expect(edges.length).toBe(nodes.length - 1);
     expect(nodes.every((n) => n.type === 'rect')).toBe(true);
 
-    // Interactive actions exist for stacking import, DPS import, and pivot mindmap switch
     const metas = nodes.map((n) => n.data as unknown as MindmapNodeMeta);
     expect(metas.some((m) => m.action.type === 'import_stacking')).toBe(true);
     expect(metas.some((m) => m.action.type === 'import_dps')).toBe(true);

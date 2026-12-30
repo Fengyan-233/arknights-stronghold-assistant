@@ -1,6 +1,6 @@
 {
   "archetypeId": "ursus_swift_arcane",
-  "title": "乌萨斯塔露拉冻河奥迅叠层流",
+  "title": "乌萨斯 · 迅捷 · 奥术",
   "origin": "community_extracted",
   "verificationStatus": "verified",
   "pregameRequirements": [
@@ -230,5 +230,291 @@
       "url": "https://www.bilibili.com/video/BV1J1CmzFEa4",
       "publishedAt": "2026-12-14T02:56:29+08:00"
     }
-  ]
+  ],
+  "practicalEval": {
+    "economy": {
+      "nativeEconUnits": [],
+      "nativeEconBonds": [],
+      "econDescription": "",
+      "econSlotFlexibility": "medium",
+      "recommendedEconPlugins": []
+    },
+    "ceiling": {
+      "universalStackers": [],
+      "supportAmplifiers": [],
+      "nativeStackingPower": "medium",
+      "nativeStackingNote": ""
+    }
+  },
+  "levelingGuide": [
+    {
+      "targetLevel": 3,
+      "timing": "第4回合",
+      "upgradeCondition": "",
+      "holdOrRollCondition": ""
+    },
+    {
+      "targetLevel": 4,
+      "timing": "最迟第7回合",
+      "upgradeCondition": "",
+      "holdOrRollCondition": ""
+    },
+    {
+      "targetLevel": 5,
+      "timing": "最迟第11回合",
+      "upgradeCondition": "",
+      "holdOrRollCondition": ""
+    },
+    {
+      "targetLevel": 6,
+      "timing": "第13回合后",
+      "upgradeCondition": "",
+      "holdOrRollCondition": ""
+    }
+  ],
+  "stageDrafting": {
+    "midGame": {
+      "summary": "3本速找乌啾转化临时层，4本抓W与霍尔海雅铺迅捷奥术，保血过渡。",
+      "onBoard": [
+        {
+          "charId": "char_4244_tocka",
+          "note": "乌萨斯+迅捷双叠中枢，尽早站场击倒叠层",
+          "preferRank": "normal"
+        },
+        {
+          "charId": "char_4224_turdus",
+          "note": "休整期转化乌萨斯临时层为固定层，滚雪球核心",
+          "preferRank": "normal"
+        },
+        {
+          "charId": "char_113_cqbw",
+          "note": "休整期稳定叠迅捷，加速跨过40层回SP线",
+          "preferRank": "normal"
+        },
+        {
+          "charId": "char_1047_halo2",
+          "note": "耗资叠奥术，快速堆高3奥术法伤与减法抗",
+          "preferRank": "normal"
+        },
+        {
+          "charId": "char_194_leto",
+          "note": "战斗开始乌萨斯临时层+4，前期叠层启动器",
+          "preferRank": "normal"
+        }
+      ],
+      "onBench": [
+        {
+          "charId": "char_4207_branch",
+          "note": "休整期转化2层乌萨斯临时层，留胚待上场",
+          "preferRank": "either"
+        },
+        {
+          "charId": "char_195_glassb",
+          "note": "1费乌萨斯+奥术双户口，低费凑羁绊与产钱",
+          "preferRank": "normal"
+        },
+        {
+          "charId": "char_219_meteo",
+          "note": "迅捷+技巧，前期铺迅捷羁绊的廉价挂件",
+          "preferRank": "normal"
+        }
+      ],
+      "keyEquips": [
+        "chess_item_3_04_e_a",
+        "chess_item_3_12_e_a",
+        "chess_item_3_07_e_a"
+      ]
+    },
+    "lateGame": {
+      "summary": "5本搜冻河与溯光星源，6本合精锐塔露拉，Mon3tr覆盖放大叠层上限。",
+      "onBoard": [
+        {
+          "charId": "char_4247_oxi",
+          "note": "6乌萨斯击倒临时层每杀+8，决战叠层主C",
+          "preferRank": "elite"
+        },
+        {
+          "charId": "char_4244_tocka",
+          "note": "乌萨斯+迅捷双叠中枢，精锐后击倒同步+2/32与+2/16",
+          "preferRank": "elite"
+        },
+        {
+          "charId": "char_1047_halo2",
+          "note": "奥术+迅捷双栖，休整期耗资叠奥术至多+36",
+          "preferRank": "elite"
+        },
+        {
+          "charId": "char_4179_monstr",
+          "note": "周围八格叠层上限+60%，覆盖冻河与霍尔海雅",
+          "preferRank": "elite"
+        },
+        {
+          "charId": "char_4133_logos",
+          "note": "奥术+远见终结，配合3奥术减法抗打Boss",
+          "preferRank": "normal"
+        }
+      ],
+      "onBench": [
+        {
+          "charId": "char_4224_turdus",
+          "note": "精锐转化2层临时层为固定层，休整期轮换上场",
+          "preferRank": "elite"
+        },
+        {
+          "charId": "char_4207_branch",
+          "note": "休整期转化2层乌萨斯临时层，留胚待命",
+          "preferRank": "either"
+        },
+        {
+          "charId": "char_1051_headb2",
+          "note": "乌萨斯+奇迹，后期补羁绊与终结伤害",
+          "preferRank": "normal"
+        }
+      ],
+      "keyEquips": [
+        "chess_item_3_04_e_a",
+        "chess_item_3_12_e_a",
+        "chess_item_4_08_e_a"
+      ]
+    },
+    "bossFight": {
+      "summary": "塔露拉冻河双核叠层，逻各斯奥术终结，Mon3tr放大上限，决战冲400+层。",
+      "onBoard": [
+        {
+          "charId": "char_4247_oxi",
+          "note": "6乌萨斯击倒临时层每杀+8，决战单局冲400+总层数",
+          "preferRank": "elite"
+        },
+        {
+          "charId": "char_4244_tocka",
+          "note": "乌萨斯+迅捷双叠，高频击倒叠层并输出",
+          "preferRank": "elite"
+        },
+        {
+          "charId": "char_4133_logos",
+          "note": "奥术+远见终结，3奥术减法抗后爆发",
+          "preferRank": "elite"
+        },
+        {
+          "charId": "char_4179_monstr",
+          "note": "周围八格叠层上限+60%，覆盖双核放大天花板",
+          "preferRank": "elite"
+        },
+        {
+          "charId": "char_1051_headb2",
+          "note": "乌萨斯+奇迹，补足乌萨斯羁绊与终结伤害",
+          "preferRank": "normal"
+        }
+      ],
+      "onBench": [
+        {
+          "charId": "char_4224_turdus",
+          "note": "决战前休整期转化临时层为固定层，轮换上场",
+          "preferRank": "elite"
+        },
+        {
+          "charId": "char_4207_branch",
+          "note": "休整期转化2层乌萨斯临时层，留胚待命",
+          "preferRank": "either"
+        },
+        {
+          "charId": "char_1047_halo2",
+          "note": "奥术+迅捷双栖，轮换补奥术层数与SP",
+          "preferRank": "elite"
+        }
+      ],
+      "keyEquips": [
+        "chess_item_3_04_e_a",
+        "chess_item_3_12_e_a",
+        "chess_item_6_07_e_a"
+      ]
+    }
+  },
+  "stackingBreakdown": {
+    "nativeStackers": [
+      {
+        "charId": "char_4244_tocka",
+        "mechanism": "",
+        "note": "乌萨斯+迅捷双叠中枢，击倒同步叠层"
+      },
+      {
+        "charId": "char_113_cqbw",
+        "mechanism": "",
+        "note": "休整期结束稳定+12/24迅捷"
+      },
+      {
+        "charId": "char_1047_halo2",
+        "mechanism": "",
+        "note": "耗资叠奥术，至多+18/36"
+      }
+    ],
+    "supportAmplifiers": [
+      {
+        "charId": "char_4224_turdus",
+        "mechanism": "",
+        "note": "休整期转化乌萨斯临时层为固定层"
+      },
+      {
+        "charId": "char_4179_monstr",
+        "mechanism": "",
+        "note": "周围八格叠层上限+30%/60%"
+      },
+      {
+        "charId": "char_4207_branch",
+        "mechanism": "",
+        "note": "进入休整期转化2层乌萨斯临时层"
+      },
+      {
+        "charId": "char_194_leto",
+        "mechanism": "",
+        "note": "战斗开始乌萨斯临时层+4"
+      }
+    ],
+    "borrowedStackers": [
+      {
+        "charId": "char_1047_halo2",
+        "mechanism": "",
+        "borrowWindow": "第5-8回合",
+        "replaceNote": "后期由塔露拉/逻各斯接管奥术叠层"
+      },
+      {
+        "charId": "char_113_cqbw",
+        "mechanism": "",
+        "borrowWindow": "第4-7回合",
+        "replaceNote": "迅捷层数达标后转冻河双叠"
+      }
+    ]
+  },
+  "terminalBreakdown": {
+    "nativeTerminals": [
+      {
+        "charId": "char_4247_oxi",
+        "note": "6乌萨斯击倒临时层每杀+8，决战400+层"
+      },
+      {
+        "charId": "char_4244_tocka",
+        "note": "乌萨斯+迅捷双叠，高频击倒叠层"
+      },
+      {
+        "charId": "char_4133_logos",
+        "note": "奥术+远见终结，配合3奥术减法抗"
+      }
+    ],
+    "transferTerminals": [
+      {
+        "charId": "char_4247_oxi",
+        "equipId": "chess_item_3_04_e_a",
+        "targetBondId": "swiftShip",
+        "requiresIsomer": true,
+        "note": "塔露拉转迅捷，补足迅捷层数"
+      },
+      {
+        "charId": "char_1047_halo2",
+        "equipId": "chess_item_3_12_e_a",
+        "targetBondId": "ursusShip",
+        "requiresIsomer": true,
+        "note": "溯光星源转乌萨斯，强化乌萨斯叠层"
+      }
+    ]
+  }
 }

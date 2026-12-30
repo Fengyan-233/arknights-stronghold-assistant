@@ -1,6 +1,6 @@
 {
   "name": "weishuxieyi-monorepo",
-  "version": "0.5.0",
+  "version": "0.5.1",
   "private": true,
   "description": "Stronghold Protocol (卫戍协议) dual-platform offline assistant & strategy engine monorepo",
   "scripts": {

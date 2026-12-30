@@ -8,9 +8,11 @@ import type {
   BanSimulationResult,
   ForwardRadarResult,
   RecommendResult,
+  RecommendSortMode,
   RetrievalChainPath,
   ReverseSearchResult,
   StrongholdBundle,
+  TacticalHeuristic,
   UnitTier,
 } from '@weishu/shared-types';
 import { create, createStore, type StoreApi, type UseBoundStore } from 'zustand';
@@ -35,6 +37,7 @@ import {
 } from '../platform';
 
 const AI_CONFIG_STORAGE_KEY = 'weishu_ai_config_v1';
+const USER_HEURISTICS_STORAGE_KEY = 'weishu_user_heuristics_v1';
 
 export const DEFAULT_AI_CONFIG: AiConfig = {
   baseUrl: 'https://api.deepseek.com/v1',
@@ -44,9 +47,9 @@ export const DEFAULT_AI_CONFIG: AiConfig = {
 
 export const DEFAULT_EDGE_TOGGLES: EdgeToggles = {
   membership: true,
-  transfer: true,
-  retrieval: true,
-  synergy: true,
+  transfer: false,
+  retrieval: false,
+  synergy: false,
 };
 
 export interface StrongholdState {
@@ -63,6 +66,8 @@ export interface StrongholdState {
   graphMode: GraphMode;
   networkLayout: NetworkLayoutType;
   hideBannedNodes: boolean;
+  showCoreHubs: boolean;
+  coreFilterBondId: string | null;
   edgeToggles: EdgeToggles;
   selectedEntity: SelectedEntity | null;
   mindmapFocusId: string | null;
@@ -73,6 +78,8 @@ export interface StrongholdState {
   drawerOpen: boolean;
   mobileSheetDetent: MobileSheetDetent;
   includeTheorycrafted: boolean;
+  recommendSortBy: RecommendSortMode;
+  userHeuristics: TacticalHeuristic[];
   aiConfig: AiConfig;
   stackingPresetUnitIds: string[];
   dpsPresetCharId: string | null;
@@ -92,14 +99,22 @@ export interface StrongholdState {
   setGraphMode: (mode: GraphMode) => void;
   setNetworkLayout: (layout: NetworkLayoutType) => void;
   setHideBannedNodes: (hide: boolean) => void;
+  setShowCoreHubs: (show: boolean) => void;
+  setCoreFilterBondId: (bondId: string | null) => void;
   toggleEdgeLayer: (layer: EdgeLayerKey) => void;
   selectEntity: (entity: SelectedEntity | null) => void;
   openMindmapFor: (focusId: string | null) => void;
+  openGuideFor: (focusId: string | null) => void;
   setHighlightedRetrievalPath: (path: RetrievalChainPath | null) => void;
   setActivePanelTab: (tab: PanelTabId) => void;
   setDrawerOpen: (open: boolean) => void;
   setMobileSheetDetent: (detent: MobileSheetDetent) => void;
   setIncludeTheorycrafted: (include?: boolean) => void;
+  setRecommendSortBy: (mode: RecommendSortMode) => void;
+  addUserHeuristic: (h: TacticalHeuristic) => void;
+  updateUserHeuristic: (id: string, patch: Partial<TacticalHeuristic>) => void;
+  deleteUserHeuristic: (id: string) => void;
+  importUserHeuristics: (items: TacticalHeuristic[], mode?: 'merge' | 'replace') => void;
   importStackingPreset: (unitIds: string[]) => void;
   importDpsPreset: (charId: string) => void;
   setSharedBondStacks: (bondStacks: Record<string, number>) => void;
@@ -159,12 +174,86 @@ function persistAiConfig(config: AiConfig): void {
   }
 }
 
+function normalizeHeuristic(raw: Partial<TacticalHeuristic>): TacticalHeuristic | null {
+  if (!raw || typeof raw.id !== 'string' || !raw.id.trim()) return null;
+  if (typeof raw.title !== 'string' || !raw.title.trim()) return null;
+  if (typeof raw.summary !== 'string') return null;
+  const validCategories = new Set([
+    'borrowed_stacker',
+    'cross_bond_aim',
+    'economy_plugin',
+    'transfer_terminal',
+    'anti_pitfall',
+    'pivot_rule',
+  ]);
+  const validStages = new Set(['early', 'mid', 'late', 'boss', 'any']);
+  const validOrigins = new Set(['manual', 'community_extracted', 'ai_discovered']);
+  const toStrArray = (v: unknown): string[] =>
+    Array.isArray(v) ? v.filter((x): x is string => typeof x === 'string' && x.trim().length > 0) : [];
+
+  return {
+    id: raw.id.trim(),
+    category:
+      typeof raw.category === 'string' && validCategories.has(raw.category)
+        ? (raw.category as TacticalHeuristic['category'])
+        : 'anti_pitfall',
+    title: raw.title.trim(),
+    summary: raw.summary.trim(),
+    detail: typeof raw.detail === 'string' ? raw.detail.trim() : raw.summary.trim(),
+    requiredAliveUnits: toStrArray(raw.requiredAliveUnits),
+    requiredAliveBonds: toStrArray(raw.requiredAliveBonds),
+    relatedUnitIds: toStrArray(raw.relatedUnitIds),
+    relatedBondIds: toStrArray(raw.relatedBondIds),
+    applicableArchetypeIds: toStrArray(raw.applicableArchetypeIds),
+    stage:
+      typeof raw.stage === 'string' && validStages.has(raw.stage)
+        ? (raw.stage as TacticalHeuristic['stage'])
+        : 'any',
+    origin:
+      typeof raw.origin === 'string' && validOrigins.has(raw.origin)
+        ? (raw.origin as TacticalHeuristic['origin'])
+        : 'manual',
+    verified: Boolean(raw.verified),
+    sourceNote: typeof raw.sourceNote === 'string' ? raw.sourceNote : undefined,
+  };
+}
+
+function loadPersistedUserHeuristics(): TacticalHeuristic[] {
+  if (typeof localStorage === 'undefined') {
+    return [];
+  }
+  try {
+    const raw = localStorage.getItem(USER_HEURISTICS_STORAGE_KEY);
+    if (!raw) return [];
+    const parsed = JSON.parse(raw) as unknown;
+    if (!Array.isArray(parsed)) return [];
+    const out: TacticalHeuristic[] = [];
+    for (const item of parsed) {
+      const normalized = normalizeHeuristic(item as Partial<TacticalHeuristic>);
+      if (normalized) out.push(normalized);
+    }
+    return out;
+  } catch {
+    return [];
+  }
+}
+
+function persistUserHeuristics(items: TacticalHeuristic[]): void {
+  if (typeof localStorage === 'undefined') return;
+  try {
+    localStorage.setItem(USER_HEURISTICS_STORAGE_KEY, JSON.stringify(items));
+  } catch {
+    // Ignore storage restriction errors
+  }
+}
+
 function computeEngineOutputs(params: {
   bundle: StrongholdBundle;
   selectedModeId: string;
   dynamicBannedBondIds: string[];
   shopLevelL: UnitTier;
   includeTheorycrafted: boolean;
+  recommendSortBy: RecommendSortMode;
 }): {
   banResult: BanSimulationResult;
   forwardRadar: ForwardRadarResult;
@@ -186,6 +275,7 @@ function computeEngineOutputs(params: {
     bundle: params.bundle,
     banResult,
     shopLevelL: params.shopLevelL,
+    sortBy: params.recommendSortBy,
     includeTheorycrafted: params.includeTheorycrafted,
   });
 
@@ -211,12 +301,14 @@ function buildStrongholdStateCreator(initialBundle: StrongholdBundle) {
   const initialModeId = resolveDefaultModeId(initialBundle);
   const initialShopLevelL: UnitTier = 5;
   const initialIncludeTheorycrafted = true;
+  const initialRecommendSortBy: RecommendSortMode = 'balanced';
   const initialComputed = computeEngineOutputs({
     bundle: initialBundle,
     selectedModeId: initialModeId,
     dynamicBannedBondIds: [],
     shopLevelL: initialShopLevelL,
     includeTheorycrafted: initialIncludeTheorycrafted,
+    recommendSortBy: initialRecommendSortBy,
   });
 
   return (
@@ -234,6 +326,8 @@ function buildStrongholdStateCreator(initialBundle: StrongholdBundle) {
     graphMode: 'network',
     networkLayout: 'force',
     hideBannedNodes: false,
+    showCoreHubs: false,
+    coreFilterBondId: null,
     edgeToggles: { ...DEFAULT_EDGE_TOGGLES },
     selectedEntity: null,
     mindmapFocusId: null,
@@ -243,6 +337,8 @@ function buildStrongholdStateCreator(initialBundle: StrongholdBundle) {
     drawerOpen: true,
     mobileSheetDetent: 'low',
     includeTheorycrafted: initialIncludeTheorycrafted,
+    recommendSortBy: initialRecommendSortBy,
+    userHeuristics: loadPersistedUserHeuristics(),
     aiConfig: loadPersistedAiConfig(),
     stackingPresetUnitIds: [],
     dpsPresetCharId: null,
@@ -275,6 +371,7 @@ function buildStrongholdStateCreator(initialBundle: StrongholdBundle) {
         dynamicBannedBondIds: nextBanned,
         shopLevelL: state.shopLevelL,
         includeTheorycrafted: state.includeTheorycrafted,
+        recommendSortBy: state.recommendSortBy,
       });
 
       set({
@@ -297,6 +394,7 @@ function buildStrongholdStateCreator(initialBundle: StrongholdBundle) {
         dynamicBannedBondIds: [],
         shopLevelL: state.shopLevelL,
         includeTheorycrafted: state.includeTheorycrafted,
+        recommendSortBy: state.recommendSortBy,
       });
       set({
         dynamicBannedBondIds: [],
@@ -319,6 +417,7 @@ function buildStrongholdStateCreator(initialBundle: StrongholdBundle) {
         dynamicBannedBondIds: nextBanned,
         shopLevelL: state.shopLevelL,
         includeTheorycrafted: state.includeTheorycrafted,
+        recommendSortBy: state.recommendSortBy,
       });
 
       set({
@@ -352,6 +451,7 @@ function buildStrongholdStateCreator(initialBundle: StrongholdBundle) {
           dynamicBannedBondIds: nextBanned,
           shopLevelL: state.shopLevelL,
           includeTheorycrafted: state.includeTheorycrafted,
+          recommendSortBy: state.recommendSortBy,
         });
         set({
           lockedWantBondIds: nextWant,
@@ -376,6 +476,7 @@ function buildStrongholdStateCreator(initialBundle: StrongholdBundle) {
         bundle: state.bundle,
         banResult: state.banResult,
         shopLevelL: level,
+        sortBy: state.recommendSortBy,
         includeTheorycrafted: state.includeTheorycrafted,
       });
       set({
@@ -390,6 +491,10 @@ function buildStrongholdStateCreator(initialBundle: StrongholdBundle) {
     setNetworkLayout: (layout) => set({ networkLayout: layout }),
 
     setHideBannedNodes: (hide) => set({ hideBannedNodes: hide }),
+
+    setShowCoreHubs: (show) => set({ showCoreHubs: show }),
+
+    setCoreFilterBondId: (bondId) => set({ coreFilterBondId: bondId }),
 
     toggleEdgeLayer: (layer) =>
       set((state) => ({
@@ -409,7 +514,15 @@ function buildStrongholdStateCreator(initialBundle: StrongholdBundle) {
     openMindmapFor: (focusId) =>
       set({
         mindmapFocusId: focusId,
-        graphMode: focusId ? 'mindmap' : 'network',
+        graphMode: focusId ? 'guide' : 'network',
+        mobileSheetDetent: 'low',
+      }),
+
+    openGuideFor: (focusId) =>
+      set({
+        mindmapFocusId: focusId,
+        graphMode: focusId ? 'guide' : 'network',
+        mobileSheetDetent: 'low',
       }),
 
     setHighlightedRetrievalPath: (path) => set({ highlightedRetrievalPath: path }),
@@ -436,6 +549,7 @@ function buildStrongholdStateCreator(initialBundle: StrongholdBundle) {
         bundle: state.bundle,
         banResult: state.banResult,
         shopLevelL: state.shopLevelL,
+        sortBy: state.recommendSortBy,
         includeTheorycrafted: next,
       });
       set({
@@ -443,6 +557,78 @@ function buildStrongholdStateCreator(initialBundle: StrongholdBundle) {
         recommendResult,
       });
     },
+
+    setRecommendSortBy: (mode) => {
+      const state = get();
+      if (mode === state.recommendSortBy) return;
+      const recommendResult = recommendArchetypes({
+        bundle: state.bundle,
+        banResult: state.banResult,
+        shopLevelL: state.shopLevelL,
+        sortBy: mode,
+        includeTheorycrafted: state.includeTheorycrafted,
+      });
+      set({
+        recommendSortBy: mode,
+        recommendResult,
+      });
+    },
+
+    addUserHeuristic: (h) =>
+      set((state) => {
+        const normalized = normalizeHeuristic(h);
+        if (!normalized) return {};
+        const filtered = state.userHeuristics.filter((item) => item.id !== normalized.id);
+        const next = [normalized, ...filtered];
+        persistUserHeuristics(next);
+        return { userHeuristics: next };
+      }),
+
+    updateUserHeuristic: (id, patch) =>
+      set((state) => {
+        let changed = false;
+        const next = state.userHeuristics.map((item) => {
+          if (item.id !== id) return item;
+          const merged = normalizeHeuristic({ ...item, ...patch, id: item.id });
+          if (!merged) return item;
+          changed = true;
+          return merged;
+        });
+        if (!changed) return {};
+        persistUserHeuristics(next);
+        return { userHeuristics: next };
+      }),
+
+    deleteUserHeuristic: (id) =>
+      set((state) => {
+        const next = state.userHeuristics.filter((item) => item.id !== id);
+        if (next.length === state.userHeuristics.length) return {};
+        persistUserHeuristics(next);
+        return { userHeuristics: next };
+      }),
+
+    importUserHeuristics: (items, mode = 'merge') =>
+      set((state) => {
+        const valid: TacticalHeuristic[] = [];
+        for (const item of items) {
+          const norm = normalizeHeuristic(item);
+          if (norm) valid.push(norm);
+        }
+        if (mode === 'replace') {
+          persistUserHeuristics(valid);
+          return { userHeuristics: valid };
+        }
+        const map = new Map<string, TacticalHeuristic>();
+        for (const existing of state.userHeuristics) {
+          map.set(existing.id, existing);
+        }
+        for (const incoming of valid) {
+          map.set(incoming.id, incoming);
+        }
+        const next = Array.from(map.values());
+        persistUserHeuristics(next);
+        return { userHeuristics: next };
+      }),
 
     importStackingPreset: (unitIds) =>
       set({
@@ -486,6 +672,7 @@ function buildStrongholdStateCreator(initialBundle: StrongholdBundle) {
         dynamicBannedBondIds: [],
         shopLevelL: state.shopLevelL,
         includeTheorycrafted: state.includeTheorycrafted,
+        recommendSortBy: state.recommendSortBy,
       });
 
       set({
@@ -513,6 +700,7 @@ function buildStrongholdStateCreator(initialBundle: StrongholdBundle) {
         dynamicBannedBondIds: [],
         shopLevelL: state.shopLevelL,
         includeTheorycrafted: state.includeTheorycrafted,
+        recommendSortBy: state.recommendSortBy,
       });
 
       set({
@@ -540,6 +728,7 @@ function buildStrongholdStateCreator(initialBundle: StrongholdBundle) {
         dynamicBannedBondIds: [],
         shopLevelL: state.shopLevelL,
         includeTheorycrafted: state.includeTheorycrafted,
+        recommendSortBy: state.recommendSortBy,
       });
       set({
         bundle,
@@ -561,6 +750,7 @@ function buildStrongholdStateCreator(initialBundle: StrongholdBundle) {
         dynamicBannedBondIds: [],
         shopLevelL: state.shopLevelL,
         includeTheorycrafted: state.includeTheorycrafted,
+        recommendSortBy: state.recommendSortBy,
       });
       set({
         bundle: embedded,

@@ -41,6 +41,7 @@ from .patch_diff import (
 )
 from .paths import (
     ARCHETYPES_DIR,
+    ARCHETYPES_DRAFTS_DIR,
     DIST_DIR,
     HOTWORD_PATH,
     INBOX_DIR,
@@ -50,6 +51,7 @@ from .paths import (
     SNAPSHOTS_DIR,
 )
 from .sync_gamedata import sync_gamedata
+from .sync_icons import DEFAULT_BUNDLE_PATH, DEFAULT_ICONS_OUT_DIR, sync_icons
 from .validators.anti_hallucination import (
     save_to_review_queue,
     validate_archetype_draft,
@@ -377,6 +379,79 @@ def _build_parser() -> argparse.ArgumentParser:
         help="Directory for rejected/review-routed drafts",
     )
 
+    # M3 subcommand 6: promote-draft
+    p_promote = sub.add_parser(
+        "promote-draft",
+        help="Validate a theorycrafted draft under data/archetypes/drafts and promote it to verified",
+    )
+    p_promote.add_argument(
+        "archetype_id",
+        help="Target archetypeId (filename without .json under drafts dir)",
+    )
+    p_promote.add_argument(
+        "--drafts-dir",
+        type=Path,
+        default=ARCHETYPES_DRAFTS_DIR,
+        help="Drafts directory (default: data/archetypes/drafts)",
+    )
+    p_promote.add_argument(
+        "--out-dir",
+        type=Path,
+        default=None,
+        help="Target verified archetypes directory (default: data/archetypes/<season_id>)",
+    )
+    p_promote.add_argument(
+        "--bundle",
+        type=Path,
+        default=DIST_DIR / "bundle.json",
+        help="Path to official bundle.json for L3 truth verification",
+    )
+    p_promote.add_argument(
+        "--watermark",
+        type=Path,
+        default=DEFAULT_WATERMARK_PATH,
+        help="Path to patch_watermark.yaml",
+    )
+    p_promote.add_argument(
+        "--keep-draft",
+        action="store_true",
+        help="Keep the original draft JSON file after successful promotion",
+    )
+
+    # Icon asset pipeline subcommand: sync-icons
+    p_sync_icons = sub.add_parser(
+        "sync-icons",
+        help="Download PRTS operator & bond icons and compress to offline WebP assets",
+    )
+    p_sync_icons.add_argument(
+        "--bundle",
+        type=Path,
+        default=DEFAULT_BUNDLE_PATH,
+        help="Path to bundle.json (default: data/dist/bundle.json)",
+    )
+    p_sync_icons.add_argument(
+        "--out-dir",
+        type=Path,
+        default=DEFAULT_ICONS_OUT_DIR,
+        help="Output directory for WebP icons and icon-manifest.json",
+    )
+    p_sync_icons.add_argument(
+        "--dry-run",
+        action="store_true",
+        help="Resolve PRTS filenames and print coverage without downloading or writing files",
+    )
+    p_sync_icons.add_argument(
+        "--skip-existing",
+        action="store_true",
+        help="Skip downloading icons whose target WebP file already exists",
+    )
+    p_sync_icons.add_argument(
+        "--workers",
+        type=int,
+        default=8,
+        help="Number of concurrent download/compression worker threads (default: 8)",
+    )
+
     return parser
 
 
@@ -641,6 +716,90 @@ def _cmd_validate(args: argparse.Namespace) -> int:
     return 0
 
 
+def _cmd_promote_draft(args: argparse.Namespace) -> int:
+    draft_path = Path(args.drafts_dir) / f"{args.archetype_id}.json"
+    if not draft_path.exists():
+        print(f"[promote-draft] ERROR draft not found: {draft_path}", file=sys.stderr)
+        return 1
+
+    watermark = load_watermark_config(args.watermark)
+    bundle = json.loads(args.bundle.read_text(encoding="utf-8"))
+    normalizer = EntityNormalizer.from_bundle(bundle)
+    raw_draft = json.loads(draft_path.read_text(encoding="utf-8"))
+
+    res = validate_archetype_draft(
+        raw_draft,
+        bundle,
+        watermark,
+        normalizer=normalizer,
+    )
+    if not res.passed or res.card is None:
+        print(
+            f"[promote-draft] FAILED L3 validation for {args.archetype_id} "
+            f"({len(res.issues)} issue(s)):",
+            file=sys.stderr,
+        )
+        for iss in res.issues:
+            print(
+                f"  - [{iss.severity}] {iss.code} @ {iss.field}: {iss.message}",
+                file=sys.stderr,
+            )
+        return 1
+
+    promoted = dict(res.card)
+    promoted["verificationStatus"] = "verified"
+    if promoted.get("origin") == "agent_synthesized":
+        promoted["origin"] = "manual"
+    if isinstance(promoted.get("meta"), dict):
+        promoted["meta"] = {**promoted["meta"], "status": "active"}
+
+    out_dir = args.out_dir if args.out_dir is not None else (ARCHETYPES_DIR / watermark.season_id)
+    out_dir.mkdir(parents=True, exist_ok=True)
+    target_path = out_dir / f"{promoted['archetypeId']}.json"
+    target_path.write_text(
+        json.dumps(promoted, ensure_ascii=False, indent=2) + "\n",
+        encoding="utf-8",
+    )
+
+    if not args.keep_draft:
+        draft_path.unlink(missing_ok=True)
+
+    print(
+        f"[promote-draft] Promoted {promoted['archetypeId']} -> {target_path} "
+        f"(verificationStatus=verified, warnings={sum(1 for i in res.issues if i.severity == 'warning')})"
+    )
+    return 0
+
+
+def _cmd_sync_icons(args: argparse.Namespace) -> int:
+    t_start = time.perf_counter()
+    res = sync_icons(
+        bundle_path=args.bundle,
+        out_dir=args.out_dir,
+        dry_run=args.dry_run,
+        skip_existing=args.skip_existing,
+        workers=args.workers,
+    )
+    elapsed = time.perf_counter() - t_start
+    unit_ok = len(res["units"])
+    unit_total = unit_ok + len(res["missingUnits"])
+    bond_ok = len(res["bonds"])
+    bond_total = bond_ok + len(res["missingBonds"])
+    mb = res["totalBytes"] / (1024 * 1024)
+    mode_tag = "DRY-RUN" if res.get("dryRun") else "SYNCED"
+    print(
+        f"[sync-icons] {mode_tag}: units={unit_ok}/{unit_total} "
+        f"(skipped_diy={res.get('skippedDiyCount', 0)}), "
+        f"bonds={bond_ok}/{bond_total}, total={mb:.2f} MB ({res['totalBytes']} bytes), "
+        f"elapsed={elapsed:.2f}s"
+    )
+    if res["missingUnits"]:
+        print(f"[sync-icons] Missing units: {res['missingUnits']}")
+    if res["missingBonds"]:
+        print(f"[sync-icons] Missing bonds: {res['missingBonds']}")
+    return 0
+
+
 def main(argv: list[str] | None = None) -> int:
     load_local_env()
     parser = _build_parser()
@@ -698,6 +857,12 @@ def main(argv: list[str] | None = None) -> int:
 
     if args.command == "validate":
         return _cmd_validate(args)
+
+    if args.command == "promote-draft":
+        return _cmd_promote_draft(args)
+
+    if args.command == "sync-icons":
+        return _cmd_sync_icons(args)
 
     return 1
 

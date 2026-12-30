@@ -13,6 +13,7 @@ from typing import Any
 
 import httpx
 
+from ..mechanics_truth import build_compact_mechanics_prompt_snippet
 from ..m3_models import (
     L1ScreenResult,
     L2ExtractionResult,
@@ -80,9 +81,27 @@ _L2_SCHEMA_SKELETON = """{
   "evidence_quotes": [
     {"claim": "核心结论简述", "quote": "原文短证据句", "timestamp": "可选时间戳如01:25"}
   ],
+  "reusable_heuristics": [
+    {
+      "id": "英文小写下划线唯一经验ID如h_cross_example",
+      "category": "borrowed_stacker | cross_bond_aim | economy_plugin | transfer_terminal | anti_pitfall | pivot_rule",
+      "title": "跨流派可复用实战经验短标题",
+      "summary": "一句话省流结论",
+      "detail": "详细触发条件、摆位与实战操作说明",
+      "requiredAliveUnits": ["必须存活的干员标准名或charId"],
+      "requiredAliveBonds": ["必须存活的盟约标准名或bondId"],
+      "relatedUnitIds": ["关联干员标准名或charId"],
+      "relatedBondIds": ["关联盟约标准名或bondId"],
+      "applicableArchetypeIds": ["适用流派archetypeId，通用则留空数组"],
+      "stage": "early | mid | late | boss | any",
+      "origin": "community_extracted",
+      "verified": true,
+      "sourceNote": "出处简注"
+    }
+  ],
   "archetype_draft": {
     "archetypeId": "英文小写下划线唯一ID",
-    "title": "流派中文标题",
+    "title": "纯盟约名标题（仅由参与盟约官方标准名用 ' · ' 拼接，如 '炎 · 谢拉格 · 灵巧'，严禁修饰词/黑话/干员名）",
     "origin": "community_extracted",
     "verificationStatus": "verified",
     "pregameRequirements": ["可选：局外Box或手动切技能门槛"],
@@ -150,6 +169,62 @@ _L2_SCHEMA_SKELETON = """{
     "pitfallsAndCounters": {
       "pitfalls": ["避坑点（如严禁误合金华法琳）"],
       "bossCounters": [{"bossId": null, "tip": "Boss应对技巧"}]
+    },
+    "practicalEval": {
+      "economy": {
+        "nativeEconUnits": ["本家自带经济/产钱/免费刷新干员charId"],
+        "nativeEconBonds": ["本家自带经济盟约如visiShip/miraShip/investShip"],
+        "econDescription": "体系原生经济能力与成型流畅度评价",
+        "econSlotFlexibility": "high | medium | low",
+        "recommendedEconPlugins": ["visiShip", "miraShip", "investShip"]
+      },
+      "ceiling": {
+        "universalStackers": [
+          {"charId": "通用叠层手如char_4058_pepe或char_4027_heyak", "utilization": "full | partial", "note": "适配与利用方式"}
+        ],
+        "supportAmplifiers": [
+          {"charId": "辅助增幅手如char_4179_monstr/char_202_demkni/char_358_lisa/char_171_bldsk/char_002_amiya/char_1045_svash2", "targetCharId": "可选对准目标干员charId", "note": "增幅方式"}
+        ],
+        "nativeStackingPower": "high | medium | low",
+        "nativeStackingNote": "体系原生叠层上限评价"
+      }
+    },
+    "levelingGuide": [
+      {
+        "targetLevel": 4,
+        "timing": "如第5~7回合",
+        "upgradeCondition": "何时直接升本",
+        "holdOrRollCondition": "何时卡本搜牌"
+      }
+    ],
+    "stageDrafting": {
+      "midGame": {
+        "summary": "中期(3~4本)过渡抓位总结",
+        "onBoard": [{"charId": "干员", "preferRank": "normal | elite | either", "note": "上场作用"}],
+        "onBench": [{"charId": "干员", "preferRank": "normal | elite | either", "note": "整备区吃特质/留胚作用"}],
+        "keyEquips": ["关键装备"]
+      },
+      "lateGame": {
+        "summary": "后期(5~6本)成型抓位总结",
+        "onBoard": [{"charId": "干员", "preferRank": "normal | elite | either", "note": "上场作用"}],
+        "onBench": [{"charId": "干员", "preferRank": "normal | elite | either", "note": "整备区作用"}],
+        "keyEquips": ["关键装备"]
+      },
+      "bossFight": {
+        "summary": "终局Boss战最终摆位与换牌总结",
+        "onBoard": [{"charId": "干员", "preferRank": "normal | elite | either", "note": "终局作用"}],
+        "onBench": [{"charId": "干员", "preferRank": "normal | elite | either", "note": "备战区作用"}],
+        "keyEquips": ["关键装备"]
+      }
+    },
+    "stackingBreakdown": {
+      "nativeStackers": [{"charId": "本家叠层手", "preferRank": "normal | elite | either", "role": "stacker", "mechanism": "叠层触发机制", "note": "实战要点"}],
+      "supportAmplifiers": [{"charId": "辅助/增幅叠层手", "preferRank": "normal | elite | either", "role": "cap_mult | cap_add | extra_pierce | grant_stacker | copy_trigger", "mechanism": "增幅或复读机制", "note": "对准目标与站位"}],
+      "borrowedStackers": [{"charId": "外借过渡叠层手", "preferRank": "normal | elite | either", "role": "borrowed_stacker", "mechanism": "跨阵营借用机制", "borrowWindow": "借用阶段窗口", "replaceNote": "后期替换时机"}]
+    },
+    "terminalBreakdown": {
+      "nativeTerminals": [{"charId": "本家终局输出", "preferRank": "elite", "role": "main_carry | sub_carry", "keyEquips": ["关键输出装"], "note": "终局表现"}],
+      "transferTerminals": [{"charId": "转职终端干员", "preferRank": "elite", "role": "transfer_carry", "equipId": "具体转职装备trapId", "targetBondId": "目标盟约bondId", "requiresIsomer": true, "keyEquips": ["搭配装备"], "note": "转职收益说明"}]
     },
     "sources": [
       {
@@ -541,6 +616,10 @@ def build_controlled_vocab_prompt(bundle: dict[str, Any]) -> str:
 
     lines.append("【装备】" + "、".join(equip_names))
     lines.append("【策略】" + "、".join(strategy_names))
+    mechanics_snippet = build_compact_mechanics_prompt_snippet(bundle)
+    if mechanics_snippet:
+        lines.append("")
+        lines.append(mechanics_snippet)
     return "\n".join(lines)
 
 
@@ -672,7 +751,13 @@ def build_l2_messages(
         "2. 所有干员/盟约/装备名称必须严格匹配受控词表（若原文使用黑话，先原样填入 raw_name 并尝试匹配标准名）。\n"
         "3. 严禁凭模型记忆脑补未在文本中出现的数值、装备配方或干员归属；未提及的字段留空数组或 null。\n"
         "4. 若稿件发布于水位线之后但正文实为旧版本搬运（如提及已轮换盟约或旧机制），必须将 outdated_content_detected 置为 true 并说明理由。\n"
-        "5. 每条核心结论（叠层核心、转职、避坑点）必须附带原文短证据句或视频时间戳。\n\n"
+        "5. 每条核心结论（叠层核心、转职、避坑点）必须附带原文短证据句或视频时间戳。\n"
+        "6. archetype_draft.title 必须严格采用纯盟约名格式（仅由参与盟约官方名以 ` · ` 连接，如 `炎 · 奥术`、`炎 · 谢拉格 · 灵巧`），严禁出现“搏命”“灼燃”“稳血”“轮椅”“叠层流”“机关枪”等任何修饰词或干员名。\n"
+        "7. 必须严格遵守下方【关键干员机制真值】：严禁把凛御银灰/Mon3tr/薇薇安娜/阿米娅对准无持续上限的原生获得时/休整期干员（如原生仇白/雪猎/引星棘刺/涤火杰西卡），除非明确同时有华法琳赋予战斗叠层特质；有佩佩时银灰应对准佩佩、仇白站佩佩身后；塞雷娅与铃兰必须上场且塞雷娅仅复制<休整期结束时>特质。\n"
+        "8. 请尽量完整填写 archetype_draft 中的实战扩展字段：practicalEval（本家经济与远/奇/投外挂位弹性 + 通用/辅助叠层手上限评估）、"
+        "levelingGuide（分节点升本与卡本条件）、stageDrafting（道中/后期/Boss 的场上 onBoard 与场下 onBench 抓位）、"
+        "stackingBreakdown（本家叠层手 / 辅助增幅手 / 外借过渡叠层手三栏拆解）、terminalBreakdown（本家终端 vs 转职后终端），"
+        "并把跨流派可复用的实战黑科技（如借核叠层、铃兰/塞雷娅跨阵营对位、经济插件、避坑规则）抽取到顶层 reusable_heuristics[]。\n\n"
         f"{vocab_text}\n\n"
         "输出 JSON Schema（严格保持 camelCase 键名）：\n"
         f"{_L2_SCHEMA_SKELETON}"
